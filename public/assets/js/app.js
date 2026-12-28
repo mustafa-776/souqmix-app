@@ -455,16 +455,29 @@
         .join("");
     }
 
-    const q = state.search.trim().toLowerCase();
+    const normalizeText = (s) =>
+      String(s || "")
+        .toLowerCase()
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ة/g, "ه")
+        .replace(/سماعات/g, "سماعه")
+        .replace(/سماعه/g, "سماعه")
+        .replace(/مناشف/g, "منشفه")
+        .replace(/جوارب/g, "جورب")
+        .replace(/ملابس/g, "ملابس")
+        .replace(/كاميرات/g, "كاميرا");
+
+    const q = normalizeText(state.search.trim());
     let list = PRODUCTS.filter((p) => {
       if (state.category === "favorites" && !state.favorites.has(p.id)) return false;
       if (state.category !== "all" && state.category !== "favorites" && p.category !== state.category) return false;
       if (p.price > state.maxPrice) return false;
       if (p.rating < state.minRating) return false;
       if (q) {
-        const hay = [p.title.ar, p.title.en, p.description.ar, p.description.en, categoryName(p.category), p.category]
-          .join(" ")
-          .toLowerCase();
+        const hay = normalizeText(
+          [p.title.ar, p.title.en, p.description.ar, p.description.en, categoryName(p.category), p.category].join(" ")
+        );
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -847,6 +860,10 @@
   function toggleLanguage() {
     state.lang = state.lang === "ar" ? "en" : "ar";
     writeStore(KEYS.lang, state.lang);
+    const suggestMsg = document.getElementById("suggestMsg");
+    const newsMsg = document.getElementById("newsMsg");
+    if (suggestMsg) suggestMsg.textContent = "";
+    if (newsMsg) newsMsg.textContent = "";
     applyLocale();
     renderActiveView();
     if (state.openSheetId === "productSheet" && state.activeProductId) {

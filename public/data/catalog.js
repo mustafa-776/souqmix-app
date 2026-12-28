@@ -773,6 +773,7 @@ window.SOUQMIX_APP_DATA = {
       compareBestRating: "أعلى تقييم",
       compareRemove: "إزالة",
       compareOpenAmazon: "افتح في Amazon.sa",
+      compareSwipeHint: "اسحب أفقيًا لمشاهدة جميع المنتجات المقارنة ↔",
 
       savedTitle: "قائمتي والتطبيق",
       savedSub: "منتجاتك المحفوظة، حاسبة الإجمالي، وتثبيت التطبيق على جهازك.",
@@ -983,6 +984,7 @@ window.SOUQMIX_APP_DATA = {
       compareBestRating: "Top rated",
       compareRemove: "Remove",
       compareOpenAmazon: "Open on Amazon.sa",
+      compareSwipeHint: "Swipe horizontally to see all compared items ↔",
 
       savedTitle: "Saved & App Hub",
       savedSub: "Your bookmarked picks, budget calculator, and install tools.",

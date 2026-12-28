@@ -811,19 +811,24 @@ html[dir="ltr"] .dir-flip {
 
 .product-media {
   position: relative;
-  aspect-ratio: 4 / 3;
+  width: 100%;
+  height: 215px;
   background: var(--bg-image);
-  padding: 18px;
+  padding: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   cursor: pointer;
 }
 
 .product-media img {
-  width: 100%;
-  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
   object-fit: contain;
+  mix-blend-mode: multiply;
   transition: transform 280ms var(--ease);
 }
 
@@ -1117,33 +1122,62 @@ html[dir="ltr"] .dir-flip {
 /* ==========================================================================
    COMPARE VIEW
    ========================================================================== */
+.compare-scroll-hint {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+@media (min-width: 720px) {
+  .compare-scroll-hint {
+    display: none;
+  }
+}
+
 .compare-scroll {
   overflow-x: auto;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: var(--bg-card);
+  -webkit-overflow-scrolling: touch;
 }
 
 .compare-table {
   width: 100%;
-  min-width: 560px;
+  min-width: 440px;
   border-collapse: collapse;
 }
 
 .compare-table th,
 .compare-table td {
-  padding: 14px;
+  padding: 11px;
   border-bottom: 1px solid var(--border-subtle);
   vertical-align: top;
   text-align: start;
 }
 
 .compare-table th {
-  width: 132px;
+  width: 86px;
   background: var(--bg-elevated);
   color: var(--ink-secondary);
-  font-size: 0.84rem;
+  font-size: 0.78rem;
   font-weight: 800;
+}
+
+@media (min-width: 720px) {
+  .compare-table {
+    min-width: 560px;
+  }
+  .compare-table th,
+  .compare-table td {
+    padding: 14px;
+  }
+  .compare-table th {
+    width: 132px;
+    font-size: 0.84rem;
+  }
 }
 
 .compare-thumb {
