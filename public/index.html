@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>تطبيق سوق ميكس | اختيارات وعروض Amazon.sa</title>
+  <meta name="description" content="تطبيق سوق ميكس (PWA + Android): اكتشف وقارن واحفظ أفضل منتجات وعروض Amazon.sa بالريال السعودي بالعربية والإنجليزية." />
+  <meta name="theme-color" content="#121f27" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="سوق ميكس" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="تطبيق سوق ميكس | اختيارات وعروض Amazon.sa" />
+  <meta property="og:description" content="اختيارات عملية ومقارنة واضحة لأفضل منتجات Amazon.sa بالريال السعودي." />
+  <meta property="og:image" content="assets/img/og-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="assets/img/og-banner.jpg" />
+
+  <!-- Preload local images so initial HTML document declares every local visual asset -->
+  <link rel="preload" as="image" href="assets/icons/icon-192.png" />
+  <link rel="preload" as="image" href="assets/img/hero-tech.jpg" />
+  <link rel="preload" as="image" href="assets/img/hero-care.jpg" />
+  <link rel="preload" as="image" href="assets/img/item-instax.jpg" />
+  <link rel="preload" as="image" href="assets/img/item-qv.jpg" />
+  <link rel="preload" as="image" href="assets/img/item-band.jpg" />
+  <link rel="preload" as="image" href="assets/img/item-extension.png" />
+  <link rel="preload" as="image" href="assets/img/item-handgrip.png" />
+  <link rel="preload" as="image" href="assets/img/item-thermal.png" />
+  <link rel="preload" as="image" href="assets/img/item-socks.png" />
+
+  <!-- Google Fonts: IBM Plex Sans Arabic + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body>
+  <!-- Sticky Top App Header -->
+  <header class="app-header" id="appHeader">
+    <div class="container app-header-inner">
+      <button type="button" class="brand-btn" data-nav-tab="home">
+        <img class="brand-icon-img" src="assets/icons/icon-192.png" alt="" width="36" height="36" />
+        <span class="brand-text-wrap">
+          <span class="brand-name" data-i18n="brand">سوق ميكس</span>
+          <span class="brand-sub" data-i18n="brandSub">تطبيق الاختيارات الذكية</span>
+        </span>
+      </button>
+
+      <!-- Desktop Segmented 5-Tab Nav -->
+      <nav class="desktop-tabs" aria-label="Primary app navigation">
+        <button type="button" class="desktop-tab-btn is-active" data-nav-tab="home" data-i18n="navHome">الرئيسية</button>
+        <button type="button" class="desktop-tab-btn" data-nav-tab="deals" data-i18n="navDeals">العروض</button>
+        <button type="button" class="desktop-tab-btn" data-nav-tab="explore" data-i18n="navExplore">الكتالوج</button>
+        <button type="button" class="desktop-tab-btn" data-nav-tab="compare">
+          <span data-i18n="navCompare">المقارنة</span>
+          <span class="tab-badge compare-badge is-zero">0</span>
+        </button>
+        <button type="button" class="desktop-tab-btn" data-nav-tab="saved">
+          <span data-i18n="navSaved">حسابي</span>
+          <span class="tab-badge saved-badge is-zero">0</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="quickSearchBtn" data-i18n-aria="searchShortcutAria" aria-label="البحث في المنتجات">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="themeToggleBtn" data-i18n-aria="themeToggleAria" aria-label="تبديل مظهر التطبيق">
+          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+        <button type="button" class="pill-btn lang-toggle-btn" id="langToggleBtn" aria-label="Switch language to English">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container app-main" id="appMain">
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section class="app-view is-active" id="view-home" data-view="home">
+      <div class="home-hero-card">
+        <div>
+          <span class="eyebrow" data-i18n="homeEyebrow">مختارات اليوم · بالريال السعودي</span>
+          <h1 class="hero-heading" data-i18n="homeTitle">اختيارات تستحق وقتك وميزانيتك.</h1>
+          <p class="hero-sub" data-i18n="homeSubtitle">نبحث، نرتّب، ونجمع لك منتجات عملية من Amazon.sa في تطبيق واحد سريع بدون ازدحام.</p>
+          <form class="search-field" id="homeSearchForm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <label for="homeSearchInput" class="sr-only" data-i18n="homeSearchPlaceholder">ابحث عن منتج</label>
+            <input type="search" id="homeSearchInput" class="search-input" data-i18n-placeholder="homeSearchPlaceholder" placeholder="ابحث عن سماعة، مكنسة، عناية، سيارة..." />
+          </form>
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary" data-nav-tab="explore">
+              <span data-i18n="homeExploreBtn">استكشف الكتالوج</span>
+              <svg class="dir-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5" />
+                <path d="m12 19-7-7 7-7" />
+              </svg>
+            </button>
+            <button type="button" class="btn btn-secondary" data-nav-tab="deals" data-i18n="homeDealsBtn">تصفح العروض</button>
+          </div>
+        </div>
+
+        <div class="hero-collage" aria-hidden="true">
+          <div class="hero-tile">
+            <img src="assets/img/hero-tech.jpg" alt="" />
+          </div>
+          <div class="hero-tile hero-tile--offset">
+            <img src="assets/img/hero-care.jpg" alt="" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Deal of the Day Spotlight -->
+      <div id="homeSpotlight"></div>
+
+      <!-- Category Shortcuts -->
+      <div class="section-row">
+        <h2 class="section-title" data-i18n="categoriesHeading">تصفّح حسب الفئة</h2>
+        <button type="button" class="link-btn" data-nav-tab="explore" data-i18n="seeAll">عرض الكل</button>
+      </div>
+      <div class="chip-strip" id="homeCategoryStrip"></div>
+
+      <!-- Trending Products -->
+      <div class="section-row">
+        <div>
+          <h2 class="section-title" data-i18n="trendingHeading">الأكثر طلبًا الآن</h2>
+          <p class="section-sub" data-i18n="trendingSub">منتجات مجربة بتقييمات مرتفعة</p>
+        </div>
+        <button type="button" class="link-btn" data-nav-tab="explore" data-i18n="seeAll">عرض الكل</button>
+      </div>
+      <div class="products-grid" id="homeTrendingGrid"></div>
+
+      <!-- Budget Picks Under 50 SAR -->
+      <div class="section-row">
+        <div>
+          <h2 class="section-title" data-i18n="budgetHeading">اختيارات ذكية أقل من 50 ر.س</h2>
+          <p class="section-sub" data-i18n="budgetSub">عملية للمنزل والمكتب والسيارة بميزانية مريحة</p>
+        </div>
+        <button type="button" class="link-btn" id="budgetSeeAllBtn" data-i18n="seeAll">عرض الكل</button>
+      </div>
+      <div class="products-grid" id="homeBudgetGrid"></div>
+
+      <!-- Compact Install App Callout -->
+      <div class="install-callout">
+        <div>
+          <h3 data-i18n="installBannerTitle">ثبّت تطبيق سوق ميكس على جوالك</h3>
+          <p data-i18n="installBannerSub">يعمل فورًا على iPhone كـ PWA وعلى Android كـ APK مباشر.</p>
+        </div>
+        <button type="button" class="btn btn-accent" id="homeInstallCta" data-i18n="installBannerCta">خيارات التثبيت</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: DEALS ==================== -->
+    <section class="app-view" id="view-deals" data-view="deals">
+      <div class="view-header">
+        <h2 class="view-title" data-i18n="dealsTitle">أبرز العروض والتخفيضات</h2>
+        <p class="view-sub" data-i18n="dealsSub">مقارنة شفافة بين السعر الحالي والسابق بالريال السعودي.</p>
+      </div>
+
+      <div class="deals-banner">
+        <span data-i18n="dealsTotalLabel">إجمالي التوفير المتاح في العروض الحالية</span>
+        <span class="deals-total-num" id="dealsTotalSavings">0 ر.س</span>
+      </div>
+
+      <div class="chip-strip" id="dealsFilterStrip" style="margin-bottom:16px;">
+        <button type="button" class="chip-btn is-active" data-deal-filter="all" data-i18n="dealsChipAll">كل العروض</button>
+        <button type="button" class="chip-btn" data-deal-filter="pct35" data-i18n="dealsChip35">خصم 35% فأعلى</button>
+        <button type="button" class="chip-btn" data-deal-filter="under100" data-i18n="dealsChipUnder100">أقل من 100 ر.س</button>
+      </div>
+
+      <div class="products-grid" id="dealsGrid"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: EXPLORE ==================== -->
+    <section class="app-view" id="view-explore" data-view="explore">
+      <div class="view-header">
+        <h2 class="view-title" data-i18n="exploreTitle">كتالوج سوق ميكس</h2>
+        <p class="view-sub" data-i18n="exploreSub">20 منتجًا منقّحًا ومرتبطًا مباشرة بصفحات Amazon.sa.</p>
+      </div>
+
+      <div class="chip-strip" id="exploreCategoryStrip" style="margin-bottom:14px;"></div>
+
+      <div class="toolbar-card">
+        <div class="toolbar-grid">
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <label for="exploreSearch" class="sr-only" data-i18n="searchPlaceholder">بحث</label>
+            <input type="search" id="exploreSearch" class="search-input" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث بالاسم أو الفئة أو الاستخدام..." />
+          </div>
+
+          <select id="exploreSort" class="select-ctrl" data-i18n-aria="sortLabel" aria-label="ترتيب المنتجات">
+            <option value="featured" data-i18n="sortFeatured">مميز</option>
+            <option value="rating" data-i18n="sortRating">الأعلى تقييمًا</option>
+            <option value="reviews" data-i18n="sortReviews">الأكثر مراجعة</option>
+            <option value="price-asc" data-i18n="sortPriceAsc">السعر: الأقل أولًا</option>
+            <option value="price-desc" data-i18n="sortPriceDesc">السعر: الأعلى أولًا</option>
+          </select>
+
+          <select id="exploreRating" class="select-ctrl" data-i18n-aria="ratingLabel" aria-label="التقييم">
+            <option value="0" data-i18n="ratingAll">كل التقييمات</option>
+            <option value="4.5" data-i18n="rating45">4.5 فأعلى</option>
+            <option value="4.3" data-i18n="rating43">4.3 فأعلى</option>
+          </select>
+        </div>
+
+        <div class="toolbar-row-bottom">
+          <div class="price-range-wrap">
+            <label for="explorePriceSlider">
+              <span data-i18n="maxPriceLabel">الحد الأعلى:</span>
+              <strong id="explorePriceValue">2,000 ر.س</strong>
+            </label>
+            <input type="range" id="explorePriceSlider" class="price-slider" min="10" max="2000" step="10" value="2000" />
+          </div>
+          <div class="toolbar-meta">
+            <span id="exploreCount"></span>
+            <button type="button" class="mini-btn" id="exploreResetBtn" data-i18n="resetAll">إعادة ضبط الكل</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="products-grid" id="exploreGrid"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: COMPARE ==================== -->
+    <section class="app-view" id="view-compare" data-view="compare">
+      <div class="section-row" style="margin-top:0;">
+        <div>
+          <h2 class="view-title" data-i18n="compareTitle">المقارنة الذكية</h2>
+          <p class="view-sub" id="compareSubText"></p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="compareClearBtn" data-i18n="compareClear" hidden>مسح الكل</button>
+      </div>
+
+      <div id="compareWorkspace"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: SAVED & APP HUB ==================== -->
+    <section class="app-view" id="view-saved" data-view="saved">
+      <div class="view-header">
+        <h2 class="view-title" data-i18n="savedTitle">قائمتي والتطبيق</h2>
+        <p class="view-sub" data-i18n="savedSub">منتجاتك المحفوظة، حاسبة الإجمالي، وتثبيت التطبيق على جهازك.</p>
+      </div>
+
+      <div class="shared-banner" id="sharedListBanner" hidden data-i18n="sharedListBanner">
+        تم فتح قائمة مختارات مشاركة معك وإضافتها إلى مفضلاتك.
+      </div>
+
+      <div id="savedBundleSummary"></div>
+      <div class="products-grid" id="savedGrid"></div>
+
+      <!-- App Hub Cards -->
+      <div class="hub-grid">
+        <!-- Install Center -->
+        <article class="hub-card hub-card--full" id="installCenter">
+          <h3 data-i18n="installCenterTitle">تثبيت تطبيق سوق ميكس</h3>
+          <p data-i18n="installCenterSub">استمتع بوصول سريع وتصفح دون اتصال من شاشتك الرئيسية.</p>
+          <div class="install-options-grid">
+            <div class="install-box">
+              <h4 data-i18n="installPwaTitle">تطبيق الويب التقدمي (PWA)</h4>
+              <p data-i18n="installPwaDesc">مثالي لـ iPhone وAndroid وسطح المكتب بدون متجر.</p>
+              <button type="button" class="btn btn-primary btn-sm btn-block" id="installPwaBtn" data-i18n="installPwaBtn">تثبيت التطبيق الآن</button>
+            </div>
+
+            <div class="install-box">
+              <h4 data-i18n="iosGuideTitle">التثبيت على iPhone / iPad (Safari)</h4>
+              <ol class="ios-steps">
+                <li data-i18n="iosStep1">اضغط زر المشاركة (المربع مع السهم للأعلى) في شريط Safari.</li>
+                <li data-i18n="iosStep2">اختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen).</li>
+                <li data-i18n="iosStep3">اضغط «إضافة» وسيظهر تطبيق سوق ميكس كأيقونة مستقلة.</li>
+              </ol>
+            </div>
+
+            <div class="install-box">
+              <h4 data-i18n="androidApkTitle">تطبيق أندرويد الأصلي (APK)</h4>
+              <p data-i18n="androidApkDesc">نسخة v1.0.0 · يعمل على Android 7.0+ (تصفح + دعم زر الرجوع).</p>
+              <a class="btn btn-accent btn-sm btn-block" id="apkDownloadLink" href="downloads/souqmix-android.apk" download="souqmix-android.apk" data-i18n="androidApkBtn">تحميل APK للأندرويد</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Suggest a Product -->
+        <article class="hub-card">
+          <h3 data-i18n="suggestTitle">اقترح منتجًا أو اطلب تنبيه سعر</h3>
+          <p data-i18n="suggestSub">تبحث عن منتج معين في Amazon.sa؟ أرسله لنا لنراجعه ونضيفه للكتالوج.</p>
+          <form class="stack-form" id="suggestForm" novalidate>
+            <label for="suggestProductInput" class="sr-only" data-i18n="suggestInputPlaceholder">اسم المنتج</label>
+            <input type="text" id="suggestProductInput" class="text-input" data-i18n-placeholder="suggestInputPlaceholder" placeholder="اسم المنتج أو رابط Amazon.sa..." required />
+            <label for="suggestEmailInput" class="sr-only" data-i18n="suggestEmailPlaceholder">بريدك الإلكتروني</label>
+            <input type="email" id="suggestEmailInput" class="text-input" data-i18n-placeholder="suggestEmailPlaceholder" placeholder="بريدك الإلكتروني (اختياري)" />
+            <button type="submit" class="btn btn-primary btn-sm" data-i18n="suggestBtn">إرسال الاقتراح</button>
+            <div class="form-msg" id="suggestMsg" role="status" aria-live="polite"></div>
+          </form>
+        </article>
+
+        <!-- Newsletter -->
+        <article class="hub-card">
+          <h3 data-i18n="newsTitle">نشرة العروض الجديدة</h3>
+          <p data-i18n="newsSub">بريد واحد مختصر عند توفر تخفيضات تستحق وقتك.</p>
+          <form class="stack-form" id="newsForm" novalidate>
+            <label for="newsEmailInput" class="sr-only" data-i18n="newsPlaceholder">بريدك الإلكتروني</label>
+            <input type="email" id="newsEmailInput" class="text-input" data-i18n-placeholder="newsPlaceholder" placeholder="بريدك الإلكتروني" autocomplete="email" required />
+            <button type="submit" class="btn btn-accent btn-sm" data-i18n="newsBtn">اشتراك</button>
+            <div class="form-msg" id="newsMsg" role="status" aria-live="polite"></div>
+          </form>
+        </article>
+
+        <!-- Preferences -->
+        <article class="hub-card">
+          <h3 data-i18n="prefsTitle">إعدادات التطبيق</h3>
+          <div class="pref-row">
+            <span data-i18n="prefLangLabel">لغة التطبيق</span>
+            <button type="button" class="mini-btn lang-toggle-btn">English</button>
+          </div>
+          <div class="pref-row">
+            <span data-i18n="prefThemeLabel">المظهر</span>
+            <button type="button" class="mini-btn" id="prefThemeBtn">الوضع الداكن</button>
+          </div>
+        </article>
+
+        <!-- Legal & Transparency -->
+        <article class="hub-card">
+          <h3 data-i18n="legalTitle">الشفافية والسياسات</h3>
+          <div class="legal-btn-list">
+            <button type="button" class="legal-list-btn" data-open-legal="about">
+              <span data-i18n="linkAbout">من نحن</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="legal-list-btn" data-open-legal="privacy">
+              <span data-i18n="linkPrivacy">سياسة الخصوصية</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="legal-list-btn" data-open-legal="terms">
+              <span data-i18n="linkTerms">الشروط وإفصاح الروابط التابعة</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <footer class="app-footer-note">
+        <span data-i18n="footerCopyright">© 2026 سوق ميكس · v1.0.0</span>
+        <span data-i18n="footerDisclosure">بصفتنا شريكًا في برنامج أمازون، نحقق عائدًا من عمليات الشراء المؤهلة دون أي تكلفة إضافية عليك.</span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom 5-Tab Bar -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="Bottom app navigation">
+    <button type="button" class="bottom-tab-btn is-active" data-nav-tab="home">
+      <span class="bottom-tab-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+      </span>
+      <span data-i18n="navHome">الرئيسية</span>
+    </button>
+
+    <button type="button" class="bottom-tab-btn" data-nav-tab="deals">
+      <span class="bottom-tab-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z" />
+          <line x1="7" y1="7" x2="7.01" y2="7" />
+        </svg>
+      </span>
+      <span data-i18n="navDeals">العروض</span>
+    </button>
+
+    <button type="button" class="bottom-tab-btn" data-nav-tab="explore">
+      <span class="bottom-tab-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        </svg>
+      </span>
+      <span data-i18n="navExplore">الكتالوج</span>
+    </button>
+
+    <button type="button" class="bottom-tab-btn" data-nav-tab="compare">
+      <span class="bottom-tab-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m16 3 4 4-4 4" />
+          <path d="M20 7H4" />
+          <path d="m8 21-4-4 4-4" />
+          <path d="M4 17h16" />
+        </svg>
+        <span class="tab-badge compare-badge is-zero">0</span>
+      </span>
+      <span data-i18n="navCompare">المقارنة</span>
+    </button>
+
+    <button type="button" class="bottom-tab-btn" data-nav-tab="saved">
+      <span class="bottom-tab-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+        </svg>
+        <span class="tab-badge saved-badge is-zero">0</span>
+      </span>
+      <span data-i18n="navSaved">حسابي</span>
+    </button>
+  </nav>
+
+  <!-- Product Detail Bottom Sheet / Dialog -->
+  <div class="sheet-modal" id="productSheet" aria-hidden="true">
+    <div class="sheet-backdrop" data-close-sheet="productSheet"></div>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="productSheetTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-top-bar">
+        <span class="product-cat" id="productSheetCat" style="margin:0;"></span>
+        <button type="button" class="icon-btn" data-close-sheet="productSheet" data-i18n-aria="sheetCloseAria" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="productSheetBody"></div>
+    </div>
+  </div>
+
+  <!-- Legal / Disclosure Sheet -->
+  <div class="sheet-modal" id="legalSheet" aria-hidden="true">
+    <div class="sheet-backdrop" data-close-sheet="legalSheet"></div>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="legalSheetTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-top-bar">
+        <h2 id="legalSheetTitle"></h2>
+        <button type="button" class="icon-btn" data-close-sheet="legalSheet" data-i18n-aria="sheetCloseAria" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="legal-body" id="legalSheetBody"></div>
+    </div>
+  </div>
+
+  <!-- Live Toast -->
+  <div class="app-toast" id="appToast" role="status" aria-live="polite"></div>
+
+  <script src="data/catalog.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

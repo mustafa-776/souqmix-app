@@ -1,0 +1,1110 @@
+/* ==========================================================================
+   Souq Mix App (تطبيق سوق ميكس) — Unified Config, Categories, Catalog & i18n
+   All local paths are strictly relative (no leading '/') so the exact same
+   bundle runs on localhost, GitHub Pages subpaths, and Android WebView assets.
+   ========================================================================== */
+
+window.SOUQMIX_APP_DATA = {
+  config: {
+    affiliateTag: "souqmix-21",
+    appVersion: "1.0.0",
+    contactEmail: "hello@souqmix.example",
+    maxCompare: 4,
+    apkPath: "downloads/souqmix-android.apk"
+  },
+
+  categories: [
+    { id: "tech", ar: "التقنية", en: "Tech" },
+    { id: "home", ar: "المنزل", en: "Home" },
+    { id: "beauty", ar: "الجمال والعناية", en: "Beauty & Care" },
+    { id: "fitness", ar: "اللياقة", en: "Fitness" },
+    { id: "office", ar: "المكتب", en: "Office" },
+    { id: "automotive", ar: "السيارات", en: "Automotive" },
+    { id: "fashion", ar: "الأزياء", en: "Fashion" }
+  ],
+
+  products: [
+    {
+      id: "roborock-qrevo-s-pro",
+      asin: "B0GVQLB88P",
+      category: "home",
+      featured: true,
+      deal: true,
+      price: 1859,
+      originalPrice: 3599,
+      rating: 4.5,
+      reviews: 320,
+      badge: { ar: "خصم 48%", en: "48% off", tone: "accent" },
+      title: {
+        ar: "مكنسة الروبوت Roborock Qrevo S Pro مع قاعدة تفريغ وتجفيف",
+        en: "Roborock Qrevo S Pro Robot Vacuum & Mop"
+      },
+      description: {
+        ar: "كنس ومسح ذكي مع رفع تلقائي للممسحة وقاعدة متعددة الوظائف للتفريغ والتنظيف والتجفيف الذاتي.",
+        en: "Smart vacuum and mop with auto-lift pads and an all-in-one dock for self-emptying, washing, and drying."
+      },
+      highlights: {
+        ar: [
+          "قاعدة متكاملة تفرّغ الغبار وتغسل المماسح وتجففها تلقائيًا.",
+          "رفع ذكي للممسحة عند المرور فوق السجاد لحمايته من البلل.",
+          "خصم استثنائي يوفر 1,740 ر.س مقارنة بالسعر السابق."
+        ],
+        en: [
+          "All-in-one dock empties dust, washes mop pads, and dries them automatically.",
+          "Auto-lift mop technology protects carpets while transitioning between floors.",
+          "Major markdown saving 1,740 SAR compared to the previous list price."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/61wFZInkMjL._AC_SF226,226_QL85_.jpg"
+    },
+    {
+      id: "ring-indoor-cam-2",
+      asin: "B0B6GKHRYZ",
+      category: "tech",
+      featured: true,
+      deal: true,
+      price: 79,
+      originalPrice: 149,
+      rating: 4.4,
+      reviews: 2500,
+      badge: { ar: "خصم 47%", en: "47% off", tone: "accent" },
+      title: {
+        ar: "كاميرا المراقبة الداخلية Ring Indoor Camera (الجيل الثاني)",
+        en: "Ring Indoor Camera (2nd Gen)"
+      },
+      description: {
+        ar: "تصوير HD واضح مع صوت ثنائي الاتجاه وتنبيهات حركة فورية وغطاء خصوصية يدوي لمتابعة المنزل بسهولة.",
+        en: "Crisp HD video, two-way talk, instant motion alerts, and a manual privacy cover for everyday home monitoring."
+      },
+      highlights: {
+        ar: [
+          "غطاء خصوصية يدوي مدمج يوقف الصوت والصورة بلمسة واحدة.",
+          "صوت ثنائي الاتجاه وتنبيهات فورية على الجوال عند اكتشاف الحركة.",
+          "سهلة التركيب على الطاولة أو الجدار بسعر مناسب جدًا بعد الخصم."
+        ],
+        en: [
+          "Built-in manual privacy cover disables both camera and mic in one slide.",
+          "Two-way audio with instant smartphone alerts whenever motion is detected.",
+          "Flexible tabletop or wall mounting at nearly half its previous price."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/51tunvuSK+L._AC_SF226,226_QL85_.jpg"
+    },
+    {
+      id: "efomao-executive-chair",
+      asin: "B0F4QXKWZ9",
+      category: "office",
+      featured: true,
+      deal: true,
+      price: 914,
+      originalPrice: 1499,
+      rating: 4.3,
+      reviews: 180,
+      badge: { ar: "خصم 39%", en: "39% off", tone: "accent" },
+      title: {
+        ar: "كرسي مكتب تنفيذي مريح Efomao Big & Tall",
+        en: "Efomao Big & Tall Executive Office Chair"
+      },
+      description: {
+        ar: "مقعد واسع مبطن مع مسند ظهر قابل للإمالة من 90° إلى 135° ومسند قدم مدمج لساعات العمل الطويلة.",
+        en: "Wide cushioned seating with 90°–135° recline and an extendable footrest built for long desk hours."
+      },
+      highlights: {
+        ar: [
+          "مسند ظهر يميل حتى 135° مع مسند قدم قابل للسحب للاستراحة.",
+          "تصميم واسع ومتين يتحمل ساعات العمل المكتبي الطويلة براحة.",
+          "توفير مباشر قدره 585 ر.س مقارنة بالسعر السابق."
+        ],
+        en: [
+          "Reclines smoothly from 90° to 135° with a pull-out footrest for breaks.",
+          "Spacious padded frame crafted for comfortable full-day desk sessions.",
+          "Direct 585 SAR savings below its previous retail listing."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/71wZWHZH-CL._AC_SF226,226_QL85_.jpg"
+    },
+    {
+      id: "apple-earpods-usbc",
+      asin: "B0DD413Q9J",
+      category: "tech",
+      featured: true,
+      deal: false,
+      price: 79,
+      originalPrice: null,
+      rating: 4.5,
+      reviews: 1101,
+      badge: { ar: "الأكثر مبيعًا", en: "Bestseller", tone: "dark" },
+      title: {
+        ar: "سماعات Apple EarPods بمنفذ USB-C",
+        en: "Apple EarPods (USB-C)"
+      },
+      description: {
+        ar: "تصميم مريح داخل الأذن مع ميكروفون واضح وتحكم مدمج بالصوت والمكالمات دون الحاجة للشحن.",
+        en: "Comfortable wired fit with a clear built-in mic and inline controls — zero charging required."
+      },
+      highlights: {
+        ar: [
+          "توصيل فوري عبر USB-C مع هواتف iPhone الحديثة وأجهزة iPad وMac.",
+          "ميكروفون سلكي واضح جدًا للمكالمات والاجتماعات اليومية.",
+          "لا تحتاج شحنًا أو اقتران Bluetooth — عملية دائمًا في الحقيبة."
+        ],
+        en: [
+          "Plug-and-play USB-C connection for modern iPhone, iPad, and Mac devices.",
+          "Consistently crisp wired microphone for calls and online meetings.",
+          "Zero batteries or pairing headaches — ready whenever you need them."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/31F-shG0yAL._AC_.jpg"
+    },
+    {
+      id: "fujifilm-instax-mini-10",
+      asin: "B0000AISMR",
+      category: "tech",
+      featured: true,
+      deal: false,
+      price: 35,
+      originalPrice: null,
+      rating: 4.5,
+      reviews: 227660,
+      badge: { ar: "رائج جدًا", en: "Trending", tone: "dark" },
+      title: {
+        ar: "فيلم فوري Fujifilm instax Mini (10 صور)",
+        en: "Fujifilm instax Mini Instant Film (10 Exposures)"
+      },
+      description: {
+        ar: "عبوة 10 صور فورية بألوان مشرقة متوافقة مع كاميرات instax Mini لتوثيق اللحظات والذكريات فورًا.",
+        en: "10 crisp, vibrant instant prints compatible with all instax Mini cameras for quick keepsakes."
+      },
+      highlights: {
+        ar: [
+          "تقييم مرتفع عبر أكثر من 227 ألف مراجعة عالميًا.",
+          "متوافق مع جميع كاميرات سلسلة instax Mini والطابعات الفورية.",
+          "حجم عملي مثالي للهدايا والألبومات والمناسبات."
+        ],
+        en: [
+          "Battle-tested favorite backed by over 227,000 customer reviews.",
+          "Works with every instax Mini camera and compatible pocket printer.",
+          "Credit-card sized glossy prints ideal for albums and gifting."
+        ]
+      },
+      image: "assets/img/item-instax.jpg"
+    },
+    {
+      id: "alfanar-extension-3",
+      asin: "B09X5J7R6T",
+      category: "home",
+      featured: true,
+      deal: false,
+      price: 39.29,
+      originalPrice: null,
+      rating: 4.6,
+      reviews: 1453,
+      badge: { ar: "الأعلى تقييمًا", en: "Top rated", tone: "success" },
+      title: {
+        ar: "توصيلة كهربائية الفنار 13 أمبير (3 مخارج)",
+        en: "alfanar 13A Extension Cord (3 Sockets)"
+      },
+      description: {
+        ar: "توصيلة كهربائية موثوقة بثلاثة مخارج وحماية من زيادة الحمل مناسبة للاستخدام المنزلي والمكتبي اليومي.",
+        en: "Reliable 3-socket power strip with overload protection designed for safe home and desk use."
+      },
+      highlights: {
+        ar: [
+          "علامة محلية معروفة باعتمادية الأمان والجودة في المنازل السعودية.",
+          "حماية مدمجة من التحميل الزائد مع مفتاح تحكم واضح.",
+          "مثالية لتشغيل أجهزة المكتب أو غرفة المعيشة بأمان."
+        ],
+        en: [
+          "Trusted Saudi brand known for dependable home electrical safety.",
+          "Built-in overload protection paired with a sturdy master switch.",
+          "Great everyday fit for living room corners and workstation setups."
+        ]
+      },
+      image: "assets/img/item-extension.png"
+    },
+    {
+      id: "loreal-elvive-oil-100",
+      asin: "B07MTYJXLS",
+      category: "beauty",
+      featured: true,
+      deal: false,
+      price: 29.95,
+      originalPrice: null,
+      rating: 4.6,
+      reviews: 1304,
+      badge: { ar: "الأعلى تقييمًا", en: "Top rated", tone: "success" },
+      title: {
+        ar: "سيروم زيت الشعر L'Oréal Elvive Extraordinary Oil (100 مل)",
+        en: "L'Oréal Paris Elvive Extraordinary Oil Serum (100ml)"
+      },
+      description: {
+        ar: "زيت خفيف بتركيبة مغذية يمنح الشعر لمعانًا ونعومة ويحمي من الجفاف والحرارة دون إثقال.",
+        en: "Lightweight nourishing hair oil that tames frizz, boosts shine, and shields against heat without residue."
+      },
+      highlights: {
+        ar: [
+          "تركيبة خفيفة غير دهنية مناسبة للاستخدام قبل أو بعد التصفيف.",
+          "يخفف الهيشان ويمنح لمعانًا ناعمًا يدوم خلال اليوم.",
+          "عبوة 100 مل تدوم طويلًا بسعر اقتصادي أقل من 30 ر.س."
+        ],
+        en: [
+          "Non-greasy lightweight blend suited for damp or dry styling.",
+          "Smooths frizz and leaves a natural glossy finish all day.",
+          "100ml bottle delivers lasting value under 30 SAR."
+        ]
+      },
+      image: "https://images-eu.ssl-images-amazon.com/images/I/511R1bI-0hL._AC_UL600_SR600,400_.jpg"
+    },
+    {
+      id: "qv-cream-500g",
+      asin: "B01AVQUFUW",
+      category: "beauty",
+      featured: true,
+      deal: false,
+      price: 70,
+      originalPrice: null,
+      rating: 4.2,
+      reviews: 12495,
+      badge: { ar: "اختيار عائلي", en: "Family pick", tone: "dark" },
+      title: {
+        ar: "كريم مرطب للبشرة الجافة QV Cream بضغاط (500 جم)",
+        en: "QV Cream Moisturiser Pump (500g)"
+      },
+      description: {
+        ar: "ترطيب يومي غني وخالٍ من العطور مناسب للبشرة الجافة والحساسة مع عبوة ضغاط عملية للمنزل.",
+        en: "Fragrance-free daily hydration tailored for dry and sensitive skin in an easy-use family pump bottle."
+      },
+      highlights: {
+        ar: [
+          "خالٍ من العطور ومناسب للبشرة الحساسة والجافة لجميع أفراد العائلة.",
+          "عبوة ضغاط عملية بسعة 500 جم تقلل الفوضى وسهلة الاستخدام يوميًا.",
+          "موثوق لدى أكثر من 12 ألف مراجع في قوائم العناية بالبشرة."
+        ],
+        en: [
+          "Fragrance-free formula gentle enough for sensitive, dry skin.",
+          "Convenient 500g pump dispenser built for daily family routines.",
+          "Backed by over 12,000 skincare shopper ratings."
+        ]
+      },
+      image: "assets/img/item-qv.jpg"
+    },
+    {
+      id: "nivea-hyaluron-625",
+      asin: "B07P8P7ZX6",
+      category: "beauty",
+      featured: false,
+      deal: false,
+      price: 26.46,
+      originalPrice: null,
+      rating: 4.4,
+      reviews: 4202,
+      badge: { ar: "اختيار شائع", en: "Popular", tone: "dark" },
+      title: {
+        ar: "لوشن الجسم NIVEA بالهيالورونيك (625 مل)",
+        en: "NIVEA Hyaluron Moisturising Body Lotion (625ml)"
+      },
+      description: {
+        ar: "لوشن سريع الامتصاص بحمض الهيالورونيك لترطيب عميق يدوم طويلًا بحجم اقتصادي.",
+        en: "Fast-absorbing body lotion enriched with hyaluronic acid for lasting hydration in a generous size."
+      },
+      highlights: {
+        ar: [
+          "سريع الامتصاص لا يترك إحساسًا لزجًا بعد الاستخدام.",
+          "مدعّم بحمض الهيالورونيك لترطيب عميق يدوم طويلًا.",
+          "حجم عائلي كبير 625 مل بسعر اقتصادي ممتاز."
+        ],
+        en: [
+          "Quick-absorbing texture that avoids sticky residue.",
+          "Enriched with hyaluronic acid for deep everyday moisture.",
+          "Generous 625ml pump bottle at a budget-friendly price."
+        ]
+      },
+      image: "https://images-eu.ssl-images-amazon.com/images/I/61k-9YsumtL._AC_UL600_SR600,400_.jpg"
+    },
+    {
+      id: "garnier-avocado-shampoo",
+      asin: "B0CM9Z3SQC",
+      category: "beauty",
+      featured: false,
+      deal: false,
+      price: 19.95,
+      originalPrice: null,
+      rating: 4.4,
+      reviews: 1997,
+      badge: { ar: "قيمة ممتازة", en: "Great value", tone: "success" },
+      title: {
+        ar: "شامبو Garnier Ultra Doux بالأفوكادو والشيا (1000 مل)",
+        en: "Garnier Ultra Doux Avocado & Shea Shampoo (1000ml)"
+      },
+      description: {
+        ar: "شامبو مغذٍ للشعر الجاف أو المتجعد بزيت الأفوكادو وزبدة الشيا في عبوة لتر كاملة.",
+        en: "Nourishing shampoo with avocado oil and shea butter for dry hair, sized in a value 1L bottle."
+      },
+      highlights: {
+        ar: [
+          "عبوة لتر كاملة (1000 مل) بسعر أقل من 20 ر.س.",
+          "مغذٍ بزيت الأفوكادو وزبدة الشيا لتنعيم الشعر الجاف.",
+          "مثالي للاستخدام اليومي وللعائلات."
+        ],
+        en: [
+          "Full 1-liter family bottle priced under 20 SAR.",
+          "Infused with avocado oil and shea butter to soften dry hair.",
+          "Balanced daily value with strong repeat-buyer ratings."
+        ]
+      },
+      image: "https://images-eu.ssl-images-amazon.com/images/I/51k1B2Yz9XL._AC_UL600_SR600,400_.jpg"
+    },
+    {
+      id: "huawei-band-11",
+      asin: "B0GKRGHNQ1",
+      category: "fitness",
+      featured: true,
+      deal: false,
+      price: 149,
+      originalPrice: null,
+      rating: 4.5,
+      reviews: 1067,
+      badge: { ar: "لياقة ذكية", en: "Smart pick", tone: "success" },
+      title: {
+        ar: "سوار اللياقة الذكي HUAWEI Band 11",
+        en: "HUAWEI Band 11 Fitness Tracker"
+      },
+      description: {
+        ar: "تصميم نحيف وخفيف لتتبع النوم والنشاط البدني والمؤشرات الصحية طوال اليوم مع توافق iOS وAndroid.",
+        en: "Ultra-slim everyday wearable with sleep tracking, all-day health monitoring, and iOS/Android support."
+      },
+      highlights: {
+        ar: [
+          "وزن خفيف وتصميم نحيف مريح للارتداء أثناء النوم والتمرين.",
+          "يتتبع الخطوات ومعدل النبض وجودة النوم على مدار اليوم.",
+          "متوافق مع أجهزة iPhone وAndroid بتكلفة أقل من الساعات الذكية الكبيرة."
+        ],
+        en: [
+          "Featherlight slim band built for 24/7 sleep and workout comfort.",
+          "Tracks steps, heart rate, and sleep stages throughout the day.",
+          "Compatible with both iOS and Android at a fraction of smartwatch cost."
+        ]
+      },
+      image: "assets/img/item-band.jpg"
+    },
+    {
+      id: "niyikow-hand-grip",
+      asin: "B0838G23M1",
+      category: "fitness",
+      featured: false,
+      deal: false,
+      price: 11,
+      originalPrice: null,
+      rating: 4.3,
+      reviews: 4000,
+      badge: { ar: "سعر اقتصادي", en: "Budget pick", tone: "dark" },
+      title: {
+        ar: "مقوي قبضة اليد القابل للتعديل NIYIKOW",
+        en: "NIYIKOW Adjustable Hand Grip Strengthener"
+      },
+      description: {
+        ar: "أداة عملية لتقوية اليد والساعد مع مقاومة قابلة للتعديل وحجم مدمج يناسب المنزل أو المكتب.",
+        en: "Compact adjustable-resistance grip trainer for forearm strength at home, at the gym, or by your desk."
+      },
+      highlights: {
+        ar: [
+          "مقاومة قابلة للتدرّج تناسب المبتدئين والمتقدمين.",
+          "مقابض مريحة وحجم صغير سهل الحمل في الجيب أو الحقيبة.",
+          "سعر رمزي 11 ر.س مع أكثر من 4 آلاف تقييم."
+        ],
+        en: [
+          "Dial-adjustable resistance fits beginners through daily lifters.",
+          "Ergonomic non-slip grip compact enough for any desk drawer or bag.",
+          "Only 11 SAR with 4,000+ verified shopper ratings."
+        ]
+      },
+      image: "assets/img/item-handgrip.png"
+    },
+    {
+      id: "double-a-paper-a4",
+      asin: "B000OZEY3A",
+      category: "office",
+      featured: false,
+      deal: false,
+      price: 29,
+      originalPrice: null,
+      rating: 4.6,
+      reviews: 4718,
+      badge: { ar: "الأعلى تقييمًا", en: "Top rated", tone: "success" },
+      title: {
+        ar: "ورق طباعة Double A مقاس A4 (500 ورقة)",
+        en: "Double A Copy Paper A4 (500 Sheets)"
+      },
+      description: {
+        ar: "ورق طباعة عالي الجودة ناعم السطح يقلل من انحشار الطابعة ويمنح نصًا واضحًا على الوجهين.",
+        en: "Smooth, jam-free A4 paper designed for crisp double-sided office and home printing."
+      },
+      highlights: {
+        ar: [
+          "ملمس ناعم وسمك ممتاز للطباعة على الوجهين بدون تشويش.",
+          "يقلل احتمالية انحشار الورق في الطابعات المنزلية والمكتبية.",
+          "تقييم 4.6 من أكثر من 4,700 مراجعة."
+        ],
+        en: [
+          "Smooth high-opacity finish built for sharp double-sided prints.",
+          "Engineered to minimize jams in home and office printers.",
+          "4.6-star average across more than 4,700 reviews."
+        ]
+      },
+      image: "https://images-na.ssl-images-amazon.com/images/P/B000OZEY3A.01.L.jpg"
+    },
+    {
+      id: "nano-double-sided-tape",
+      asin: "B089K5VM66",
+      category: "office",
+      featured: false,
+      deal: false,
+      price: 4,
+      originalPrice: null,
+      rating: 4.1,
+      reviews: 1817,
+      badge: { ar: "سعر اقتصادي", en: "Budget pick", tone: "dark" },
+      title: {
+        ar: "شريط لاصق نانو شفاف قابل للغسل وإعادة الاستخدام",
+        en: "Washable Reusable Nano Double-Sided Tape"
+      },
+      description: {
+        ar: "حل عملي لتثبيت الكوابل والإكسسوارات والسجاد دون ثقب الجدران أو ترك أثر لاصق.",
+        en: "Practical no-drill silicone tape for securing cables, small decor, and mats without residue."
+      },
+      highlights: {
+        ar: [
+          "يُزال بسهولة دون ترك بقايا لاصقة على المكاتب والجدران.",
+          "قابل للغسل بالماء وإعادة الاستخدام عدة مرات.",
+          "حل اقتصادي ذكي بسعر 4 ر.س فقط."
+        ],
+        en: [
+          "Peels away cleanly without leaving sticky marks on desks or walls.",
+          "Rinse with water and air-dry to restore grip multiple times.",
+          "Ultra-handy organizer staple at just 4 SAR."
+        ]
+      },
+      image: "https://images-na.ssl-images-amazon.com/images/P/B089K5VM66.01.L.jpg"
+    },
+    {
+      id: "skytouch-microfiber-towels",
+      asin: "B0DKF7F996",
+      category: "automotive",
+      featured: true,
+      deal: false,
+      price: 13.9,
+      originalPrice: null,
+      rating: 4.5,
+      reviews: 8174,
+      badge: { ar: "قيمة ممتازة", en: "Great value", tone: "success" },
+      title: {
+        ar: "مناشف مايكروفايبر لتنظيف وتلميع السيارة SKY TOUCH",
+        en: "SKY TOUCH Microfiber Car Cleaning Towels"
+      },
+      description: {
+        ar: "مناشف عالية الامتصاص وناعمة على الطلاء لتجفيف وتنظيف السيارة من الداخل والخارج دون خدش.",
+        en: "Soft, high-absorbency detailing cloths safe on paint and interior trim for streak-free finishes."
+      },
+      highlights: {
+        ar: [
+          "ألياف ناعمة وآمنة على طلاء السيارة والزجاج والشاشات الداخلية.",
+          "قدرة امتصاص عالية لتجفيف سريع دون خطوط أو وبر.",
+          "الأعلى شعبية في قسم السيارات بأكثر من 8,100 تقييم."
+        ],
+        en: [
+          "Lint-free fibers safe on clear coat, glass, and cabin touchscreens.",
+          "High absorbency cuts drying time after every wash.",
+          "Automotive crowd favorite with 8,100+ buyer reviews."
+        ]
+      },
+      image: "https://images-na.ssl-images-amazon.com/images/P/B0DKF7F996.01.L.jpg"
+    },
+    {
+      id: "areon-car-freshener",
+      asin: "B00INZWF5M",
+      category: "automotive",
+      featured: false,
+      deal: false,
+      price: 5.3,
+      originalPrice: null,
+      rating: 4.4,
+      reviews: 12000,
+      badge: { ar: "سعر اقتصادي", en: "Budget pick", tone: "dark" },
+      title: {
+        ar: "معطر سيارة معلق Areon",
+        en: "Areon Hanging Car Air Freshener"
+      },
+      description: {
+        ar: "معطر سيارة كلاسيكي برائحة منعشة تدوم طويلًا وسهل التعليق على المرآة الداخلية.",
+        en: "Classic long-lasting hanging air freshener for a clean, pleasant cabin scent on daily drives."
+      },
+      highlights: {
+        ar: [
+          "رائحة منعشة ومتوازنة لا تسبب إزعاجًا في الرحلات اليومية.",
+          "حجم خفيف وسهل التعليق بسعر 5.30 ر.س.",
+          "أكثر من 12,000 تقييم إيجابي من المستخدمين."
+        ],
+        en: [
+          "Balanced fresh scent suited for everyday commuting.",
+          "Simple hanging design at an easy 5.30 SAR price.",
+          "Over 12,000 shopper reviews globally."
+        ]
+      },
+      image: "https://images-na.ssl-images-amazon.com/images/P/B00INZWF5M.01.L.jpg"
+    },
+    {
+      id: "liqui-moly-injector-cleaner",
+      asin: "B001CZKC3M",
+      category: "automotive",
+      featured: false,
+      deal: false,
+      price: 43.35,
+      originalPrice: null,
+      rating: 4.4,
+      reviews: 6224,
+      badge: null,
+      title: {
+        ar: "منظف بخاخات الوقود Liqui Moly (300 مل)",
+        en: "Liqui Moly Fuel Injection Cleaner (300ml)"
+      },
+      description: {
+        ar: "يساعد على إزالة الترسبات من نظام الوقود وتحسين استجابة المحرك وكفاءة الاستهلاك.",
+        en: "Helps clear fuel-system deposits to support smoother engine response and efficient combustion."
+      },
+      highlights: {
+        ar: [
+          "علامة ألمانية متخصصة في العناية بالمحركات وأنظمة الوقود.",
+          "يُضاف مباشرة إلى خزان الوقود بسهولة دون أدوات.",
+          "موثوق بأكثر من 6,200 تقييم وتكرار شراء مستمر."
+        ],
+        en: [
+          "German engineering specialty additive for fuel-injection care.",
+          "Direct pour-in bottle requires zero tools or shop visit.",
+          "Over 6,200 reviews from drivers maintaining smooth performance."
+        ]
+      },
+      image: "https://images-na.ssl-images-amazon.com/images/P/B001CZKC3M.01.L.jpg"
+    },
+    {
+      id: "showtop-drying-towel",
+      asin: "B08GS6N8MF",
+      category: "automotive",
+      featured: false,
+      deal: false,
+      price: 13.9,
+      originalPrice: null,
+      rating: 4.2,
+      reviews: 3474,
+      badge: null,
+      title: {
+        ar: "منشفة تجفيف سيارة فائقة الامتصاص ShowTop",
+        en: "ShowTop Microfiber Car Drying Towel"
+      },
+      description: {
+        ar: "قماش مايكروفايبر كثيف لتجفيف سريع بعد غسيل السيارة وتقليل بقع الماء على الزجاج والبدن.",
+        en: "Plush microfiber weave that absorbs water rapidly after washes to cut down on water spots."
+      },
+      highlights: {
+        ar: [
+          "نسيج كثيف يلتقط قطرات الماء بسرعة بعد الغسيل.",
+          "قابلة للغسل وإعادة الاستخدام لعشرات المرات.",
+          "سعر اقتصادي منافس لعدة غسيل السيارة المنزلية."
+        ],
+        en: [
+          "Dense plush pile picks up water drops rapidly without scratching.",
+          "Washable and reusable across dozens of weekend car washes.",
+          "Affordable essential for any home detailing kit."
+        ]
+      },
+      image: "https://images-na.ssl-images-amazon.com/images/P/B08GS6N8MF.01.L.jpg"
+    },
+    {
+      id: "thermal-base-layer",
+      asin: "B0H5WMNQVF",
+      category: "fashion",
+      featured: true,
+      deal: false,
+      price: 49.99,
+      originalPrice: null,
+      rating: 4.2,
+      reviews: 850,
+      badge: { ar: "رائج موسميًا", en: "Seasonal pick", tone: "dark" },
+      title: {
+        ar: "طقم ملابس حرارية داخلية قابلة للتنفس",
+        en: "Breathable Thermal Underwear Base Layer"
+      },
+      description: {
+        ar: "طقم شتوي مريح يحفظ دفء الجسم مع نسيج مرن يسمح بالتهوية للاستخدام اليومي أو السفر.",
+        en: "Warm, breathable winter base layer with flexible comfort for chilly mornings and travel."
+      },
+      highlights: {
+        ar: [
+          "نسيج دافئ وخفيف تحت الملابس دون إحساس بالثقل.",
+          "مناسب لأجواء الشتاء في المملكة والرحلات الباردة.",
+          "سعر متوازن أقل من 50 ر.س."
+        ],
+        en: [
+          "Warm, lightweight layering fabric that sits smoothly under outerwear.",
+          "Well suited for cool desert nights and winter travel.",
+          "Priced right under 50 SAR."
+        ]
+      },
+      image: "assets/img/item-thermal.png"
+    },
+    {
+      id: "infino-cotton-socks-5",
+      asin: "B0CR7CPJDV",
+      category: "fashion",
+      featured: false,
+      deal: false,
+      price: 39.99,
+      originalPrice: null,
+      rating: 4.3,
+      reviews: 1200,
+      badge: { ar: "عبوة 5 أزواج", en: "5-pack", tone: "success" },
+      title: {
+        ar: "جوارب قطنية يومية infino (5 أزواج)",
+        en: "infino Combed Cotton Socks (5 Pairs)"
+      },
+      description: {
+        ar: "مجموعة 5 أزواج من الجوارب القطنية المريحة بألوان محايدة عملية تناسب العمل والرياضة.",
+        en: "Everyday pack of 5 soft cotton crew socks in versatile neutral shades for work and casual wear."
+      },
+      highlights: {
+        ar: [
+          "قيمة عملية (حوالي 8 ر.س للزوج الواحد).",
+          "ألوان محايدة يسهل تنسيقها مع الأحذية اليومية والرسمية.",
+          "مريحة وتسمح بالتهوية طوال اليوم."
+        ],
+        en: [
+          "Smart everyday value at roughly 8 SAR per pair.",
+          "Neutral tones pair effortlessly with sneakers or dress shoes.",
+          "Breathable cotton blend built for all-day wear."
+        ]
+      },
+      image: "assets/img/item-socks.png"
+    }
+  ],
+
+  i18n: {
+    ar: {
+      pageTitle: "تطبيق سوق ميكس | اختيارات وعروض Amazon.sa",
+      metaDesc: "تطبيق سوق ميكس (PWA + Android): اكتشف وقارن واحفظ أفضل منتجات وعروض Amazon.sa بالريال السعودي بالعربية والإنجليزية.",
+      brand: "سوق ميكس",
+      brandSub: "تطبيق الاختيارات الذكية",
+      langToggle: "English",
+      langToggleAria: "Switch language to English",
+      themeToDark: "الوضع الداكن",
+      themeToLight: "الوضع الفاتح",
+      themeToggleAria: "تبديل مظهر التطبيق",
+      searchShortcutAria: "البحث في المنتجات",
+      installBtnShort: "تثبيت",
+
+      navHome: "الرئيسية",
+      navDeals: "العروض",
+      navExplore: "الكتالوج",
+      navCompare: "المقارنة",
+      navSaved: "حسابي",
+
+      homeEyebrow: "مختارات اليوم · بالريال السعودي",
+      homeTitle: "اختيارات تستحق وقتك وميزانيتك.",
+      homeSubtitle: "نبحث، نرتّب، ونجمع لك منتجات عملية من Amazon.sa في تطبيق واحد سريع بدون ازدحام.",
+      homeSearchPlaceholder: "ابحث عن سماعة، مكنسة، عناية، سيارة...",
+      homeExploreBtn: "استكشف الكتالوج",
+      homeDealsBtn: "تصفح العروض",
+      spotlightKicker: "عرض اليوم الأبرز",
+      spotlightSavings: (amt) => `وفّر ${amt}`,
+      categoriesHeading: "تصفّح حسب الفئة",
+      categoriesAllBtn: "الكل",
+      trendingHeading: "الأكثر طلبًا الآن",
+      trendingSub: "منتجات مجربة بتقييمات مرتفعة",
+      budgetHeading: "اختيارات ذكية أقل من 50 ر.س",
+      budgetSub: "عملية للمنزل والمكتب والسيارة بميزانية مريحة",
+      seeAll: "عرض الكل",
+      installBannerTitle: "ثبّت تطبيق سوق ميكس على جوالك",
+      installBannerSub: "يعمل فورًا على iPhone كـ PWA وعلى Android كـ APK مباشر.",
+      installBannerCta: "خيارات التثبيت",
+
+      dealsTitle: "أبرز العروض والتخفيضات",
+      dealsSub: "مقارنة شفافة بين السعر الحالي والسابق بالريال السعودي.",
+      dealsTotalLabel: "إجمالي التوفير المتاح في العروض الحالية",
+      dealsChipAll: "كل العروض",
+      dealsChip35: "خصم 35% فأعلى",
+      dealsChipUnder100: "أقل من 100 ر.س",
+      dealsSavedTag: (amt) => `توفير ${amt}`,
+
+      exploreTitle: "كتالوج سوق ميكس",
+      exploreSub: "20 منتجًا منقّحًا ومرتبطًا مباشرة بصفحات Amazon.sa.",
+      searchPlaceholder: "ابحث بالاسم أو الفئة أو الاستخدام...",
+      sortLabel: "ترتيب المنتجات",
+      sortFeatured: "مميز",
+      sortRating: "الأعلى تقييمًا",
+      sortReviews: "الأكثر مراجعة",
+      sortPriceAsc: "السعر: الأقل أولًا",
+      sortPriceDesc: "السعر: الأعلى أولًا",
+      ratingLabel: "التقييم",
+      ratingAll: "كل التقييمات",
+      rating45: "4.5 فأعلى",
+      rating43: "4.3 فأعلى",
+      maxPriceLabel: "الحد الأعلى:",
+      resetAll: "إعادة ضبط الكل",
+      categoryFavs: "المفضلة",
+      resultsCount: (n) => (n === 1 ? "منتج واحد" : n === 2 ? "منتجان" : n >= 3 && n <= 10 ? `${n} منتجات` : `${n} منتجًا`),
+      reviewsShort: (n) => `${n.toLocaleString("en-US")} تقييم`,
+      currency: "ر.س",
+      emptyTitle: "لا توجد منتجات مطابقة",
+      emptySub: "جرّب تعديل كلمات البحث أو إعادة ضبط الفلاتر لعرض جميع الاختيارات.",
+      emptyFavTitle: "قائمة المفضلة فارغة حاليًا",
+      emptyFavSub: "اضغط أيقونة القلب على أي منتج لحفظه والرجوع إليه وحساب الإجمالي.",
+
+      compareTitle: "المقارنة الذكية",
+      compareSub: (max) => `قارن حتى ${max} منتجات جنبًا إلى جنب لاختيار الأنسب لميزانيتك.`,
+      compareClear: "مسح الكل",
+      compareEmptyTitle: "ابدأ المقارنة في ثوانٍ",
+      compareEmptySub: "أضف منتجين على الأقل لمشاهدة فرق السعر والتقييم والمزايا مباشرة.",
+      compareQuickAdd: "إضافة سريعة للمقارنة",
+      compareRowProduct: "المنتج",
+      compareRowCategory: "التصنيف",
+      compareRowPrice: "السعر",
+      compareRowRating: "التقييم",
+      compareRowHighlights: "أبرز النقاط",
+      compareRowAction: "الانتقال",
+      compareBestPrice: "أقل سعر",
+      compareBestRating: "أعلى تقييم",
+      compareRemove: "إزالة",
+      compareOpenAmazon: "افتح في Amazon.sa",
+
+      savedTitle: "قائمتي والتطبيق",
+      savedSub: "منتجاتك المحفوظة، حاسبة الإجمالي، وتثبيت التطبيق على جهازك.",
+      sharedListBanner: "تم فتح قائمة مختارات مشاركة معك وإضافتها إلى مفضلاتك.",
+      savedEmptyTitle: "لم تحفظ منتجات بعد",
+      savedEmptySub: "اضغط القلب على أي منتج لبناء قائمتك الخاصة وحساب قيمتها الإجمالية.",
+      bundleTotalLabel: "إجمالي المنتجات المحفوظة",
+      bundleItemsLabel: (n) => `${n} ${n === 1 ? "منتج" : n === 2 ? "منتجان" : "منتجات"}`,
+      shareListWhatsApp: "مشاركة واتساب",
+      copyListLink: "نسخ رابط القائمة",
+
+      installCenterTitle: "تثبيت تطبيق سوق ميكس",
+      installCenterSub: "استمتع بوصول سريع وتصفح دون اتصال من شاشتك الرئيسية.",
+      installPwaTitle: "تطبيق الويب التقدمي (PWA)",
+      installPwaDesc: "مثالي لـ iPhone وAndroid وسطح المكتب بدون متجر.",
+      installPwaBtn: "تثبيت التطبيق الآن",
+      installPwaInstalled: "التطبيق مثبّت بالفعل",
+      iosGuideTitle: "التثبيت على iPhone / iPad (Safari)",
+      iosStep1: "اضغط زر المشاركة (المربع مع السهم للأعلى) في شريط Safari.",
+      iosStep2: "اختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen).",
+      iosStep3: "اضغط «إضافة» وسيظهر تطبيق سوق ميكس كأيقونة مستقلة.",
+      androidApkTitle: "تطبيق أندرويد الأصلي (APK)",
+      androidApkDesc: "نسخة v1.0.0 · يعمل على Android 7.0+ (تصفح + دعم زر الرجوع).",
+      androidApkBtn: "تحميل APK للأندرويد",
+
+      prefsTitle: "إعدادات التطبيق",
+      prefLangLabel: "لغة التطبيق",
+      prefThemeLabel: "المظهر",
+
+      suggestTitle: "اقترح منتجًا أو اطلب تنبيه سعر",
+      suggestSub: "تبحث عن منتج معين في Amazon.sa؟ أرسله لنا لنراجعه ونضيفه للكتالوج.",
+      suggestInputPlaceholder: "اسم المنتج أو رابط Amazon.sa...",
+      suggestEmailPlaceholder: "بريدك الإلكتروني (اختياري)",
+      suggestBtn: "إرسال الاقتراح",
+      suggestError: "يرجى كتابة اسم المنتج أو رابطه.",
+      suggestSuccess: "شكرًا! تم تسجيل اقتراحك بنجاح.",
+      suggestOffline: "تم حفظ اقتراحك محليًا وسيُرسل عند الاتصال بالخادم.",
+
+      newsTitle: "نشرة العروض الجديدة",
+      newsSub: "بريد واحد مختصر عند توفر تخفيضات تستحق وقتك.",
+      newsPlaceholder: "بريدك الإلكتروني",
+      newsBtn: "اشتراك",
+      newsError: "يرجى إدخال بريد إلكتروني صحيح.",
+      newsSuccess: "شكرًا لاشتراكك! تم تسجيل بريدك بنجاح.",
+      newsOffline: "تم حفظ اشتراكك محليًا في هذا الجهاز.",
+
+      legalTitle: "الشفافية والسياسات",
+      linkAbout: "من نحن",
+      linkPrivacy: "سياسة الخصوصية",
+      linkTerms: "الشروط وإفصاح الروابط التابعة",
+      footerCopyright: "© 2026 سوق ميكس · v1.0.0",
+      footerDisclosure: "بصفتنا شريكًا في برنامج أمازون، نحقق عائدًا من عمليات الشراء المؤهلة دون أي تكلفة إضافية عليك.",
+
+      sheetHighlightsTitle: "لماذا اخترناه؟",
+      sheetAddFav: "حفظ في المفضلة",
+      sheetSavedFav: "محفوظ في المفضلة",
+      sheetAddCompare: "أضف للمقارنة",
+      sheetInCompare: "في المقارنة",
+      sheetShare: "مشاركة المنتج",
+      sheetBuyAmazon: "عرض وشراء من Amazon.sa",
+      sheetCloseAria: "إغلاق النافذة",
+
+      cardDetails: "التفاصيل",
+      cardCompare: "قارن",
+      cardCompared: "مضاف",
+      cardBuy: "أمازون",
+      cardFavAddAria: "إضافة إلى المفضلة",
+      cardFavRemoveAria: "إزالة من المفضلة",
+
+      toastCopied: "تم النسخ بنجاح",
+      toastFavAdded: "أُضيف إلى المفضلة",
+      toastFavRemoved: "أُزيل من المفضلة",
+      toastCompAdded: "أُضيف إلى المقارنة",
+      toastCompRemoved: "أُزيل من المقارنة",
+      toastCompMax: (n) => `يمكن مقارنة حتى ${n} منتجات فقط`,
+      toastReset: "تمت إعادة ضبط جميع الفلاتر والترتيب",
+      toastInstallIos: "للتثبيت على iPhone: اضغط زر المشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية»",
+      shareMessage: "شاهد اختيارات سوق ميكس من Amazon.sa:",
+      shareListMessage: "قائمة مختاراتي على سوق ميكس:",
+      whatsAppText: "واتساب",
+      xText: "𝕏 إكس",
+      closeText: "إغلاق",
+
+      legal: {
+        about: {
+          title: "من نحن",
+          body: `
+            <p>تطبيق <strong>سوق ميكس</strong> نقطة بداية هادئة تساعد المتسوقين في المملكة العربية السعودية على الوصول السريع إلى منتجات عملية وموثوقة من <strong>Amazon.sa</strong> دون التشتت بين آلاف القوائم المكررة.</p>
+            <h3>كيف نختار المنتجات؟</h3>
+            <ul>
+              <li>نراجع التقييمات والمراجعات الحقيقية والأسعار بالريال السعودي.</li>
+              <li>نلخّص فائدة كل منتج في 3 نقاط واضحة باللغتين العربية والإنجليزية.</li>
+              <li>نوفر مقارنة جانبية وحاسبة إجمالي وقوائم قابلة للمشاركة قبل الشراء.</li>
+            </ul>
+            <h3>التواصل</h3>
+            <p>للاستفسارات أو اقتراح منتجات: <a href="mailto:hello@souqmix.example" style="color:var(--accent);text-decoration:underline;">hello@souqmix.example</a></p>
+          `
+        },
+        privacy: {
+          title: "سياسة الخصوصية",
+          body: `
+            <p>لا يتطلب استخدام تطبيق سوق ميكس إنشاء حساب، ولا يحتوي على أي أدوات تتبع إعلانية من جهات خارجية.</p>
+            <h3>التخزين المحلي</h3>
+            <ul>
+              <li>نستخدم التخزين المحلي (<code>localStorage</code>) لحفظ اللغة، المظهر، المفضلة، وقائمة المقارنة على جهازك فقط.</li>
+              <li>تُحفظ الاقتراحات أو الاشتراكات البريدية فقط عند إرسالها طوعًا من النماذج داخل التطبيق.</li>
+            </ul>
+            <h3>الروابط الخارجية</h3>
+            <p>عند الانتقال إلى صفحة أي منتج، ستُفتح على <strong>Amazon.sa</strong> وتخضع هناك لسياسة خصوصية أمازون.</p>
+          `
+        },
+        terms: {
+          title: "الشروط وإفصاح الروابط التابعة",
+          body: `
+            <p>بصفتنا شريكًا في برنامج شركاء أمازون (Amazon Associates)، قد نحقق عمولة من عمليات الشراء المؤهلة التي تتم عبر روابطنا إلى <strong>Amazon.sa</strong>، وذلك <strong>دون أي تكلفة إضافية عليك</strong>.</p>
+            <h3>دقة الأسعار والتوفر</h3>
+            <p>تعكس الأسعار والتقييمات البيانات وقت المراجعة وقد تتغير على موقع Amazon.sa في أي وقت. السعر النهائي وتكلفة الشحن وسياسة الاسترجاع هي دائمًا كما تظهر في صفحة الدفع لدى أمازون.</p>
+            <h3>طبيعة الخدمة</h3>
+            <p>تطبيق سوق ميكس دليل ترشيح ومقارنة معلوماتية فقط، ولا يبيع المنتجات مباشرة أو يتولى الدفع أو الشحن.</p>
+          `
+        }
+      }
+    },
+
+    en: {
+      pageTitle: "Souq Mix App | Curated Amazon.sa Picks & Deals",
+      metaDesc: "Souq Mix App (PWA + Android): Discover, compare, and bookmark curated Amazon.sa products and deals in Saudi Riyals.",
+      brand: "Souq Mix",
+      brandSub: "Smart Curation App",
+      langToggle: "العربية",
+      langToggleAria: "التبديل إلى اللغة العربية",
+      themeToDark: "Dark mode",
+      themeToLight: "Light mode",
+      themeToggleAria: "Toggle color theme",
+      searchShortcutAria: "Search products",
+      installBtnShort: "Install",
+
+      navHome: "Home",
+      navDeals: "Deals",
+      navExplore: "Explore",
+      navCompare: "Compare",
+      navSaved: "App",
+
+      homeEyebrow: "Today's picks · Priced in SAR",
+      homeTitle: "Choices worth your time and budget.",
+      homeSubtitle: "We search, sort, and gather practical Amazon.sa essentials into one calm, fast app.",
+      homeSearchPlaceholder: "Search earbuds, vacuum, skincare, car...",
+      homeExploreBtn: "Explore catalog",
+      homeDealsBtn: "Browse deals",
+      spotlightKicker: "Deal of the day",
+      spotlightSavings: (amt) => `Save ${amt}`,
+      categoriesHeading: "Browse by category",
+      categoriesAllBtn: "All",
+      trendingHeading: "Trending now",
+      trendingSub: "Proven picks backed by strong buyer feedback",
+      budgetHeading: "Smart picks under 50 SAR",
+      budgetSub: "Everyday home, desk, and car upgrades without overspending",
+      seeAll: "See all",
+      installBannerTitle: "Install Souq Mix on your phone",
+      installBannerSub: "Runs natively as a PWA on iPhone and direct APK on Android.",
+      installBannerCta: "Install options",
+
+      dealsTitle: "Featured deals & markdowns",
+      dealsSub: "Clear side-by-side comparison of current and previous SAR prices.",
+      dealsTotalLabel: "Total savings across active deals",
+      dealsChipAll: "All deals",
+      dealsChip35: "35%+ off",
+      dealsChipUnder100: "Under 100 SAR",
+      dealsSavedTag: (amt) => `Save ${amt}`,
+
+      exploreTitle: "Souq Mix catalog",
+      exploreSub: "20 curated products linked directly to Amazon.sa.",
+      searchPlaceholder: "Search by name, category, or use...",
+      sortLabel: "Sort products",
+      sortFeatured: "Featured",
+      sortRating: "Highest rated",
+      sortReviews: "Most reviewed",
+      sortPriceAsc: "Price: Low to high",
+      sortPriceDesc: "Price: High to low",
+      ratingLabel: "Rating",
+      ratingAll: "All ratings",
+      rating45: "4.5 and up",
+      rating43: "4.3 and up",
+      maxPriceLabel: "Max:",
+      resetAll: "Reset all",
+      categoryFavs: "Saved",
+      resultsCount: (n) => (n === 1 ? "1 product" : `${n} products`),
+      reviewsShort: (n) => `${n.toLocaleString("en-US")} reviews`,
+      currency: "SAR",
+      emptyTitle: "No matching products",
+      emptySub: "Try changing your search keywords or resetting filters to view every item.",
+      emptyFavTitle: "Your saved list is empty",
+      emptyFavSub: "Tap the heart icon on any item to bookmark it and track your total budget.",
+
+      compareTitle: "Side-by-side compare",
+      compareSub: (max) => `Compare up to ${max} products to choose the strongest value.`,
+      compareClear: "Clear all",
+      compareEmptyTitle: "Start comparing in seconds",
+      compareEmptySub: "Add at least two items to weigh prices, ratings, and key highlights.",
+      compareQuickAdd: "Quick-add to compare",
+      compareRowProduct: "Product",
+      compareRowCategory: "Category",
+      compareRowPrice: "Price",
+      compareRowRating: "Rating",
+      compareRowHighlights: "Highlights",
+      compareRowAction: "Store",
+      compareBestPrice: "Lowest price",
+      compareBestRating: "Top rated",
+      compareRemove: "Remove",
+      compareOpenAmazon: "Open on Amazon.sa",
+
+      savedTitle: "Saved & App Hub",
+      savedSub: "Your bookmarked picks, budget calculator, and install tools.",
+      sharedListBanner: "A shared Souq Mix list has been imported into your saved items.",
+      savedEmptyTitle: "No saved items yet",
+      savedEmptySub: "Tap the heart icon on any product to build a shareable shortlist.",
+      bundleTotalLabel: "Saved bundle total",
+      bundleItemsLabel: (n) => `${n} ${n === 1 ? "item" : "items"}`,
+      shareListWhatsApp: "Share on WhatsApp",
+      copyListLink: "Copy list link",
+
+      installCenterTitle: "Install the Souq Mix app",
+      installCenterSub: "Fast offline-ready access straight from your home screen.",
+      installPwaTitle: "Progressive Web App (PWA)",
+      installPwaDesc: "Best for iPhone, Android, and desktop — no app store needed.",
+      installPwaBtn: "Install web app",
+      installPwaInstalled: "Already installed",
+      iosGuideTitle: "Install on iPhone / iPad (Safari)",
+      iosStep1: "Tap the Share icon (square with upward arrow) in Safari.",
+      iosStep2: "Scroll down and choose \"Add to Home Screen\".",
+      iosStep3: "Tap \"Add\" to launch Souq Mix like a standalone app.",
+      androidApkTitle: "Native Android App (APK)",
+      androidApkDesc: "Build v1.0.0 · Android 7.0+ with native back navigation.",
+      androidApkBtn: "Download Android APK",
+
+      prefsTitle: "App preferences",
+      prefLangLabel: "Language",
+      prefThemeLabel: "Appearance",
+
+      suggestTitle: "Suggest a product or price check",
+      suggestSub: "Looking for something specific on Amazon.sa? Send it to our curation list.",
+      suggestInputPlaceholder: "Product name or Amazon.sa link...",
+      suggestEmailPlaceholder: "Your email (optional)",
+      suggestBtn: "Send suggestion",
+      suggestError: "Please enter a product name or link.",
+      suggestSuccess: "Thanks! Your suggestion has been received.",
+      suggestOffline: "Saved locally on this device — will sync when online.",
+
+      newsTitle: "New deals digest",
+      newsSub: "One concise email whenever worthwhile Amazon.sa markdowns drop.",
+      newsPlaceholder: "Your email address",
+      newsBtn: "Subscribe",
+      newsError: "Please enter a valid email address.",
+      newsSuccess: "Subscribed! Thanks for joining Souq Mix.",
+      newsOffline: "Saved locally on this device.",
+
+      legalTitle: "Transparency & policies",
+      linkAbout: "About us",
+      linkPrivacy: "Privacy policy",
+      linkTerms: "Terms & affiliate disclosure",
+      footerCopyright: "© 2026 Souq Mix · v1.0.0",
+      footerDisclosure: "As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.",
+
+      sheetHighlightsTitle: "Why we picked it",
+      sheetAddFav: "Save item",
+      sheetSavedFav: "Saved",
+      sheetAddCompare: "Compare",
+      sheetInCompare: "In compare",
+      sheetShare: "Share",
+      sheetBuyAmazon: "View & buy on Amazon.sa",
+      sheetCloseAria: "Close sheet",
+
+      cardDetails: "Details",
+      cardCompare: "Compare",
+      cardCompared: "Added",
+      cardBuy: "Amazon",
+      cardFavAddAria: "Add to saved",
+      cardFavRemoveAria: "Remove from saved",
+
+      toastCopied: "Copied to clipboard",
+      toastFavAdded: "Saved to list",
+      toastFavRemoved: "Removed from saved",
+      toastCompAdded: "Added to compare",
+      toastCompRemoved: "Removed from compare",
+      toastCompMax: (n) => `You can compare up to ${n} products`,
+      toastReset: "All filters and sorting reset",
+      toastInstallIos: "On iPhone: tap Share in Safari, then \"Add to Home Screen\"",
+      shareMessage: "Check out these Amazon.sa picks on Souq Mix:",
+      shareListMessage: "My saved shortlist on Souq Mix:",
+      whatsAppText: "WhatsApp",
+      xText: "𝕏 Post",
+      closeText: "Close",
+
+      legal: {
+        about: {
+          title: "About Souq Mix",
+          body: `
+            <p><strong>Souq Mix</strong> is a calm starting point built for shoppers in Saudi Arabia to find practical, well-reviewed products on <strong>Amazon.sa</strong> without wading through repetitive listings.</p>
+            <h3>How we curate</h3>
+            <ul>
+              <li>We evaluate ratings, customer feedback, and live SAR pricing.</li>
+              <li>We write concise 3-point highlights in both Arabic and English.</li>
+              <li>We provide fast comparison, budget totals, and shareable shortlists.</li>
+            </ul>
+            <h3>Contact</h3>
+            <p>Questions or product requests: <a href="mailto:hello@souqmix.example" style="color:var(--accent);text-decoration:underline;">hello@souqmix.example</a></p>
+          `
+        },
+        privacy: {
+          title: "Privacy Policy",
+          body: `
+            <p>Souq Mix requires no account and ships without third-party advertising trackers.</p>
+            <h3>Local storage</h3>
+            <ul>
+              <li>Browser <code>localStorage</code> keeps your language, theme, saved list, and compare queue strictly on your device.</li>
+              <li>Newsletter or product-suggestion submissions are stored only when you voluntarily submit a form.</li>
+            </ul>
+            <h3>External links</h3>
+            <p>Product buttons open <strong>Amazon.sa</strong>, where Amazon's own privacy policy applies.</p>
+          `
+        },
+        terms: {
+          title: "Terms & Affiliate Disclosure",
+          body: `
+            <p>As an Amazon Associate, we earn from qualifying purchases made through our links to <strong>Amazon.sa</strong>, at <strong>no extra cost to you</strong>.</p>
+            <h3>Price & stock accuracy</h3>
+            <p>Prices and ratings reflect the time of curation and may change on Amazon.sa at any moment. Final checkout price, shipping, and return policies are always governed by Amazon.sa.</p>
+            <h3>Service scope</h3>
+            <p>Souq Mix is an editorial curation and comparison guide only. We do not sell merchandise, process payments, or fulfill shipping.</p>
+          `
+        }
+      }
+    }
+  }
+};

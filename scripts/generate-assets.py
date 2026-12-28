@@ -1,0 +1,338 @@
+#!/usr/bin/env python3
+"""Generate crisp supersampled PWA icons, Android launcher icons, and studio product illustrations."""
+
+import math
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFilter
+
+ROOT = Path(__file__).resolve().parent.parent
+ICONS_DIR = ROOT / "public" / "assets" / "icons"
+IMG_DIR = ROOT / "public" / "assets" / "img"
+ANDROID_RES = ROOT / "android" / "res"
+
+BG_DARK = (18, 31, 39, 255)        # #121f27
+CREAM = (245, 241, 235, 255)       # #f5f1eb
+CREAM_RING = (245, 241, 235, 48)
+STUDIO_BG = (247, 244, 239, 255)   # #f7f4ef
+ACCENT = (224, 82, 45, 255)        # #e0522d
+ACCENT_SOFT = (240, 128, 96, 255)
+SLATE = (74, 87, 96, 255)
+SLATE_LIGHT = (140, 152, 160, 255)
+NAVY = (28, 48, 68, 255)
+SAND = (206, 190, 168, 255)
+WHITE = (255, 255, 255, 255)
+OFF_WHITE = (239, 235, 228, 255)
+SHADOW_COLOR = (18, 31, 39, 36)
+
+
+def draw_brand_icon(size: int, maskable: bool = False, rounded: bool = True) -> Image.Image:
+    scale = 4
+    s = size * scale
+    img = Image.new("RGBA", (s, s), (0, 0, 0, 0) if (rounded and not maskable) else BG_DARK)
+    draw = ImageDraw.Draw(img)
+
+    if maskable or not rounded:
+        draw.rectangle([0, 0, s, s], fill=BG_DARK)
+    else:
+        radius = int(s * 0.23)
+        draw.rounded_rectangle([0, 0, s - 1, s - 1], radius=radius, fill=BG_DARK)
+
+    # Subtle cream inner ring
+    ring_pad = int(s * (0.14 if maskable else 0.11))
+    ring_w = max(2, int(s * 0.012))
+    subtle_ring = (245, 241, 235, 32)
+    if maskable or not rounded:
+        draw.ellipse([ring_pad, ring_pad, s - ring_pad, s - ring_pad], outline=subtle_ring, width=ring_w)
+    else:
+        ring_r = int(s * 0.16)
+        draw.rounded_rectangle([ring_pad, ring_pad, s - ring_pad, s - ring_pad], radius=ring_r, outline=subtle_ring, width=ring_w)
+
+    # Bold coral-orange north-east arrow (↗)
+    if maskable:
+        p_bl = (int(s * 0.34), int(s * 0.66))
+        p_tr = (int(s * 0.66), int(s * 0.34))
+        arm = int(s * 0.22)
+    else:
+        p_bl = (int(s * 0.31), int(s * 0.69))
+        p_tr = (int(s * 0.69), int(s * 0.31))
+        arm = int(s * 0.26)
+
+    lw = max(4, int(s * 0.095))
+    r_cap = lw / 2
+
+    def thick_line(a, b, color):
+        draw.line([a, b], fill=color, width=lw)
+        for pt in (a, b):
+            draw.ellipse([pt[0] - r_cap, pt[1] - r_cap, pt[0] + r_cap, pt[1] + r_cap], fill=color)
+
+    # Diagonal shaft + arrowheads (solid crisp mark)
+    thick_line(p_bl, p_tr, ACCENT)
+    thick_line((p_tr[0] - arm, p_tr[1]), p_tr, ACCENT)
+    thick_line(p_tr, (p_tr[0], p_tr[1] + arm), ACCENT)
+
+    out = img.resize((size, size), Image.Resampling.LANCZOS)
+    return out
+
+
+def new_studio_canvas():
+    w, h = 1600, 1200  # 2x supersample -> 800x600
+    base = Image.new("RGBA", (w, h), STUDIO_BG)
+    return base, w, h
+
+
+def add_shadow(canvas: Image.Image, box, blur=30, alpha=26):
+    sh = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    sd = ImageDraw.Draw(sh)
+    sd.ellipse(box, fill=(18, 31, 39, alpha))
+    sh = sh.filter(ImageFilter.GaussianBlur(radius=blur))
+    return Image.alpha_composite(canvas, sh)
+
+
+def make_extension_cord():
+    """Minimalist white 3-socket extension strip with coral power switch."""
+    canvas, w, h = new_studio_canvas()
+    canvas = add_shadow(canvas, [250, 740, 1350, 880], blur=34, alpha=42)
+    draw = ImageDraw.Draw(canvas)
+
+    # Thick curved braided cable exiting right side
+    cable_pts = []
+    for i in range(60):
+        t = i / 59.0
+        x = 1230 + t * 290
+        y = 610 + math.sin(t * math.pi * 1.35) * 95 + t * 40
+        cable_pts.append((x, y))
+    draw.line(cable_pts, fill=(198, 193, 184, 255), width=36, joint="curve")
+    draw.line(cable_pts, fill=(224, 220, 213, 255), width=18, joint="curve")
+
+    # Strain relief collar
+    draw.rounded_rectangle([1200, 582, 1266, 638], radius=16, fill=(212, 206, 198, 255))
+
+    # Main angled strip body (clean front-top 3/4 view)
+    body = [310, 445, 1225, 765]
+    # Bottom bevel
+    draw.rounded_rectangle([310, 495, 1225, 805], radius=68, fill=(218, 213, 205, 255))
+    # Top face
+    draw.rounded_rectangle(body, radius=68, fill=WHITE, outline=(227, 221, 212, 255), width=5)
+
+    # Subtle recessed inner tray
+    draw.rounded_rectangle([346, 480, 1189, 730], radius=50, fill=(248, 246, 242, 255), outline=(232, 227, 219, 255), width=3)
+
+    # Coral power rocker switch on left
+    draw.rounded_rectangle([386, 540, 474, 670], radius=18, fill=(230, 225, 216, 255))
+    draw.rounded_rectangle([396, 550, 464, 660], radius=14, fill=ACCENT)
+    # Indicator LED dot
+    draw.ellipse([423, 514, 437, 528], fill=(31, 122, 76, 255))
+
+    # 3 UK/KSA Type-G 3-pin sockets
+    for cx in (615, 835, 1055):
+        cy = 605
+        draw.rounded_rectangle([cx - 86, cy - 84, cx + 86, cy + 84], radius=24, fill=WHITE, outline=(222, 216, 207, 255), width=4)
+        # Top vertical earth slot
+        draw.rounded_rectangle([cx - 12, cy - 52, cx + 12, cy - 10], radius=5, fill=BG_DARK)
+        # Bottom left & right slots
+        draw.rounded_rectangle([cx - 56, cy + 16, cx - 18, cy + 40], radius=5, fill=BG_DARK)
+        draw.rounded_rectangle([cx + 18, cy + 16, cx + 56, cy + 40], radius=5, fill=BG_DARK)
+        # Subtle shutter accent line
+        draw.line([cx - 35, cy - 66, cx + 35, cy - 66], fill=(216, 210, 200, 255), width=3)
+
+    # Minimal 3-pin plug hint tucked near top edge
+    draw.rounded_rectangle([1345, 515, 1485, 650], radius=28, fill=(248, 246, 242, 255), outline=(215, 209, 200, 255), width=4)
+    draw.ellipse([1402, 568, 1428, 594], fill=(210, 203, 193, 255))
+
+    out = canvas.resize((800, 600), Image.Resampling.LANCZOS)
+    out.save(IMG_DIR / "item-extension.png", "PNG", optimize=True)
+
+
+def make_hand_grip():
+    """Matte charcoal adjustable resistance hand grip strengthener with metallic spring."""
+    canvas, w, h = new_studio_canvas()
+    canvas = add_shadow(canvas, [420, 880, 1180, 995], blur=30, alpha=45)
+    draw = ImageDraw.Draw(canvas)
+
+    # Coiled steel spring at top apex
+    spring_cx, spring_cy = 770, 325
+    for i in range(6):
+        r = 104 - i * 4
+        offset = i * 4
+        draw.arc([spring_cx - r + offset, spring_cy - r, spring_cx + r + offset, spring_cy + r], 145, 395, fill=(110, 118, 126, 255), width=18)
+    for i in range(5):
+        r = 96 - i * 4
+        offset = i * 4
+        draw.arc([spring_cx - r + offset, spring_cy - r, spring_cx + r + offset, spring_cy + r], 165, 375, fill=(196, 203, 209, 255), width=7)
+
+    # Tension spring bar connecting left handle to dial
+    draw.polygon([(635, 370), (685, 355), (890, 465), (860, 505)], fill=(150, 158, 166, 255))
+    # Coral resistance adjustment dial
+    draw.ellipse([835, 428, 935, 528], fill=ACCENT)
+    draw.ellipse([858, 451, 912, 505], fill=(192, 62, 30, 255))
+    draw.ellipse([873, 466, 897, 490], fill=CREAM)
+
+    # Left handle (ergonomic contoured charcoal + coral grip strip)
+    left_outer = [
+        (690, 360), (605, 385), (535, 520), (490, 700), (485, 865),
+        (545, 920), (630, 885), (655, 735), (695, 560), (725, 435)
+    ]
+    draw.polygon(left_outer, fill=BG_DARK)
+    # Soft matte highlight
+    draw.polygon([
+        (612, 415), (558, 525), (518, 695), (515, 845), (552, 875),
+        (585, 845), (595, 695), (635, 525)
+    ], fill=(38, 56, 68, 255))
+    # Contoured coral ergonomic rubber inlay
+    for gy in (590, 645, 700, 755, 810):
+        gx = int(532 - (gy - 590) * 0.08)
+        draw.rounded_rectangle([gx, gy, gx + 78, gy + 24], radius=12, fill=ACCENT)
+
+    # Right handle
+    right_outer = [
+        (845, 360), (930, 385), (1000, 520), (1055, 700), (1065, 865),
+        (1005, 920), (920, 885), (890, 735), (850, 560), (815, 435)
+    ]
+    draw.polygon(right_outer, fill=BG_DARK)
+    draw.polygon([
+        (924, 415), (976, 525), (1024, 695), (1030, 845), (994, 875),
+        (958, 845), (948, 695), (906, 525)
+    ], fill=(38, 56, 68, 255))
+    for gy in (590, 645, 700, 755, 810):
+        gx = int(930 + (gy - 590) * 0.08)
+        draw.rounded_rectangle([gx, gy, gx + 78, gy + 24], radius=12, fill=(56, 75, 88, 255))
+
+    # Hinge pivot cap
+    draw.ellipse([732, 336, 808, 412], fill=(42, 58, 68, 255), outline=(185, 193, 200, 255), width=6)
+    draw.ellipse([755, 359, 785, 389], fill=(210, 216, 222, 255))
+
+    out = canvas.resize((800, 600), Image.Resampling.LANCZOS)
+    out.save(IMG_DIR / "item-handgrip.png", "PNG", optimize=True)
+
+
+def make_thermal_set():
+    """Neatly folded charcoal and slate thermal breathable base-layer set."""
+    canvas, w, h = new_studio_canvas()
+    canvas = add_shadow(canvas, [285, 800, 1315, 945], blur=36, alpha=45)
+    draw = ImageDraw.Draw(canvas)
+
+    # Bottom folded layer (slate thermal pants)
+    draw.rounded_rectangle([355, 575, 1245, 865], radius=56, fill=(58, 72, 82, 255))
+    # Subtle rib knit lines on bottom fold
+    for x in range(410, 1190, 28):
+        draw.line([(x, 605), (x, 840)], fill=(70, 86, 98, 255), width=4)
+    # Waistband accent on bottom fold
+    draw.rounded_rectangle([355, 625, 1245, 668], radius=12, fill=(36, 48, 56, 255))
+
+    # Top folded layer (deep charcoal thermal top)
+    draw.rounded_rectangle([405, 325, 1195, 635], radius=62, fill=BG_DARK)
+    # Subtle rib texture
+    for x in range(455, 1145, 26):
+        draw.line([(x, 355), (x, 605)], fill=(29, 46, 56, 255), width=4)
+
+    # Folded sleeve flap resting softly across top
+    draw.rounded_rectangle([455, 385, 1145, 495], radius=34, fill=(28, 44, 54, 255), outline=(44, 62, 74, 255), width=4)
+
+    # Crew neck cutout collar
+    draw.ellipse([660, 285, 940, 415], fill=(24, 38, 48, 255), outline=(48, 66, 78, 255), width=8)
+    draw.ellipse([685, 305, 915, 392], fill=(12, 22, 28, 255))
+
+    # Minimalist woven brand tag accent inside collar
+    draw.rounded_rectangle([770, 328, 830, 356], radius=6, fill=CREAM)
+    draw.line([(784, 342), (816, 342)], fill=ACCENT, width=6)
+
+    # Soft folded ribbon band securing the set
+    draw.rounded_rectangle([758, 325, 842, 865], radius=12, fill=(238, 232, 222, 255))
+    draw.line([(768, 325), (768, 865)], fill=(214, 206, 193, 255), width=3)
+    draw.line([(832, 325), (832, 865)], fill=(214, 206, 193, 255), width=3)
+    # Small coral dot badge on ribbon
+    draw.ellipse([782, 575, 818, 611], fill=ACCENT)
+
+    out = canvas.resize((800, 600), Image.Resampling.LANCZOS)
+    out.save(IMG_DIR / "item-thermal.png", "PNG", optimize=True)
+
+
+def make_socks_stack():
+    """Neatly stacked 5-pair combed cotton crew socks in neutral palette."""
+    canvas, w, h = new_studio_canvas()
+    canvas = add_shadow(canvas, [280, 770, 1320, 925], blur=34, alpha=42)
+    draw = ImageDraw.Draw(canvas)
+
+    palette = [
+        ((244, 240, 233, 255), (218, 211, 200, 255)),  # warm white
+        ((198, 180, 158, 255), (170, 152, 130, 255)),  # sand
+        ((122, 132, 140, 255), (96, 106, 114, 255)),   # slate grey
+        ((32, 52, 72, 255), (22, 38, 54, 255)),        # navy
+        ((22, 34, 42, 255), (14, 23, 29, 255)),        # charcoal
+    ]
+
+    for idx, (main_c, shade_c) in enumerate(palette):
+        x0 = 325 + idx * 142
+        y0 = 305 + (idx % 2) * 18
+        sw = 325
+        sh = 515
+
+        # Shadow behind neighbor sock
+        if idx > 0:
+            draw.rounded_rectangle([x0 - 12, y0 + 18, x0 + sw - 12, y0 + sh + 12], radius=64, fill=(18, 31, 39, 24))
+
+        # Sock vertical cuff body
+        draw.rounded_rectangle([x0, y0, x0 + sw, y0 + sh], radius=68, fill=main_c, outline=shade_c, width=4)
+
+        # Ribbed elastic cuff stripes at top
+        cuff_h = 135
+        for rx in range(x0 + 28, x0 + sw - 22, 22):
+            draw.line([(rx, y0 + 24), (rx, y0 + cuff_h)], fill=shade_c, width=5)
+
+        # Twin minimal athletic band at top on rightmost pair
+        if idx == 4:
+            draw.rectangle([x0 + 4, y0 + 68, x0 + sw - 4, y0 + 84], fill=ACCENT)
+            draw.rectangle([x0 + 4, y0 + 96, x0 + sw - 4, y0 + 108], fill=CREAM)
+
+        # Soft rounded heel curve accent
+        draw.pieslice([x0 + 30, y0 + sh - 150, x0 + sw - 30, y0 + sh + 40], 195, 345, fill=shade_c)
+
+    # Minimal paper kraft belly-band wrapping the 5-pack
+    draw.rounded_rectangle([295, 515, 1305, 625], radius=18, fill=WHITE, outline=(224, 217, 206, 255), width=4)
+    draw.rounded_rectangle([340, 548, 386, 594], radius=10, fill=BG_DARK)
+    draw.line([(353, 581), (373, 561)], fill=ACCENT, width=6)
+    # Clean minimalist bars representing count (no tiny fuzzy text)
+    draw.rounded_rectangle([414, 556, 555, 568], radius=6, fill=BG_DARK)
+    draw.rounded_rectangle([414, 580, 495, 590], radius=5, fill=SLATE_LIGHT)
+    for dot_i in range(5):
+        cx = 1145 + dot_i * 28
+        col = palette[dot_i][0]
+        draw.ellipse([cx - 9, 561, cx + 9, 579], fill=col, outline=(200, 194, 185, 255), width=2)
+
+    out = canvas.resize((800, 600), Image.Resampling.LANCZOS)
+    out.save(IMG_DIR / "item-socks.png", "PNG", optimize=True)
+
+
+def main():
+    ICONS_DIR.mkdir(parents=True, exist_ok=True)
+    IMG_DIR.mkdir(parents=True, exist_ok=True)
+
+    # PWA & iOS icons
+    draw_brand_icon(192, maskable=False, rounded=True).save(ICONS_DIR / "icon-192.png", "PNG", optimize=True)
+    draw_brand_icon(512, maskable=False, rounded=True).save(ICONS_DIR / "icon-512.png", "PNG", optimize=True)
+    draw_brand_icon(512, maskable=True, rounded=False).save(ICONS_DIR / "icon-maskable-512.png", "PNG", optimize=True)
+    draw_brand_icon(180, maskable=False, rounded=False).save(ICONS_DIR / "apple-touch-icon.png", "PNG", optimize=True)
+
+    # Android mipmap icons
+    densities = {
+        "mipmap-mdpi": 48,
+        "mipmap-hdpi": 72,
+        "mipmap-xhdpi": 96,
+        "mipmap-xxhdpi": 144,
+        "mipmap-xxxhdpi": 192,
+    }
+    for folder, px in densities.items():
+        target_dir = ANDROID_RES / folder
+        target_dir.mkdir(parents=True, exist_ok=True)
+        draw_brand_icon(px, maskable=False, rounded=True).save(target_dir / "ic_launcher.png", "PNG", optimize=True)
+
+    # Studio product illustrations
+    make_extension_cord()
+    make_hand_grip()
+    make_thermal_set()
+    make_socks_stack()
+    print("Generated all icons and studio product images successfully.")
+
+
+if __name__ == "__main__":
+    main()

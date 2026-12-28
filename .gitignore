@@ -1,0 +1,6 @@
+build/
+dist/
+node_modules/
+android/*.jks
+android/assets/
+.DS_Store

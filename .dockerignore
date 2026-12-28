@@ -1,0 +1,6 @@
+build
+dist
+.git
+android/*.jks
+android/assets
+node_modules

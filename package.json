@@ -1,0 +1,13 @@
+{
+  "name": "souqmix-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Souq Mix (سوق ميكس) — Full-stack PWA, zero-dependency Node API, and native Android APK.",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node scripts/build-static.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
