@@ -539,6 +539,7 @@
       const minPrice = Math.min(...selected.map((p) => p.price));
       const maxRating = Math.max(...selected.map((p) => p.rating));
       html += `
+        ${selected.length > 1 ? `<p class="compare-scroll-hint">${esc(t("compareSwipeHint"))}</p>` : ""}
         <div class="compare-scroll">
           <table class="compare-table">
             <tbody>
