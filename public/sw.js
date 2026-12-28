@@ -4,7 +4,7 @@
    Skips /api/* requests and /downloads/*.apk binary downloads.
    ========================================================================== */
 
-const CACHE_NAME = "souqmix-app-v1";
+const CACHE_NAME = "souqmix-app-v2";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -55,9 +55,16 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  event.respondWith(
-    caches.match(req).then((cached) => {
-      const fetchPromise = fetch(req)
+  const isCodeOrDoc =
+    req.mode === "navigate" ||
+    url.pathname.endsWith(".html") ||
+    url.pathname.endsWith(".css") ||
+    url.pathname.endsWith(".js") ||
+    url.pathname.endsWith(".webmanifest");
+
+  if (isCodeOrDoc) {
+    event.respondWith(
+      fetch(req, { cache: "no-cache" })
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
@@ -65,9 +72,21 @@ self.addEventListener("fetch", (event) => {
           }
           return res;
         })
-        .catch(() => cached || caches.match("./index.html"));
+        .catch(() => caches.match(req).then((c) => c || caches.match("./index.html")))
+    );
+    return;
+  }
 
-      return cached || fetchPromise;
+  event.respondWith(
+    caches.match(req).then((cached) => {
+      if (cached) return cached;
+      return fetch(req).then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+        }
+        return res;
+      });
     })
   );
 });
