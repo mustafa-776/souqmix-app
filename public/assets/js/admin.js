@@ -19,15 +19,20 @@
     catalogCache: "smx_cloud_catalog_cache",
     localEvents: "smx_local_demo_events",
     offlineSuggest: "smx_app_offline_suggest",
-    offlineNews: "smx_app_offline_news"
+    offlineNews: "smx_app_offline_news",
+    purgeLog: "smx_admin_purge_log"
   };
+
+  const BUNDLED_META = new Map(
+    BASE_DATA.products.map((p) => [p.id, { addedAt: p.addedAt || null, expiresAt: p.expiresAt ?? null }])
+  );
 
   const FALLBACK_IMG = "assets/icons/icon-192.png";
 
   const AI18N = {
     ar: {
       pageTitle: "لوحة الإدارة والتحليلات | سوق ميكس Admin",
-      brandTitle: "سوق ميكس · Admin",
+      brandTitle: "سوق ميكس",
       brandSub: "لوحة الإدارة والتحليلات",
       brandSubFirebase: (pid) => `متصل بـ Firebase · ${pid}`,
       brandSubLocalApi: "خادم Node المحلي · معاينة حية",
@@ -104,8 +109,32 @@
       prodSearchPh: "ابحث بالاسم أو رمز ASIN...",
       filterAll: "كل الحالات",
       filterDeals: "العروض فقط",
+      filterExpiringSoon: "عروض قريبة الانتهاء",
       filterFeatured: "المميزة فقط",
       filterHidden: "المخفية فقط",
+      sortNewest: "الأحدث إضافةً أولاً",
+      sortExpiring: "الأقرب انتهاءً أولاً",
+      sortPriceAsc: "السعر: الأقل أولاً",
+      sortPriceDesc: "السعر: الأعلى أولاً",
+
+      recentAddedTitle: "آخر المنتجات والعروض المضافة",
+      recentAddedSub: "تظهر فور دخولك مرتّبة بالأحدث مع زمن الإضافة الدقيق بتوقيت السعودية وحالة انتهاء العروض.",
+      recentViewAllBtn: "إدارة الكل",
+      autoDeleteToggleLabel: "حذف العروض المنتهية تلقائياً من التطبيق وقاعدة البيانات",
+      defaultDealDaysLabel: "المدة الافتراضية لصلاحية أي عرض جديد (بالأيام)",
+      dealExpiryLabel: "صلاحية العرض (يُحذف العرض تلقائياً بعد انتهاء المدة)",
+      expDefault: "الافتراضي (حسب إعدادات التطبيق)",
+      expKeep: "الإبقاء على الموعد الحالي",
+      exp1d: "24 ساعة",
+      exp3d: "3 أيام",
+      exp7d: "7 أيام",
+      exp14d: "14 يوماً",
+      exp30d: "30 يوماً",
+      expCustom: "تاريخ ووقت محدد",
+      expNever: "بدون تاريخ انتهاء (دائم)",
+      dismissBtn: "إخفاء",
+      addedPrefix: "أُضيف",
+      noProductsYet: "لا توجد منتجات في الكتالوج حالياً.",
 
       suggestionsTitle: "اقتراحات الزوار",
       suggestionsSub: "حوّل أي طلب من الزوار مباشرة إلى منتج جديد في الكتالوج.",
@@ -250,8 +279,32 @@
       prodSearchPh: "Search by name or ASIN...",
       filterAll: "All statuses",
       filterDeals: "Deals only",
+      filterExpiringSoon: "Expiring soon",
       filterFeatured: "Featured only",
       filterHidden: "Hidden only",
+      sortNewest: "Newest added first",
+      sortExpiring: "Expiring soonest",
+      sortPriceAsc: "Price: Low to high",
+      sortPriceDesc: "Price: High to low",
+
+      recentAddedTitle: "Latest Added Products & Deals",
+      recentAddedSub: "Shown immediately on sign-in, sorted newest-first with exact KSA addition timestamps and expiry status.",
+      recentViewAllBtn: "Manage all",
+      autoDeleteToggleLabel: "Auto-delete expired deals from app & database",
+      defaultDealDaysLabel: "Default deal lifetime for new offers (days)",
+      dealExpiryLabel: "Deal expiry (auto-removed once expired)",
+      expDefault: "Default (from store settings)",
+      expKeep: "Keep current expiry date",
+      exp1d: "24 hours",
+      exp3d: "3 days",
+      exp7d: "7 days",
+      exp14d: "14 days",
+      exp30d: "30 days",
+      expCustom: "Custom date & time",
+      expNever: "No expiration (permanent)",
+      dismissBtn: "Dismiss",
+      addedPrefix: "Added",
+      noProductsYet: "No products in the catalog yet.",
 
       suggestionsTitle: "Visitor Suggestions",
       suggestionsSub: "Convert any visitor request straight into a catalog product.",
@@ -401,14 +454,137 @@
 
   function formatDate(iso) {
     if (!iso) return "";
+    const dt = new Date(iso);
+    if (Number.isNaN(dt.getTime())) return String(iso).slice(0, 16);
     try {
       return new Intl.DateTimeFormat(state.lang === "ar" ? "ar-SA" : "en-US", {
+        timeZone: "Asia/Riyadh",
         dateStyle: "medium",
         timeStyle: "short"
-      }).format(new Date(iso));
+      }).format(dt);
     } catch {
       return String(iso).slice(0, 16);
     }
+  }
+
+  function formatRelativeTime(iso, nowMs = Date.now()) {
+    if (!iso) return state.lang === "ar" ? "غير محدد" : "Unknown";
+    const ts = Date.parse(iso);
+    if (!Number.isFinite(ts)) return state.lang === "ar" ? "غير محدد" : "Unknown";
+    const diffSec = Math.floor((nowMs - ts) / 1000);
+    if (diffSec < 60) return state.lang === "ar" ? "الآن" : "Just now";
+    const diffMin = Math.floor(diffSec / 60);
+    if (diffMin < 60) {
+      if (state.lang === "ar") {
+        if (diffMin === 1) return "منذ دقيقة";
+        if (diffMin === 2) return "منذ دقيقتين";
+        if (diffMin <= 10) return `منذ ${diffMin} دقائق`;
+        return `منذ ${diffMin} دقيقة`;
+      }
+      return `${diffMin}m ago`;
+    }
+    const diffHours = Math.floor(diffMin / 60);
+    if (diffHours < 24) {
+      if (state.lang === "ar") {
+        if (diffHours === 1) return "منذ ساعة";
+        if (diffHours === 2) return "منذ ساعتين";
+        if (diffHours <= 10) return `منذ ${diffHours} ساعات`;
+        return `منذ ${diffHours} ساعة`;
+      }
+      return `${diffHours}h ago`;
+    }
+    const diffDays = Math.floor(diffHours / 24);
+    if (state.lang === "ar") {
+      if (diffDays === 1) return "منذ يوم";
+      if (diffDays === 2) return "منذ يومين";
+      if (diffDays <= 10) return `منذ ${diffDays} أيام`;
+      return `منذ ${diffDays} يوماً`;
+    }
+    return `${diffDays}d ago`;
+  }
+
+  function isDealProduct(p) {
+    return Boolean(p && (p.deal || (p.originalPrice && Number(p.originalPrice) > Number(p.price))));
+  }
+
+  function isExpiredDealProduct(p, nowMs = Date.now()) {
+    if (!p || state.config.autoDeleteExpiredDeals === false) return false;
+    if (!isDealProduct(p) || !p.expiresAt) return false;
+    const exp = Date.parse(p.expiresAt);
+    return Number.isFinite(exp) && exp <= nowMs;
+  }
+
+  function describeDealExpiry(p, nowMs = Date.now()) {
+    if (!isDealProduct(p)) return null;
+    if (!p.expiresAt) {
+      return {
+        text: state.lang === "ar" ? "♾️ عرض بدون تاريخ انتهاء" : "♾️ No expiry date",
+        cls: "expiry-pill expiry-pill--safe"
+      };
+    }
+    const exp = Date.parse(p.expiresAt);
+    if (!Number.isFinite(exp)) return null;
+    const msLeft = exp - nowMs;
+    if (msLeft <= 0) {
+      return {
+        text: state.lang === "ar" ? "⚠️ منتهي الصلاحية" : "⚠️ Expired",
+        cls: "expiry-pill expiry-pill--warn"
+      };
+    }
+    const hours = Math.floor(msLeft / 3600000);
+    if (hours < 24) {
+      if (hours < 1) {
+        return {
+          text: state.lang === "ar" ? "⚠️ ينتهي خلال أقل من ساعة" : "⚠️ Ends in <1h",
+          cls: "expiry-pill expiry-pill--warn"
+        };
+      }
+      const txt =
+        state.lang === "ar"
+          ? hours === 1
+            ? "⚠️ ينتهي خلال ساعة"
+            : hours === 2
+              ? "⚠️ ينتهي خلال ساعتين"
+              : hours <= 10
+                ? `⚠️ ينتهي خلال ${hours} ساعات`
+                : `⚠️ ينتهي خلال ${hours} ساعة`
+          : `⚠️ Ends in ${hours}h`;
+      return { text: txt, cls: "expiry-pill expiry-pill--warn" };
+    }
+    const days = Math.ceil(msLeft / 86400000);
+    const txt =
+      state.lang === "ar"
+        ? days === 1
+          ? "⏳ ينتهي خلال يوم"
+          : days === 2
+            ? "⏳ ينتهي خلال يومين"
+            : days <= 10
+              ? `⏳ ينتهي خلال ${days} أيام`
+              : `⏳ ينتهي خلال ${days} يوماً`
+        : `⏳ Ends in ${days}d`;
+    return { text: txt, cls: "expiry-pill" };
+  }
+
+  function normalizeLoadedProducts(products, fallbackIso) {
+    if (!Array.isArray(products)) return [];
+    return products
+      .filter((p) => p && p.id)
+      .map((p) => {
+        const bundled = BUNDLED_META.get(p.id);
+        return {
+          ...p,
+          addedAt: p.addedAt !== undefined && p.addedAt ? p.addedAt : bundled?.addedAt || fallbackIso || null,
+          expiresAt: p.expiresAt !== undefined ? p.expiresAt : bundled?.expiresAt ?? null
+        };
+      });
+  }
+
+  function toLocalDatetimeInputValue(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "";
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
   }
 
   const state = {
@@ -649,6 +825,7 @@
     document.getElementById("adminLogoutBtn").hidden = false;
     updateModeBanner();
     switchAdminTab(state.tab);
+    window.scrollTo(0, 0);
   }
 
   function updateAuthTexts() {
@@ -692,6 +869,33 @@
     return state.firebaseCtx;
   }
 
+  async function purgeExpiredDeals(shouldPersist = true) {
+    if (state.config.autoDeleteExpiredDeals === false) return 0;
+    const nowMs = Date.now();
+    const expired = state.products.filter((p) => isExpiredDealProduct(p, nowMs));
+    if (!expired.length) return 0;
+
+    state.products = state.products.filter((p) => !isExpiredDealProduct(p, nowMs));
+    const summary = {
+      count: expired.length,
+      titles: expired.slice(0, 4).map((p) => p.title?.[state.lang] || p.title?.ar || p.title?.en || p.id),
+      purgedAt: new Date(nowMs).toISOString()
+    };
+    state.config.lastPurgeSummary = summary;
+    writeJson(KEYS.purgeLog, summary);
+
+    if (shouldPersist) {
+      await persistCatalog(false);
+    }
+    toast(
+      state.lang === "ar"
+        ? `تم حذف ${expired.length} عرض منتهي تلقائياً من التطبيق`
+        : `Auto-deleted ${expired.length} expired deal(s)`
+    );
+    renderAll();
+    return expired.length;
+  }
+
   /* --------------------------------------------------------------------------
      Data Loading & Saving Adapters
      -------------------------------------------------------------------------- */
@@ -703,18 +907,20 @@
         if (catSnap.exists()) {
           const data = catSnap.data();
           if (data.config) state.config = { ...clone(BASE_DATA.config), ...data.config };
-          if (Array.isArray(data.products) && data.products.length) state.products = data.products;
+          if (Array.isArray(data.products)) {
+            state.products = normalizeLoadedProducts(data.products, data.updatedAt || null);
+          }
           writeJson(KEYS.catalogCache, {
             config: state.config,
             products: state.products,
-            catalogVersion: state.config.catalogVersion || BASE_DATA.config.catalogVersion || "1.2.0",
+            catalogVersion: state.config.catalogVersion || BASE_DATA.config.catalogVersion || "1.3.0",
             source: "firestore",
             updatedAt: data.updatedAt || new Date().toISOString()
           });
         } else {
           // Not seeded yet; keep defaults ready for one-click publish
           state.config = clone(BASE_DATA.config);
-          state.products = clone(BASE_DATA.products);
+          state.products = normalizeLoadedProducts(clone(BASE_DATA.products), null);
         }
 
         const evSnap = await fsMod.getDocs(
@@ -734,7 +940,8 @@
       } catch (err) {
         toast(translateFirebaseError(err));
       }
-      renderAll();
+      const purged = await purgeExpiredDeals(true);
+      if (!purged) renderAll();
       return;
     }
 
@@ -744,11 +951,14 @@
         if (res.ok) {
           const data = await res.json();
           if (data.config) state.config = { ...clone(BASE_DATA.config), ...data.config };
-          if (Array.isArray(data.products)) state.products = data.products;
+          if (Array.isArray(data.products)) {
+            state.products = normalizeLoadedProducts(data.products, data.updatedAt || null);
+          }
           state.events = Array.isArray(data.events) ? data.events : [];
           state.suggestions = Array.isArray(data.suggestions) ? data.suggestions : [];
           state.subscribers = Array.isArray(data.subscribers) ? data.subscribers : [];
-          renderAll();
+          const purged = await purgeExpiredDeals(true);
+          if (!purged) renderAll();
           return;
         }
       } catch {
@@ -759,7 +969,7 @@
 
     // Browser preview mode (localStorage)
     const rawCached = readJson(KEYS.catalogCache, null);
-    const bundledVer = BASE_DATA.config.catalogVersion || BASE_DATA.config.appVersion || "1.2.0";
+    const bundledVer = BASE_DATA.config.catalogVersion || BASE_DATA.config.appVersion || "1.3.0";
     const cached =
       rawCached && (rawCached.source === "firestore" || rawCached.catalogVersion === bundledVer)
         ? rawCached
@@ -768,7 +978,9 @@
       localStorage.removeItem(KEYS.catalogCache);
     }
     state.config = cached?.config ? { ...clone(BASE_DATA.config), ...cached.config } : clone(BASE_DATA.config);
-    state.products = Array.isArray(cached?.products) && cached.products.length ? cached.products : clone(BASE_DATA.products);
+    state.products = Array.isArray(cached?.products)
+      ? normalizeLoadedProducts(cached.products, cached.updatedAt || null)
+      : normalizeLoadedProducts(clone(BASE_DATA.products), null);
     state.events = readJson(KEYS.localEvents, []);
     state.suggestions = readJson(KEYS.offlineSuggest, []).map((s, idx) => ({
       id: s.id || `local-sug-${idx}`,
@@ -781,11 +993,12 @@
       createdAt: s.savedAt || s.createdAt || new Date().toISOString(),
       ...s
     }));
-    renderAll();
+    const purged = await purgeExpiredDeals(true);
+    if (!purged) renderAll();
   }
 
   async function persistCatalog(showToast = true) {
-    const ver = BASE_DATA.config.catalogVersion || BASE_DATA.config.appVersion || "1.2.0";
+    const ver = BASE_DATA.config.catalogVersion || BASE_DATA.config.appVersion || "1.3.0";
     const payload = {
       config: { ...state.config, catalogVersion: ver },
       products: state.products,
@@ -867,7 +1080,99 @@
     });
   }
 
+  function renderPurgeBanner() {
+    const banner = document.getElementById("autoPurgeBanner");
+    if (!banner) return;
+    const summary = state.config.lastPurgeSummary || readJson(KEYS.purgeLog, null);
+    if (!summary || !summary.count) {
+      banner.hidden = true;
+      banner.innerHTML = "";
+      return;
+    }
+    const titlesText = Array.isArray(summary.titles) && summary.titles.length
+      ? summary.titles.join(" · ")
+      : "";
+    banner.hidden = false;
+    banner.innerHTML = `
+      <div class="purge-banner-text">
+        <span>${
+          state.lang === "ar"
+            ? `🧹 الحذف التلقائي: تم حذف ${summary.count} ${summary.count === 1 ? "عرض منتهي" : "عروض منتهية"} تلقائياً من التطبيق`
+            : `🧹 Auto-Purge: Removed ${summary.count} expired deal${summary.count === 1 ? "" : "s"} automatically`
+        }</span>
+        <span class="purge-banner-sub">${esc(titlesText ? `${titlesText} — ` : "")}${esc(formatDate(summary.purgedAt))}</span>
+      </div>
+      <button type="button" class="mini-btn" id="dismissPurgeLogBtn">${esc(t("dismissBtn"))}</button>
+    `;
+  }
+
+  function renderRecentAdded() {
+    const badge = document.getElementById("autoExpiryStatusBadge");
+    if (badge) {
+      const autoOn = state.config.autoDeleteExpiredDeals !== false;
+      const timedDealsCount = state.products.filter((p) => isDealProduct(p) && p.expiresAt).length;
+      if (autoOn) {
+        badge.className = "status-pill status-pill--ok";
+        badge.textContent =
+          state.lang === "ar"
+            ? `الحذف التلقائي مفعّل · ${timedDealsCount} عرض مؤقت`
+            : `Auto-expiry ON · ${timedDealsCount} timed`;
+      } else {
+        badge.className = "status-pill status-pill--muted";
+        badge.textContent = state.lang === "ar" ? "الحذف التلقائي متوقف" : "Auto-expiry OFF";
+      }
+    }
+
+    const listEl = document.getElementById("recentAddedList");
+    if (!listEl) return;
+    const recent = [...state.products]
+      .sort((a, b) => (Date.parse(b.addedAt || 0) || 0) - (Date.parse(a.addedAt || 0) || 0))
+      .slice(0, 6);
+
+    if (!recent.length) {
+      listEl.innerHTML = `<div class="admin-empty">${esc(t("noProductsYet"))}</div>`;
+      return;
+    }
+
+    listEl.innerHTML = recent
+      .map((p) => {
+        const catObj = CATEGORIES.find((c) => c.id === p.category);
+        const disc =
+          p.originalPrice && p.originalPrice > p.price
+            ? Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100)
+            : 0;
+        const expiryInfo = describeDealExpiry(p);
+        const addedLabel = p.addedAt
+          ? `${t("addedPrefix")} ${formatRelativeTime(p.addedAt)} · ${formatDate(p.addedAt)}`
+          : state.lang === "ar"
+            ? "زمن الإضافة غير مسجّل"
+            : "Addition time unavailable";
+
+        return `
+          <div class="recent-row">
+            <img class="ranked-thumb" src="${esc(p.image || FALLBACK_IMG)}" alt="" />
+            <div class="recent-row-main">
+              <div class="recent-row-title">${esc(p.title?.[state.lang] || p.title?.ar || p.id)}</div>
+              <div class="recent-row-meta">
+                <strong>${formatMoney(p.price)}</strong>
+                ${disc > 0 ? `<span class="status-pill status-pill--accent">-${disc}%</span>` : ""}
+                <span class="status-pill status-pill--muted">${esc(catObj?.[state.lang] || p.category)}</span>
+              </div>
+              <div class="recent-row-times">
+                <span class="time-pill">🕒 ${esc(addedLabel)}</span>
+                ${expiryInfo ? `<span class="${expiryInfo.cls}">${esc(expiryInfo.text)}</span>` : ""}
+              </div>
+            </div>
+            <button type="button" class="mini-btn" data-edit-prod="${esc(p.id)}">${esc(t("edit"))}</button>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
   function renderAnalytics() {
+    renderPurgeBanner();
+    renderRecentAdded();
     const events = filterEventsByRange(state.events);
     let visits = 0;
     let clicks = 0;
@@ -1055,10 +1360,17 @@
     const q = (document.getElementById("adminProdSearch")?.value || "").trim().toLowerCase();
     const cat = document.getElementById("adminProdCat")?.value || "all";
     const filter = document.getElementById("adminProdFilter")?.value || "all";
+    const sortBy = document.getElementById("adminProdSort")?.value || "newest";
+    const nowMs = Date.now();
 
     const list = state.products.filter((p) => {
       if (cat !== "all" && p.category !== cat) return false;
       if (filter === "deals" && !p.deal) return false;
+      if (filter === "expiringSoon") {
+        if (!isDealProduct(p) || !p.expiresAt) return false;
+        const left = Date.parse(p.expiresAt) - nowMs;
+        if (!Number.isFinite(left) || left <= 0 || left > 72 * 3600000) return false;
+      }
       if (filter === "featured" && !p.featured) return false;
       if (filter === "hidden" && !p.hidden) return false;
       if (q) {
@@ -1066,6 +1378,17 @@
         if (!hay.includes(q)) return false;
       }
       return true;
+    });
+
+    list.sort((a, b) => {
+      if (sortBy === "expiring") {
+        const ea = a.expiresAt && Number.isFinite(Date.parse(a.expiresAt)) ? Date.parse(a.expiresAt) : Infinity;
+        const eb = b.expiresAt && Number.isFinite(Date.parse(b.expiresAt)) ? Date.parse(b.expiresAt) : Infinity;
+        return ea - eb;
+      }
+      if (sortBy === "priceAsc") return (Number(a.price) || 0) - (Number(b.price) || 0);
+      if (sortBy === "priceDesc") return (Number(b.price) || 0) - (Number(a.price) || 0);
+      return (Date.parse(b.addedAt || 0) || 0) - (Date.parse(a.addedAt || 0) || 0);
     });
 
     const el = document.getElementById("adminProductsList");
@@ -1082,6 +1405,12 @@
           p.originalPrice && p.originalPrice > p.price
             ? Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100)
             : 0;
+        const expiryInfo = describeDealExpiry(p, nowMs);
+        const addedLabel = p.addedAt
+          ? `${t("addedPrefix")}: ${formatRelativeTime(p.addedAt, nowMs)} (${formatDate(p.addedAt)})`
+          : state.lang === "ar"
+            ? `${t("addedPrefix")}: غير محدد`
+            : `${t("addedPrefix")}: Unknown`;
         return `
           <article class="admin-prod-card ${p.hidden ? "is-hidden" : ""}">
             <div class="admin-prod-top">
@@ -1095,6 +1424,10 @@
                   <span class="status-pill status-pill--muted">${esc(catObj?.[state.lang] || p.category)}</span>
                   <code dir="ltr" style="font-size:0.72rem;">${esc(p.asin)}</code>
                   ${p.hidden ? `<span class="status-pill status-pill--muted">${esc(t("hide"))}</span>` : ""}
+                </div>
+                <div class="admin-prod-timestamps">
+                  <span class="time-pill">🕒 ${esc(addedLabel)}</span>
+                  ${expiryInfo ? `<span class="${expiryInfo.cls}">${esc(expiryInfo.text)}</span>` : ""}
                 </div>
               </div>
             </div>
@@ -1177,6 +1510,10 @@
   function renderSettings() {
     document.getElementById("cfgAffiliateTag").value = state.config.affiliateTag || "souqmix-21";
     document.getElementById("cfgContactEmail").value = state.config.contactEmail || "";
+    const autoDelEl = document.getElementById("cfgAutoDeleteExpired");
+    if (autoDelEl) autoDelEl.checked = state.config.autoDeleteExpiredDeals !== false;
+    const defDaysEl = document.getElementById("cfgDefaultDealDays");
+    if (defDaysEl) defDaysEl.value = String(Number(state.config.defaultDealDays) || 7);
     document.getElementById("cfgAnnouncementEnabled").checked = Boolean(state.config.announcementEnabled);
     document.getElementById("cfgAnnouncementAr").value = state.config.announcementText?.ar || "";
     document.getElementById("cfgAnnouncementEn").value = state.config.announcementText?.en || "";
@@ -1190,6 +1527,63 @@
     renderSuggestions();
     renderSubscribers();
     renderSettings();
+  }
+
+  function computeExpiresAtFromEditor(isDeal, existing = null) {
+    if (!isDeal) return null;
+    const preset = document.getElementById("editExpiryPreset")?.value || "default";
+    if (preset === "never") return null;
+    if (preset === "keep") return existing?.expiresAt ?? null;
+    if (preset === "custom") {
+      const raw = document.getElementById("editExpiresAtInput")?.value || "";
+      if (!raw) return null;
+      const d = new Date(raw);
+      return Number.isNaN(d.getTime()) ? null : d.toISOString();
+    }
+    const presetDays = {
+      default: Number(state.config.defaultDealDays) || 7,
+      "1d": 1,
+      "3d": 3,
+      "7d": 7,
+      "14d": 14,
+      "30d": 30
+    };
+    const days = presetDays[preset] || Number(state.config.defaultDealDays) || 7;
+    return new Date(Date.now() + days * 86400000).toISOString();
+  }
+
+  function updateDealExpiryPreview() {
+    const box = document.getElementById("dealExpiryBox");
+    const customWrap = document.getElementById("customExpiryWrap");
+    const preview = document.getElementById("dealExpiryPreview");
+    const preset = document.getElementById("editExpiryPreset")?.value || "default";
+    const price = Number(document.getElementById("editPrice")?.value || 0);
+    const oldPrice = Number(document.getElementById("editOriginalPrice")?.value || 0);
+    const disc = oldPrice > price && price > 0 ? Math.round(((oldPrice - price) / oldPrice) * 100) : 0;
+    const isDeal = Boolean(document.getElementById("editDeal")?.checked) || disc >= 10;
+
+    if (box) box.hidden = !isDeal;
+    if (customWrap) customWrap.hidden = preset !== "custom";
+    if (!preview) return;
+    if (!isDeal) {
+      preview.textContent = "";
+      return;
+    }
+
+    const originalId = document.getElementById("editProdOriginalId")?.value || "";
+    const existing = originalId ? state.products.find((p) => p.id === originalId) : null;
+    const computed = computeExpiresAtFromEditor(isDeal, existing);
+    if (!computed) {
+      preview.textContent =
+        state.lang === "ar"
+          ? "♾️ لن يُحذف هذا العرض تلقائياً (دائم حتى توقفه يدوياً)."
+          : "♾️ This deal will remain active until manually removed.";
+    } else {
+      preview.textContent =
+        state.lang === "ar"
+          ? `📅 موعد الانتهاء والحذف التلقائي: ${formatDate(computed)} (بتوقيت السعودية)`
+          : `📅 Auto-expiry date: ${formatDate(computed)} (KSA time)`;
+    }
   }
 
   /* --------------------------------------------------------------------------
@@ -1220,7 +1614,23 @@
     document.getElementById("editHidden").checked = Boolean(product?.hidden);
     document.getElementById("editorMsg").textContent = "";
 
+    const presetSel = document.getElementById("editExpiryPreset");
+    const customInput = document.getElementById("editExpiresAtInput");
+    if (presetSel) {
+      if (product && isDealProduct(product)) {
+        presetSel.value = product.expiresAt ? "keep" : "never";
+      } else {
+        presetSel.value = "default";
+      }
+    }
+    if (customInput) {
+      customInput.value = toLocalDatetimeInputValue(
+        product?.expiresAt || new Date(Date.now() + (Number(state.config.defaultDealDays) || 7) * 86400000).toISOString()
+      );
+    }
+
     updateAsinPreview();
+    updateDealExpiryPreview();
 
     const sheet = document.getElementById("productEditorSheet");
     sheet.classList.add("is-open");
@@ -1291,6 +1701,17 @@
       .filter(Boolean);
 
     const existing = originalId ? state.products.find((p) => p.id === originalId) : null;
+    const addedAt = existing?.addedAt || new Date().toISOString();
+    const expiresAt = computeExpiresAtFromEditor(isDeal, existing);
+    if (isDeal && expiresAt && state.config.autoDeleteExpiredDeals !== false && Date.parse(expiresAt) <= Date.now()) {
+      msgEl.classList.add("is-error");
+      msgEl.textContent =
+        state.lang === "ar"
+          ? "اختر تاريخ انتهاء في المستقبل (الوقت المختار انتهى بالفعل)."
+          : "Choose a future expiry date/time.";
+      return;
+    }
+
     const productObj = {
       id,
       asin,
@@ -1315,7 +1736,9 @@
         ar: highlightsAr.length ? highlightsAr : [titleAr],
         en: existing?.highlights?.en?.length ? existing.highlights.en : [titleEn]
       },
-      image: document.getElementById("editImageUrl").value.trim() || FALLBACK_IMG
+      image: document.getElementById("editImageUrl").value.trim() || FALLBACK_IMG,
+      addedAt,
+      expiresAt
     };
 
     if (originalId) {
@@ -1515,13 +1938,26 @@
         return;
       }
 
+      if (e.target.closest("#dismissPurgeLogBtn")) {
+        localStorage.removeItem(KEYS.purgeLog);
+        delete state.config.lastPurgeSummary;
+        renderPurgeBanner();
+        await persistCatalog(false);
+        return;
+      }
+
       const dealBtn = e.target.closest("[data-toggle-deal]");
       if (dealBtn) {
         const prod = state.products.find((p) => p.id === dealBtn.getAttribute("data-toggle-deal"));
         if (prod) {
           prod.deal = !prod.deal;
+          if (prod.deal && !prod.expiresAt) {
+            prod.expiresAt = new Date(Date.now() + (Number(state.config.defaultDealDays) || 7) * 86400000).toISOString();
+          } else if (!prod.deal) {
+            prod.expiresAt = null;
+          }
           await persistCatalog(true);
-          renderProducts();
+          renderAll();
         }
         return;
       }
@@ -1710,9 +2146,11 @@
     document.getElementById("refreshAnalyticsBtn")?.addEventListener("click", loadAllData);
     document.getElementById("syncCatalogNowBtn")?.addEventListener("click", () => persistCatalog(true));
     document.getElementById("addProductBtn")?.addEventListener("click", () => openEditor(null));
+    document.getElementById("recentQuickAddBtn")?.addEventListener("click", () => openEditor(null));
     document.getElementById("adminProdSearch")?.addEventListener("input", renderProducts);
     document.getElementById("adminProdCat")?.addEventListener("change", renderProducts);
     document.getElementById("adminProdFilter")?.addEventListener("change", renderProducts);
+    document.getElementById("adminProdSort")?.addEventListener("change", renderProducts);
 
     document.getElementById("extractAsinBtn")?.addEventListener("click", updateAsinPreview);
     document.getElementById("editAmazonInput")?.addEventListener("input", updateAsinPreview);
@@ -1720,6 +2158,11 @@
       const url = e.target.value.trim();
       document.getElementById("editImagePreview").src = url || FALLBACK_IMG;
     });
+    document.getElementById("editDeal")?.addEventListener("change", updateDealExpiryPreview);
+    document.getElementById("editPrice")?.addEventListener("input", updateDealExpiryPreview);
+    document.getElementById("editOriginalPrice")?.addEventListener("input", updateDealExpiryPreview);
+    document.getElementById("editExpiryPreset")?.addEventListener("change", updateDealExpiryPreview);
+    document.getElementById("editExpiresAtInput")?.addEventListener("input", updateDealExpiryPreview);
     document.getElementById("productEditorForm")?.addEventListener("submit", saveProductFromEditor);
 
     document.getElementById("copyEmailsBtn")?.addEventListener("click", () => {
@@ -1733,17 +2176,22 @@
       e.preventDefault();
       state.config.affiliateTag = document.getElementById("cfgAffiliateTag").value.trim() || "souqmix-21";
       state.config.contactEmail = document.getElementById("cfgContactEmail").value.trim();
+      state.config.autoDeleteExpiredDeals = Boolean(document.getElementById("cfgAutoDeleteExpired")?.checked);
+      const rawDays = Math.round(Number(document.getElementById("cfgDefaultDealDays")?.value) || 7);
+      state.config.defaultDealDays = Math.min(365, Math.max(1, rawDays));
       state.config.announcementEnabled = document.getElementById("cfgAnnouncementEnabled").checked;
       state.config.announcementText = {
         ar: document.getElementById("cfgAnnouncementAr").value.trim(),
         en: document.getElementById("cfgAnnouncementEn").value.trim()
       };
+      await purgeExpiredDeals(false);
       const ok = await persistCatalog(true);
       const msgEl = document.getElementById("settingsMsg");
       if (ok && msgEl) {
         msgEl.classList.remove("is-error");
         msgEl.textContent = t("toastSynced");
       }
+      renderAll();
     });
 
     document.getElementById("settingsCopyRulesBtn")?.addEventListener("click", () => {
@@ -1755,9 +2203,10 @@
     document.getElementById("settingsResetPreviewBtn")?.addEventListener("click", () => {
       localStorage.removeItem(KEYS.catalogCache);
       localStorage.removeItem(KEYS.localEvents);
+      localStorage.removeItem(KEYS.purgeLog);
       window.clearSouqmixFirebaseConfigOverride?.();
       state.config = clone(BASE_DATA.config);
-      state.products = clone(BASE_DATA.products);
+      state.products = normalizeLoadedProducts(clone(BASE_DATA.products), null);
       state.events = [];
       renderAll();
       toast(t("toastDeleted"));
@@ -1771,6 +2220,17 @@
   async function init() {
     applyLocale();
     bindEvents();
+
+    setInterval(async () => {
+      const ws = document.getElementById("adminWorkspace");
+      if (ws && !ws.hidden) {
+        const purged = await purgeExpiredDeals(true);
+        if (!purged) {
+          renderRecentAdded();
+          renderProducts();
+        }
+      }
+    }, 60000);
 
     if (window.isSouqmixFirebaseConfigured?.()) {
       try {

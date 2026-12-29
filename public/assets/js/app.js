@@ -34,11 +34,70 @@
     offlineNews: "smx_app_offline_news"
   };
 
+  const BUNDLED_META = new Map(
+    PRODUCTS.map((p) => [p.id, { addedAt: p.addedAt || null, expiresAt: p.expiresAt ?? null }])
+  );
+
+  function isDealItem(p) {
+    return Boolean(p && (p.deal || (p.originalPrice && Number(p.originalPrice) > Number(p.price))));
+  }
+
+  function isExpiredDeal(p, nowMs = Date.now()) {
+    if (!p || CFG.autoDeleteExpiredDeals === false) return false;
+    if (!isDealItem(p) || !p.expiresAt) return false;
+    const exp = Date.parse(p.expiresAt);
+    return Number.isFinite(exp) && exp <= nowMs;
+  }
+
+  function formatDealRemaining(expiresAt) {
+    if (!expiresAt) return "";
+    const msLeft = Date.parse(expiresAt) - Date.now();
+    if (!Number.isFinite(msLeft) || msLeft <= 0) return "";
+    const hours = Math.floor(msLeft / 3600000);
+    if (hours < 1) {
+      return state.lang === "ar" ? "ينتهي خلال أقل من ساعة" : "Ends in <1h";
+    }
+    if (hours < 24) {
+      if (state.lang === "ar") {
+        if (hours === 1) return "ينتهي خلال ساعة";
+        if (hours === 2) return "ينتهي خلال ساعتين";
+        if (hours <= 10) return `ينتهي خلال ${hours} ساعات`;
+        return `ينتهي خلال ${hours} ساعة`;
+      }
+      return `Ends in ${hours}h`;
+    }
+    const days = Math.ceil(msLeft / 86400000);
+    if (state.lang === "ar") {
+      if (days === 1) return "ينتهي خلال يوم";
+      if (days === 2) return "ينتهي خلال يومين";
+      if (days <= 10) return `ينتهي خلال ${days} أيام`;
+      return `ينتهي خلال ${days} يوماً`;
+    }
+    return `Ends in ${days}d`;
+  }
+
   function computeMaxPrice() {
     if (!PRODUCTS.length) return 2000;
     return Math.ceil(Math.max(...PRODUCTS.map((p) => Number(p.price) || 0), 2000) / 100) * 100;
   }
 
+  function pruneVisibleProductsInPlace(syncState = true) {
+    const before = PRODUCTS.length;
+    const visible = PRODUCTS.filter((p) => p && !p.hidden && p.id && p.asin && !isExpiredDeal(p));
+    if (visible.length === before) return false;
+    PRODUCTS.splice(0, PRODUCTS.length, ...visible);
+    if (syncState) {
+      const wasAtCeiling = state.maxPrice >= maxPriceCeiling;
+      maxPriceCeiling = computeMaxPrice();
+      if (wasAtCeiling || state.maxPrice > maxPriceCeiling) {
+        state.maxPrice = maxPriceCeiling;
+      }
+      state.compare = state.compare.filter((id) => PRODUCTS.some((p) => p.id === id));
+    }
+    return true;
+  }
+
+  pruneVisibleProductsInPlace(false);
   let maxPriceCeiling = computeMaxPrice();
   const VALID_TABS = new Set(["home", "deals", "explore", "compare", "saved"]);
 
@@ -345,6 +404,7 @@
             <span>· ${esc(t("reviewsShort")(item.reviews))}</span>
             ${showSavingsTag && saved > 0 ? `<span class="savings-pill" style="margin-inline-start:auto;">${esc(t("dealsSavedTag")(formatMoney(saved)))}</span>` : ""}
           </div>
+          ${showSavingsTag && isDealItem(item) && item.expiresAt && formatDealRemaining(item.expiresAt) ? `<div style="margin-top:4px;"><span class="savings-pill" style="background:var(--accent-soft);color:var(--accent);font-size:0.72rem;padding:2px 8px;">⏳ ${esc(formatDealRemaining(item.expiresAt))}</span></div>` : ""}
           <div class="product-footer">
             <div class="price-col">
               <span class="price-now">${formatMoney(item.price)}</span>
@@ -393,6 +453,8 @@
           </div>
         `;
         attachFallbackHandlers(spotlightEl);
+      } else {
+        spotlightEl.innerHTML = "";
       }
     }
 
@@ -811,6 +873,7 @@
           <span class="price-now" style="font-size:1.35rem;">${formatMoney(item.price)}</span>
           ${item.originalPrice ? `<span class="price-old" style="font-size:0.92rem;">${formatMoney(item.originalPrice)}</span>` : ""}
           ${saved > 0 ? `<span class="savings-pill">${esc(t("spotlightSavings")(formatMoney(saved)))}</span>` : ""}
+          ${isDealItem(item) && item.expiresAt && formatDealRemaining(item.expiresAt) ? `<span class="savings-pill" style="background:var(--accent-soft);color:var(--accent);">⏳ ${esc(formatDealRemaining(item.expiresAt))}</span>` : ""}
         </div>
         <p style="margin:0;color:var(--ink-secondary);font-size:0.92rem;">${esc(item.description[state.lang])}</p>
         <div class="sheet-highlights">
@@ -1016,6 +1079,12 @@
         CFG.announcementEnabled = cloudData.config.announcementEnabled;
         announcementDismissed = false;
       }
+      if (typeof cloudData.config.autoDeleteExpiredDeals === "boolean") {
+        CFG.autoDeleteExpiredDeals = cloudData.config.autoDeleteExpiredDeals;
+      }
+      if (Number.isFinite(Number(cloudData.config.defaultDealDays)) && Number(cloudData.config.defaultDealDays) > 0) {
+        CFG.defaultDealDays = Number(cloudData.config.defaultDealDays);
+      }
       if (cloudData.config.announcementText && typeof cloudData.config.announcementText === "object") {
         CFG.announcementText = {
           ar: String(cloudData.config.announcementText.ar || ""),
@@ -1024,18 +1093,26 @@
       }
     }
 
-    if (Array.isArray(cloudData.products) && cloudData.products.length > 0) {
-      const visibleProducts = cloudData.products.filter((p) => p && !p.hidden && p.id && p.asin);
-      if (visibleProducts.length > 0) {
-        const wasAtCeiling = state.maxPrice >= maxPriceCeiling;
-        PRODUCTS.splice(0, PRODUCTS.length, ...visibleProducts);
-        maxPriceCeiling = computeMaxPrice();
-        if (wasAtCeiling || state.maxPrice > maxPriceCeiling) {
-          state.maxPrice = maxPriceCeiling;
-        }
-        // Remove deleted/hidden IDs from compare & favorites views safely without erasing cache needlessly
-        state.compare = state.compare.filter((id) => PRODUCTS.some((p) => p.id === id));
+    if (Array.isArray(cloudData.products)) {
+      const normalized = cloudData.products
+        .filter((p) => p && p.id && p.asin)
+        .map((p) => {
+          const bundled = BUNDLED_META.get(p.id);
+          return {
+            ...p,
+            addedAt: p.addedAt !== undefined ? p.addedAt : bundled?.addedAt || null,
+            expiresAt: p.expiresAt !== undefined ? p.expiresAt : bundled?.expiresAt ?? null
+          };
+        });
+      const visibleProducts = normalized.filter((p) => !p.hidden && !isExpiredDeal(p));
+      const wasAtCeiling = state.maxPrice >= maxPriceCeiling;
+      PRODUCTS.splice(0, PRODUCTS.length, ...visibleProducts);
+      maxPriceCeiling = computeMaxPrice();
+      if (wasAtCeiling || state.maxPrice > maxPriceCeiling) {
+        state.maxPrice = maxPriceCeiling;
       }
+      // Remove deleted/hidden/expired IDs from compare safely without erasing saved cache needlessly
+      state.compare = state.compare.filter((id) => PRODUCTS.some((p) => p.id === id));
     }
 
     applyLocale();
@@ -1313,6 +1390,19 @@
     setTimeout(() => {
       window.__souqmixTrack?.("visit", { tab: state.tab });
     }, 120);
+    setInterval(() => {
+      if (pruneVisibleProductsInPlace(true)) {
+        applyLocale();
+        renderActiveView();
+        if (
+          state.openSheetId === "productSheet" &&
+          state.activeProductId &&
+          !PRODUCTS.some((p) => p.id === state.activeProductId)
+        ) {
+          closeSheet("productSheet");
+        }
+      }
+    }, 60000);
   }
 
   if (document.readyState === "loading") {

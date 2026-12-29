@@ -119,14 +119,45 @@ function writeJsonFile(filename, value) {
   fs.writeFileSync(filePath, JSON.stringify(value, null, 2) + "\n", "utf8");
 }
 
+function isExpiredDeal(p, cfg, nowMs = Date.now()) {
+  if (!p || (cfg && cfg.autoDeleteExpiredDeals === false)) return false;
+  const isDeal = Boolean(p.deal || (p.originalPrice && Number(p.originalPrice) > Number(p.price)));
+  if (!isDeal || !p.expiresAt) return false;
+  const exp = Date.parse(p.expiresAt);
+  return Number.isFinite(exp) && exp <= nowMs;
+}
+
 function getEffectiveCatalog() {
   const override = readJsonFile("catalog-override.json", null);
-  if (override && Array.isArray(override.products) && override.products.length > 0) {
+  if (override && Array.isArray(override.products)) {
+    const effConfig = { ...APP_DATA.config, ...(override.config || {}) };
+    let products = override.products;
+    if (effConfig.autoDeleteExpiredDeals !== false) {
+      const cleaned = products.filter((p) => !isExpiredDeal(p, effConfig));
+      if (cleaned.length !== products.length) {
+        const purgedCount = products.length - cleaned.length;
+        const expiredTitles = products
+          .filter((p) => isExpiredDeal(p, effConfig))
+          .slice(0, 4)
+          .map((p) => p.title?.ar || p.title?.en || p.id);
+        effConfig.lastPurgeSummary = {
+          count: purgedCount,
+          titles: expiredTitles,
+          purgedAt: new Date().toISOString()
+        };
+        products = cleaned;
+        writeJsonFile("catalog-override.json", {
+          config: effConfig,
+          products,
+          updatedAt: new Date().toISOString()
+        });
+      }
+    }
     return {
       customized: true,
-      config: { ...APP_DATA.config, ...(override.config || {}) },
+      config: effConfig,
       categories: APP_DATA.categories,
-      products: override.products,
+      products,
       updatedAt: override.updatedAt || null
     };
   }
@@ -134,7 +165,7 @@ function getEffectiveCatalog() {
     customized: false,
     config: APP_DATA.config,
     categories: APP_DATA.categories,
-    products: APP_DATA.products,
+    products: APP_DATA.products.filter((p) => !isExpiredDeal(p, APP_DATA.config)),
     updatedAt: null
   };
 }
@@ -163,7 +194,7 @@ function handleApi(req, res, url) {
     const dealsOnly = url.searchParams.get("deals") === "1";
     const q = (url.searchParams.get("q") || "").trim().toLowerCase();
 
-    let items = cat.products.filter((p) => !p.hidden);
+    let items = cat.products.filter((p) => !p.hidden && !isExpiredDeal(p, cat.config));
     if (category && category !== "all") {
       items = items.filter((p) => p.category === category);
     }
@@ -246,7 +277,7 @@ function handleApi(req, res, url) {
   if (req.method === "PUT" && pathname === "/api/admin/catalog") {
     return readBody(req, 2 * 1024 * 1024)
       .then((body) => {
-        if (!Array.isArray(body.products) || body.products.length === 0) {
+        if (!Array.isArray(body.products)) {
           return sendJson(res, 400, { ok: false, error: "Products array required" });
         }
         const saved = {

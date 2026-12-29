@@ -88,7 +88,7 @@
   }
 
   function applyAndCacheCatalog(payload, source = "local") {
-    if (!payload || !Array.isArray(payload.products) || payload.products.length === 0) return;
+    if (!payload || !Array.isArray(payload.products)) return;
     writeJson(CACHE_KEY, {
       config: payload.config || {},
       products: payload.products,
@@ -104,7 +104,7 @@
   // 1. Apply cached catalog synchronously on boot for 0ms repeat-visit paint
   function applyCachedCatalogImmediately() {
     const cached = readJson(CACHE_KEY, null);
-    if (!cached || !Array.isArray(cached.products) || cached.products.length === 0) return;
+    if (!cached || !Array.isArray(cached.products)) return;
     if (cached.source !== "firestore" && cached.catalogVersion !== currentCatalogVersion()) {
       try {
         localStorage.removeItem(CACHE_KEY);

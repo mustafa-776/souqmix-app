@@ -7,8 +7,10 @@
 window.SOUQMIX_APP_DATA = {
   config: {
     affiliateTag: "souqmix-21",
-    appVersion: "1.2.0",
-    catalogVersion: "1.2.0",
+    appVersion: "1.3.0",
+    catalogVersion: "1.3.0",
+    autoDeleteExpiredDeals: true,
+    defaultDealDays: 7,
     contactEmail: "hello@souqmix.example",
     maxCompare: 4,
     apkPath: "downloads/souqmix-android.apk",
@@ -58,7 +60,9 @@ window.SOUQMIX_APP_DATA = {
           "Major markdown saving 1,740 SAR compared to the previous list price."
         ]
       },
-      image: "https://m.media-amazon.com/images/I/61wFZInkMjL._AC_SF226,226_QL85_.jpg"
+      image: "https://m.media-amazon.com/images/I/61wFZInkMjL._AC_SF226,226_QL85_.jpg",
+      addedAt: "2026-12-27T09:30:00Z",
+      expiresAt: "2027-01-09T20:59:59Z"
     },
     {
       id: "ring-indoor-cam-2",
@@ -91,7 +95,9 @@ window.SOUQMIX_APP_DATA = {
           "Flexible tabletop or wall mounting at nearly half its previous price."
         ]
       },
-      image: "https://m.media-amazon.com/images/I/51tunvuSK+L._AC_SF226,226_QL85_.jpg"
+      image: "https://m.media-amazon.com/images/I/51tunvuSK+L._AC_SF226,226_QL85_.jpg",
+      addedAt: "2026-12-27T09:35:00Z",
+      expiresAt: "2027-01-09T20:59:59Z"
     },
     {
       id: "efomao-executive-chair",
@@ -124,7 +130,9 @@ window.SOUQMIX_APP_DATA = {
           "Direct 585 SAR savings below its previous retail listing."
         ]
       },
-      image: "https://m.media-amazon.com/images/I/71wZWHZH-CL._AC_SF226,226_QL85_.jpg"
+      image: "https://m.media-amazon.com/images/I/71wZWHZH-CL._AC_SF226,226_QL85_.jpg",
+      addedAt: "2026-12-27T09:40:00Z",
+      expiresAt: "2027-01-09T20:59:59Z"
     },
     {
       id: "qv-skin-care-cream-100g",
@@ -157,7 +165,9 @@ window.SOUQMIX_APP_DATA = {
           "Deep 66% markdown saving 57.25 SAR below the previous retail price."
         ]
       },
-      image: "https://m.media-amazon.com/images/I/61pScs5dtQL._AC_SL1000_.jpg"
+      image: "https://m.media-amazon.com/images/I/61pScs5dtQL._AC_SL1000_.jpg",
+      addedAt: "2026-12-29T14:45:00Z",
+      expiresAt: "2027-01-05T20:59:59Z"
     },
     {
       id: "asus-tuf-vg279qm5a-27-240hz",
@@ -190,7 +200,9 @@ window.SOUQMIX_APP_DATA = {
           "Saves 326 SAR (40% off) compared with the previous list price."
         ]
       },
-      image: "https://m.media-amazon.com/images/I/61iSM33bpsL._AC_SL1000_.jpg"
+      image: "https://m.media-amazon.com/images/I/61iSM33bpsL._AC_SL1000_.jpg",
+      addedAt: "2026-12-29T14:47:00Z",
+      expiresAt: "2027-01-06T20:59:59Z"
     },
     {
       id: "efomao-leather-chair-gray",
@@ -223,7 +235,9 @@ window.SOUQMIX_APP_DATA = {
           "Major 38% discount saving 530 SAR off the previous listing."
         ]
       },
-      image: "https://m.media-amazon.com/images/I/71uHKIRKl1L._AC_SL1000_.jpg"
+      image: "https://m.media-amazon.com/images/I/71uHKIRKl1L._AC_SL1000_.jpg",
+      addedAt: "2026-12-29T14:49:00Z",
+      expiresAt: "2027-01-07T20:59:59Z"
     },
     {
       id: "baseus-mini-tire-inflator",
@@ -256,7 +270,9 @@ window.SOUQMIX_APP_DATA = {
           "Direct 74.10 SAR savings (37% off) versus prior listing price."
         ]
       },
-      image: "assets/img/item-inflator.png"
+      image: "assets/img/item-inflator.png",
+      addedAt: "2026-12-29T14:51:00Z",
+      expiresAt: "2027-01-05T20:59:59Z"
     },
     {
       id: "efomao-fabric-pocket-spring-chair",
@@ -289,7 +305,9 @@ window.SOUQMIX_APP_DATA = {
           "Saves 530 SAR (35% off) compared with the previous list price."
         ]
       },
-      image: "https://m.media-amazon.com/images/I/71N98CupS8L._AC_SL1000_.jpg"
+      image: "https://m.media-amazon.com/images/I/71N98CupS8L._AC_SL1000_.jpg",
+      addedAt: "2026-12-29T14:53:00Z",
+      expiresAt: "2027-01-08T20:59:59Z"
     },
     {
       id: "philips-daily-coffee-maker-hd7461",
@@ -322,7 +340,9 @@ window.SOUQMIX_APP_DATA = {
           "Saves 68.41 SAR (24% off) compared to the previous list price."
         ]
       },
-      image: "assets/img/item-coffeemaker.png"
+      image: "assets/img/item-coffeemaker.png",
+      addedAt: "2026-12-29T14:55:00Z",
+      expiresAt: "2027-01-06T20:59:59Z"
     },
     {
       id: "lontek-foldable-incline-treadmill",
@@ -355,7 +375,9 @@ window.SOUQMIX_APP_DATA = {
           "Direct 300 SAR discount (23% off) below the prior listing price."
         ]
       },
-      image: "https://m.media-amazon.com/images/I/71INVq2hrlL._AC_SL1000_.jpg"
+      image: "https://m.media-amazon.com/images/I/71INVq2hrlL._AC_SL1000_.jpg",
+      addedAt: "2026-12-29T14:57:00Z",
+      expiresAt: "2027-01-10T20:59:59Z"
     },
     {
       id: "anker-powercore-iii-10k",
@@ -388,7 +410,9 @@ window.SOUQMIX_APP_DATA = {
           "Saves 34 SAR (23% off) relative to its standard retail price."
         ]
       },
-      image: "assets/img/item-powerbank.png"
+      image: "assets/img/item-powerbank.png",
+      addedAt: "2026-12-29T14:59:00Z",
+      expiresAt: "2027-01-07T20:59:59Z"
     },
     {
       id: "asus-rog-oled-xg27aqwmg",
@@ -421,7 +445,9 @@ window.SOUQMIX_APP_DATA = {
           "Substantial 550 SAR savings (22% off) versus the previous listing."
         ]
       },
-      image: "https://m.media-amazon.com/images/I/91UlQpj-YkL._AC_SL1000_.jpg"
+      image: "https://m.media-amazon.com/images/I/91UlQpj-YkL._AC_SL1000_.jpg",
+      addedAt: "2026-12-29T15:01:00Z",
+      expiresAt: "2027-01-11T20:59:59Z"
     },
     {
       id: "philips-airfryer-2000-na220",
@@ -454,7 +480,9 @@ window.SOUQMIX_APP_DATA = {
           "Saves 76.85 SAR (19% off) below the standard retail price."
         ]
       },
-      image: "assets/img/item-airfryer.png"
+      image: "assets/img/item-airfryer.png",
+      addedAt: "2026-12-29T15:03:00Z",
+      expiresAt: "2027-01-08T20:59:59Z"
     },
     {
       id: "asus-tuf-vg249qm5a-24-240hz",
@@ -487,7 +515,9 @@ window.SOUQMIX_APP_DATA = {
           "Saves 70 SAR (15% off) compared with the previous list price."
         ]
       },
-      image: "https://m.media-amazon.com/images/I/41kAB3fvQkL._AC_SL1000_.jpg"
+      image: "https://m.media-amazon.com/images/I/41kAB3fvQkL._AC_SL1000_.jpg",
+      addedAt: "2026-12-29T15:05:00Z",
+      expiresAt: "2027-01-12T20:59:59Z"
     },
     {
       id: "jw-pei-lucia-classic-handbag",
@@ -520,7 +550,9 @@ window.SOUQMIX_APP_DATA = {
           "Saves 63.30 SAR (15% off) compared to its previous price."
         ]
       },
-      image: "https://m.media-amazon.com/images/I/61JWsDqlWEL._AC_SL1000_.jpg"
+      image: "https://m.media-amazon.com/images/I/61JWsDqlWEL._AC_SL1000_.jpg",
+      addedAt: "2026-12-29T15:07:00Z",
+      expiresAt: "2027-01-06T20:59:59Z"
     },
     {
       id: "apple-earpods-usbc",
@@ -553,7 +585,9 @@ window.SOUQMIX_APP_DATA = {
           "Zero batteries or pairing headaches — ready whenever you need them."
         ]
       },
-      image: "https://m.media-amazon.com/images/I/31F-shG0yAL._AC_.jpg"
+      image: "https://m.media-amazon.com/images/I/31F-shG0yAL._AC_.jpg",
+      addedAt: "2026-12-27T08:00:00Z",
+      expiresAt: null
     },
     {
       id: "fujifilm-instax-mini-10",
@@ -586,7 +620,9 @@ window.SOUQMIX_APP_DATA = {
           "Credit-card sized glossy prints ideal for albums and gifting."
         ]
       },
-      image: "assets/img/item-instax.jpg"
+      image: "assets/img/item-instax.jpg",
+      addedAt: "2026-12-27T08:05:00Z",
+      expiresAt: null
     },
     {
       id: "alfanar-extension-3",
@@ -619,7 +655,9 @@ window.SOUQMIX_APP_DATA = {
           "Great everyday fit for living room corners and workstation setups."
         ]
       },
-      image: "assets/img/item-extension.png"
+      image: "assets/img/item-extension.png",
+      addedAt: "2026-12-27T08:10:00Z",
+      expiresAt: null
     },
     {
       id: "loreal-elvive-oil-100",
@@ -652,7 +690,9 @@ window.SOUQMIX_APP_DATA = {
           "100ml bottle delivers lasting value under 30 SAR."
         ]
       },
-      image: "https://images-eu.ssl-images-amazon.com/images/I/511R1bI-0hL._AC_UL600_SR600,400_.jpg"
+      image: "https://images-eu.ssl-images-amazon.com/images/I/511R1bI-0hL._AC_UL600_SR600,400_.jpg",
+      addedAt: "2026-12-27T08:15:00Z",
+      expiresAt: null
     },
     {
       id: "qv-cream-500g",
@@ -685,7 +725,9 @@ window.SOUQMIX_APP_DATA = {
           "Backed by over 12,000 skincare shopper ratings."
         ]
       },
-      image: "assets/img/item-qv.jpg"
+      image: "assets/img/item-qv.jpg",
+      addedAt: "2026-12-27T08:20:00Z",
+      expiresAt: null
     },
     {
       id: "nivea-hyaluron-625",
@@ -718,7 +760,9 @@ window.SOUQMIX_APP_DATA = {
           "Generous 625ml pump bottle at a budget-friendly price."
         ]
       },
-      image: "https://images-eu.ssl-images-amazon.com/images/I/61k-9YsumtL._AC_UL600_SR600,400_.jpg"
+      image: "https://images-eu.ssl-images-amazon.com/images/I/61k-9YsumtL._AC_UL600_SR600,400_.jpg",
+      addedAt: "2026-12-27T08:25:00Z",
+      expiresAt: null
     },
     {
       id: "garnier-avocado-shampoo",
@@ -751,7 +795,9 @@ window.SOUQMIX_APP_DATA = {
           "Balanced daily value with strong repeat-buyer ratings."
         ]
       },
-      image: "https://images-eu.ssl-images-amazon.com/images/I/51k1B2Yz9XL._AC_UL600_SR600,400_.jpg"
+      image: "https://images-eu.ssl-images-amazon.com/images/I/51k1B2Yz9XL._AC_UL600_SR600,400_.jpg",
+      addedAt: "2026-12-27T08:30:00Z",
+      expiresAt: null
     },
     {
       id: "huawei-band-11",
@@ -784,7 +830,9 @@ window.SOUQMIX_APP_DATA = {
           "Compatible with both iOS and Android at a fraction of smartwatch cost."
         ]
       },
-      image: "assets/img/item-band.jpg"
+      image: "assets/img/item-band.jpg",
+      addedAt: "2026-12-27T08:35:00Z",
+      expiresAt: null
     },
     {
       id: "niyikow-hand-grip",
@@ -817,7 +865,9 @@ window.SOUQMIX_APP_DATA = {
           "Only 11 SAR with 4,000+ verified shopper ratings."
         ]
       },
-      image: "assets/img/item-handgrip.png"
+      image: "assets/img/item-handgrip.png",
+      addedAt: "2026-12-27T08:40:00Z",
+      expiresAt: null
     },
     {
       id: "double-a-paper-a4",
@@ -850,7 +900,9 @@ window.SOUQMIX_APP_DATA = {
           "4.6-star average across more than 4,700 reviews."
         ]
       },
-      image: "https://images-na.ssl-images-amazon.com/images/P/B000OZEY3A.01.L.jpg"
+      image: "https://images-na.ssl-images-amazon.com/images/P/B000OZEY3A.01.L.jpg",
+      addedAt: "2026-12-27T08:45:00Z",
+      expiresAt: null
     },
     {
       id: "nano-double-sided-tape",
@@ -883,7 +935,9 @@ window.SOUQMIX_APP_DATA = {
           "Ultra-handy organizer staple at just 4 SAR."
         ]
       },
-      image: "https://images-na.ssl-images-amazon.com/images/P/B089K5VM66.01.L.jpg"
+      image: "https://images-na.ssl-images-amazon.com/images/P/B089K5VM66.01.L.jpg",
+      addedAt: "2026-12-27T08:50:00Z",
+      expiresAt: null
     },
     {
       id: "skytouch-microfiber-towels",
@@ -916,7 +970,9 @@ window.SOUQMIX_APP_DATA = {
           "Automotive crowd favorite with 8,100+ buyer reviews."
         ]
       },
-      image: "https://images-na.ssl-images-amazon.com/images/P/B0DKF7F996.01.L.jpg"
+      image: "https://images-na.ssl-images-amazon.com/images/P/B0DKF7F996.01.L.jpg",
+      addedAt: "2026-12-27T08:55:00Z",
+      expiresAt: null
     },
     {
       id: "areon-car-freshener",
@@ -949,7 +1005,9 @@ window.SOUQMIX_APP_DATA = {
           "Over 12,000 shopper reviews globally."
         ]
       },
-      image: "https://images-na.ssl-images-amazon.com/images/P/B00INZWF5M.01.L.jpg"
+      image: "https://images-na.ssl-images-amazon.com/images/P/B00INZWF5M.01.L.jpg",
+      addedAt: "2026-12-27T09:00:00Z",
+      expiresAt: null
     },
     {
       id: "liqui-moly-injector-cleaner",
@@ -982,7 +1040,9 @@ window.SOUQMIX_APP_DATA = {
           "Over 6,200 reviews from drivers maintaining smooth performance."
         ]
       },
-      image: "https://images-na.ssl-images-amazon.com/images/P/B001CZKC3M.01.L.jpg"
+      image: "https://images-na.ssl-images-amazon.com/images/P/B001CZKC3M.01.L.jpg",
+      addedAt: "2026-12-27T09:05:00Z",
+      expiresAt: null
     },
     {
       id: "showtop-drying-towel",
@@ -1015,7 +1075,9 @@ window.SOUQMIX_APP_DATA = {
           "Affordable essential for any home detailing kit."
         ]
       },
-      image: "https://images-na.ssl-images-amazon.com/images/P/B08GS6N8MF.01.L.jpg"
+      image: "https://images-na.ssl-images-amazon.com/images/P/B08GS6N8MF.01.L.jpg",
+      addedAt: "2026-12-27T09:10:00Z",
+      expiresAt: null
     },
     {
       id: "thermal-base-layer",
@@ -1048,7 +1110,9 @@ window.SOUQMIX_APP_DATA = {
           "Priced right under 50 SAR."
         ]
       },
-      image: "assets/img/item-thermal.png"
+      image: "assets/img/item-thermal.png",
+      addedAt: "2026-12-27T09:15:00Z",
+      expiresAt: null
     },
     {
       id: "infino-cotton-socks-5",
@@ -1081,7 +1145,9 @@ window.SOUQMIX_APP_DATA = {
           "Breathable cotton blend built for all-day wear."
         ]
       },
-      image: "assets/img/item-socks.png"
+      image: "assets/img/item-socks.png",
+      addedAt: "2026-12-27T09:20:00Z",
+      expiresAt: null
     }
   ],
 
@@ -1224,7 +1290,7 @@ window.SOUQMIX_APP_DATA = {
       linkPrivacy: "سياسة الخصوصية",
       linkTerms: "الشروط وإفصاح الروابط التابعة",
       linkAdmin: "لوحة إدارة التطبيق (Admin)",
-      footerCopyright: "© 2026 سوق ميكس · v1.2.0",
+      footerCopyright: "© 2026 سوق ميكس · v1.3.0",
       footerDisclosure: "بصفتنا شريكًا في برنامج أمازون، نحقق عائدًا من عمليات الشراء المؤهلة دون أي تكلفة إضافية عليك.",
 
       sheetHighlightsTitle: "لماذا اخترناه؟",
@@ -1436,7 +1502,7 @@ window.SOUQMIX_APP_DATA = {
       linkPrivacy: "Privacy policy",
       linkTerms: "Terms & affiliate disclosure",
       linkAdmin: "App Admin Dashboard",
-      footerCopyright: "© 2026 Souq Mix · v1.2.0",
+      footerCopyright: "© 2026 Souq Mix · v1.3.0",
       footerDisclosure: "As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.",
 
       sheetHighlightsTitle: "Why we picked it",

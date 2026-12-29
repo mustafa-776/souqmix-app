@@ -225,6 +225,27 @@
           </div>
         </div>
 
+        <!-- Auto-Purge Status Banner (shown when expired deals were automatically removed) -->
+        <div id="autoPurgeBanner" class="purge-banner" role="status" aria-live="polite" hidden></div>
+
+        <!-- Prominent Recently Added Products Feed (visible immediately upon login) -->
+        <article class="admin-card recent-added-card" id="recentAddedCard">
+          <div class="recent-added-head">
+            <div style="min-width:0;">
+              <div class="recent-title-row">
+                <h2 class="admin-card-title" style="margin:0;" data-ai18n="recentAddedTitle">آخر المنتجات والعروض المضافة</h2>
+                <span class="status-pill status-pill--ok" id="autoExpiryStatusBadge"></span>
+              </div>
+              <p class="admin-card-sub" style="margin:4px 0 0;" data-ai18n="recentAddedSub">تظهر فور دخولك مرتّبة بالأحدث مع زمن الإضافة الدقيق بتوقيت السعودية وحالة انتهاء العروض.</p>
+            </div>
+            <div class="head-actions">
+              <button type="button" class="btn btn-accent btn-sm" id="recentQuickAddBtn" data-ai18n="addProductBtn">+ إضافة منتج جديد</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="recentViewAllBtn" data-admin-tab="products" data-ai18n="recentViewAllBtn">إدارة الكل</button>
+            </div>
+          </div>
+          <div id="recentAddedList" class="recent-added-list"></div>
+        </article>
+
         <!-- 4 KPI Cards -->
         <div class="kpi-grid">
           <article class="kpi-card">
@@ -295,7 +316,7 @@
         </div>
 
         <div class="toolbar-card">
-          <div class="toolbar-grid">
+          <div class="toolbar-grid toolbar-grid--4">
             <div class="search-field">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="8" />
@@ -307,8 +328,15 @@
             <select id="adminProdFilter" class="select-ctrl">
               <option value="all" data-ai18n="filterAll">كل الحالات</option>
               <option value="deals" data-ai18n="filterDeals">العروض فقط</option>
+              <option value="expiringSoon" data-ai18n="filterExpiringSoon">عروض قريبة الانتهاء</option>
               <option value="featured" data-ai18n="filterFeatured">المميزة فقط</option>
               <option value="hidden" data-ai18n="filterHidden">المخفية فقط</option>
+            </select>
+            <select id="adminProdSort" class="select-ctrl">
+              <option value="newest" data-ai18n="sortNewest">الأحدث إضافةً أولاً</option>
+              <option value="expiring" data-ai18n="sortExpiring">الأقرب انتهاءً أولاً</option>
+              <option value="priceAsc" data-ai18n="sortPriceAsc">السعر: الأقل أولاً</option>
+              <option value="priceDesc" data-ai18n="sortPriceDesc">السعر: الأعلى أولاً</option>
             </select>
           </div>
         </div>
@@ -362,6 +390,14 @@
               <div class="form-group">
                 <label for="cfgContactEmail" class="form-label" data-ai18n="contactEmailLabel">بريد التواصل الظاهر</label>
                 <input type="email" id="cfgContactEmail" class="text-input" dir="ltr" />
+              </div>
+              <label class="switch-row">
+                <input type="checkbox" id="cfgAutoDeleteExpired" checked />
+                <span data-ai18n="autoDeleteToggleLabel">حذف العروض المنتهية تلقائياً من التطبيق وقاعدة البيانات</span>
+              </label>
+              <div class="form-group">
+                <label for="cfgDefaultDealDays" class="form-label" data-ai18n="defaultDealDaysLabel">المدة الافتراضية لصلاحية أي عرض جديد (بالأيام)</label>
+                <input type="number" id="cfgDefaultDealDays" class="text-input" min="1" max="365" step="1" value="7" dir="ltr" />
               </div>
               <label class="switch-row">
                 <input type="checkbox" id="cfgAnnouncementEnabled" />
@@ -550,6 +586,27 @@
           <label class="switch-row"><input type="checkbox" id="editDeal" /> <span data-ai18n="flagDeal">عرض مخفّض (Deal)</span></label>
           <label class="switch-row"><input type="checkbox" id="editFeatured" checked /> <span data-ai18n="flagFeatured">مميز في الرئيسية</span></label>
           <label class="switch-row"><input type="checkbox" id="editHidden" /> <span data-ai18n="flagHidden">إخفاء مؤقت</span></label>
+        </div>
+
+        <div class="asin-box deal-expiry-box" id="dealExpiryBox">
+          <label for="editExpiryPreset" class="form-label" data-ai18n="dealExpiryLabel">صلاحية العرض (يُحذف العرض تلقائياً بعد انتهاء المدة)</label>
+          <div class="form-two-col" style="margin-top:6px;">
+            <select id="editExpiryPreset" class="select-ctrl" style="width:100%;">
+              <option value="default" data-ai18n="expDefault">الافتراضي (حسب إعدادات التطبيق)</option>
+              <option value="keep" data-ai18n="expKeep">الإبقاء على الموعد الحالي</option>
+              <option value="1d" data-ai18n="exp1d">24 ساعة</option>
+              <option value="3d" data-ai18n="exp3d">3 أيام</option>
+              <option value="7d" data-ai18n="exp7d">7 أيام</option>
+              <option value="14d" data-ai18n="exp14d">14 يوماً</option>
+              <option value="30d" data-ai18n="exp30d">30 يوماً</option>
+              <option value="custom" data-ai18n="expCustom">تاريخ ووقت محدد</option>
+              <option value="never" data-ai18n="expNever">بدون تاريخ انتهاء (دائم)</option>
+            </select>
+            <div id="customExpiryWrap" hidden>
+              <input type="datetime-local" id="editExpiresAtInput" class="text-input" dir="ltr" />
+            </div>
+          </div>
+          <div class="asin-meta" id="dealExpiryPreview"></div>
         </div>
 
         <div class="form-msg" id="editorMsg" role="status" aria-live="polite"></div>
