@@ -460,7 +460,22 @@
 
   function translateFirebaseError(err) {
     const code = String(err?.code || "");
+    const rawMsg = String(err?.message || "");
     const isAr = state.lang === "ar";
+    if (code === "auth/configuration-not-found" || rawMsg.includes("CONFIGURATION_NOT_FOUND")) {
+      return isAr
+        ? "يرجى أولاً تفعيل Email/Password من الرابط رقم (1) بالأسفل في Firebase ثم الضغط على Save."
+        : "Please enable Email/Password via link (1) below in Firebase Console and click Save first.";
+    }
+    if (
+      code === "not-found" ||
+      rawMsg.includes("Cloud Firestore API") ||
+      rawMsg.includes("does not exist")
+    ) {
+      return isAr
+        ? "يرجى إنشاء قاعدة بيانات Firestore ولصق القواعد من الرابط رقم (2) في إعدادات Firebase."
+        : "Please create the Firestore database and publish rules in Firebase Console.";
+    }
     const map = {
       "auth/invalid-credential": isAr ? "البريد الإلكتروني أو كلمة المرور غير صحيحة." : "Invalid email or password.",
       "auth/wrong-password": isAr ? "كلمة المرور غير صحيحة." : "Incorrect password.",
@@ -473,7 +488,7 @@
       "auth/network-request-failed": isAr ? "تعذّر الاتصال بخوادم Firebase، تحقق من الإنترنت." : "Network error connecting to Firebase.",
       "permission-denied": isAr ? "تم رفض الصلاحية — تأكد من لصق قواعد Firestore ومطابقة بريد الأدمن." : "Permission denied — verify Firestore rules match your admin email."
     };
-    return map[code] || (err?.message ? String(err.message) : isAr ? "حدث خطأ غير متوقع." : "Unexpected error.");
+    return map[code] || (rawMsg ? rawMsg : isAr ? "حدث خطأ غير متوقع." : "Unexpected error.");
   }
 
   function applyTheme() {
@@ -1619,6 +1634,11 @@
     });
 
     document.getElementById("reconfigureFirebaseBtn")?.addEventListener("click", showSetupGate);
+    document.getElementById("authEnterPreviewBtn")?.addEventListener("click", enterPreviewMode);
+    document.getElementById("authCopyRulesBtn")?.addEventListener("click", () => {
+      const email = window.getSouqmixFirebaseConfig?.()?.adminEmail || "mohammad776@gmail.com";
+      copyText(window.buildSouqmixFirestoreRules(email));
+    });
 
     document.getElementById("resetPasswordBtn")?.addEventListener("click", async () => {
       const msgEl = document.getElementById("authMsg");

@@ -21,13 +21,13 @@
   ];
 
   window.SOUQMIX_FIREBASE_CONFIG = {
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    storageBucket: "",
-    messagingSenderId: "",
-    appId: "",
-    measurementId: "",
+    apiKey: "AIzaSyAxU0Hz8N51HIKCspS1Sxa-OQ0DWlOcOj0",
+    authDomain: "souqmix-21.firebaseapp.com",
+    projectId: "souqmix-21",
+    storageBucket: "souqmix-21.firebasestorage.app",
+    messagingSenderId: "829485163989",
+    appId: "1:829485163989:web:072e2087848f85d46a495c",
+    measurementId: "G-D28X5G0Q81",
     adminEmail: "mohammad776@gmail.com"
   };
 

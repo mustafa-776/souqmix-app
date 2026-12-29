@@ -155,7 +155,7 @@
       <div class="admin-card auth-card">
         <span class="eyebrow" data-ai18n="authEyebrow">تسجيل دخول الأدمن · Firebase Auth</span>
         <h1 class="view-title" id="authHeading" data-ai18n="loginHeading">الدخول إلى لوحة الإدارة</h1>
-        <p class="view-sub" id="authSub" data-ai18n="loginSub">مرتبط بمشروع Firebase: <strong id="authProjectBadge" dir="ltr"></strong></p>
+        <p class="view-sub" id="authSub" style="margin-bottom:16px;" data-ai18n="loginSub">مرتبط بمشروع Firebase: <strong id="authProjectBadge" dir="ltr"></strong></p>
 
         <form id="authForm" class="stack-form" novalidate>
           <div class="form-group">
@@ -191,6 +191,16 @@
           <button type="button" class="link-btn" id="toggleAuthModeBtn" data-ai18n="switchToRegister">إنشاء حساب الأدمن لأول مرة</button>
           <button type="button" class="link-btn" id="resetPasswordBtn" data-ai18n="forgotPasswordBtn">استعادة كلمة المرور</button>
           <button type="button" class="link-btn" id="reconfigureFirebaseBtn" data-ai18n="editFirebaseConfigBtn">تعديل إعدادات Firebase</button>
+          <button type="button" class="link-btn" id="authEnterPreviewBtn" data-ai18n="enterPreviewBtn">دخول وضع المعاينة والتجربة الفورية</button>
+        </div>
+
+        <div class="preview-box" style="margin-top:16px;">
+          <h3 style="margin-bottom:8px;">تفعيل Firebase لأول مرة (مشروع souqmix-21)</h3>
+          <div class="stack-btns" style="margin-top:0;">
+            <a class="btn btn-secondary btn-sm btn-block" href="https://console.firebase.google.com/project/souqmix-21/authentication/providers" target="_blank" rel="noopener noreferrer">1. تفعيل Email/Password ↗</a>
+            <a class="btn btn-secondary btn-sm btn-block" href="https://console.firebase.google.com/project/souqmix-21/firestore" target="_blank" rel="noopener noreferrer">2. إنشاء Firestore ولصق القواعد ↗</a>
+            <button type="button" class="btn btn-accent btn-sm btn-block" id="authCopyRulesBtn" data-ai18n="copyRulesBtn">نسخ قواعد حماية Firestore</button>
+          </div>
         </div>
       </div>
     </section>

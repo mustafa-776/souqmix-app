@@ -185,6 +185,20 @@
     if (typeof payload.resultsCount === "number") docData.resultsCount = payload.resultsCount;
     if (payload.tab) docData.tab = String(payload.tab).slice(0, 40);
 
+    if (typeof window.gtag === "function") {
+      try {
+        window.gtag("event", type, {
+          product_id: docData.productId,
+          asin: docData.asin,
+          item_name: docData.title,
+          item_category: docData.category,
+          search_term: docData.query
+        });
+      } catch {
+        // Ignore analytics forwarding errors
+      }
+    }
+
     if (window.isSouqmixFirebaseConfigured?.()) {
       getFirebaseLite().then((fb) => {
         if (!fb) return;
@@ -256,6 +270,30 @@
     return { ok: false, mode: "offline" };
   };
 
+  // 5. Non-blocking Google Analytics 4 loader (uses measurementId from firebase-config.js)
+  function initGoogleAnalytics() {
+    if (!window.location.protocol.startsWith("http")) return;
+    const cfg = window.getSouqmixFirebaseConfig?.();
+    const mid = cfg && typeof cfg.measurementId === "string" ? cfg.measurementId.trim() : "";
+    if (!mid) return;
+    if (document.querySelector(`script[data-ga-id="${mid}"]`)) return;
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag("js", new Date());
+    window.gtag("config", mid, { send_page_view: true });
+
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(mid)}`;
+    s.setAttribute("data-ga-id", mid);
+    s.onerror = () => {};
+    document.head.appendChild(s);
+  }
+
   applyCachedCatalogImmediately();
   setTimeout(syncCatalogFromRemote, 40);
+  setTimeout(initGoogleAnalytics, 150);
 })();
