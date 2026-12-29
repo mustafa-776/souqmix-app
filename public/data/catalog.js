@@ -7,8 +7,8 @@
 window.SOUQMIX_APP_DATA = {
   config: {
     affiliateTag: "souqmix-21",
-    appVersion: "1.3.0",
-    catalogVersion: "1.3.0",
+    appVersion: "1.4.0",
+    catalogVersion: "1.4.0",
     autoDeleteExpiredDeals: true,
     defaultDealDays: 7,
     contactEmail: "hello@souqmix.example",
@@ -29,6 +29,630 @@ window.SOUQMIX_APP_DATA = {
   ],
 
   products: [
+    {
+      id: "skechers-summits-colsin-slipins",
+      asin: "B0BY47B326",
+      category: "fashion",
+      featured: true,
+      deal: true,
+      price: 251.1,
+      originalPrice: 279,
+      rating: 4.6,
+      reviews: 2190,
+      badge: {
+        ar: "خصم 10%",
+        en: "10% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "حذاء سكتشرز Summits Colsin سهل الارتداء بدون يدين للرجال",
+        en: "Skechers Men's Summits Colsin Hands-Free Slip-Ins Shoe"
+      },
+      description: {
+        ar: "تصميم Slip-Ins مريح بدون انحناء مع وسادة Memory Foam خفيفة للمشي والعمل طوال اليوم.",
+        en: "Hands-free Slip-Ins heel pillow with Air-Cooled Memory Foam cushioning for all-day walking comfort."
+      },
+      highlights: {
+        ar: [
+          "ارتداء فوري بدون استخدام اليدين بفضل دعامة الكعب المدمجة.",
+          "نعل داخلي Memory Foam يمتص الصدمات في المشي الطويل.",
+          "خامات شبكية خفيفة التهوية ومناسبة للاستخدام اليومي."
+        ],
+        en: [
+          "Hands-free Slip-Ins molded heel panel for instant step-in convenience.",
+          "Air-Cooled Memory Foam cushioned comfort insole absorbs daily impact.",
+          "Breathable athletic mesh upper built for work and everyday wear."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/41DqbPMhgCL._AC_SL1000_.jpg",
+      addedAt: "2026-12-29T20:17:00Z",
+      expiresAt: "2027-01-12T20:59:59Z"
+    },
+    {
+      id: "skechers-tresmen-garo-sandal",
+      asin: "B07WHF9FY5",
+      category: "fashion",
+      featured: true,
+      deal: true,
+      price: 190.31,
+      originalPrice: 238,
+      rating: 4.5,
+      reviews: 4820,
+      badge: {
+        ar: "خصم 20%",
+        en: "20% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "صندل سكتشرز رجالي مريح Tresmen Garo بتبطين Luxe Foam",
+        en: "Skechers Men's Tresmen Garo Luxe Foam Comfort Sandal"
+      },
+      description: {
+        ar: "صندل خارجي متين ومقاوم للماء بقصة Relaxed Fit المريحة وأحزمة قابلة للتعديل لثبات مثالي.",
+        en: "Water-resistant outdoor comfort sandal with Relaxed Fit roominess, Luxe Foam footbed, and adjustable straps."
+      },
+      highlights: {
+        ar: [
+          "بطانة Luxe Foam مبطنة تمنح راحة فائقة للقدم أثناء المشي.",
+          "قصة Relaxed Fit أوسع عند مقدمة القدم لتهوية وحرية أكبر.",
+          "خامات متينة مقاومة للماء مع نعل سفلي مانع للانزلاق."
+        ],
+        en: [
+          "Sculpted Luxe Foam cushioned footbed supports extended walking.",
+          "Relaxed Fit design gives extra room across the toe and forefoot.",
+          "Water-resistant synthetic straps with a grippy shock-absorbing sole."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/71S29w3faoL._AC_SL1000_.jpg",
+      addedAt: "2026-12-29T20:16:00Z",
+      expiresAt: "2027-01-09T20:59:59Z"
+    },
+    {
+      id: "70mai-a800se-4k-dual-64gb",
+      asin: "B0GSF23ZG3",
+      category: "automotive",
+      featured: true,
+      deal: true,
+      price: 569.99,
+      originalPrice: 639,
+      rating: 4.5,
+      reviews: 640,
+      badge: {
+        ar: "خصم 11%",
+        en: "11% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "داش كام 70mai A800SE بدقة 4K أمامية وخلفية مع ذاكرة 64GB",
+        en: "70mai A800SE 4K Front + 1080P Rear Dash Cam (64GB Included)"
+      },
+      description: {
+        ar: "تصوير 4K HDR ليلي فائق الوضوح مع مكثف حراري Supercapacitor مناسب لحرارة أجواء السعودية وGPS مدمج.",
+        en: "4K HDR front + 1080P rear dash cam built with a heat-resistant supercapacitor, built-in GPS, ADAS, and 64GB microSD."
+      },
+      highlights: {
+        ar: [
+          "تعمل بمكثف Supercapacitor المقاوم لحرارة الصيف العالية داخل السيارة.",
+          "تشمل كاميرا خلفية 1080P وبطاقة ذاكرة 64GB جاهزة للتسجيل فوراً.",
+          "رؤية ليلية HDR بفتحة عدسة F1.55 مع شاشة 3 بوصة وGPS مدمج."
+        ],
+        en: [
+          "Heat-tolerant supercapacitor design engineered for hot cabin climates.",
+          "Comes complete with 1080P rear camera and a 64GB microSD card.",
+          "F1.55 HDR night vision, 3-inch IPS display, built-in GPS, and ADAS alerts."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/71P0+9q3SDL._AC_SL1000_.jpg",
+      addedAt: "2026-12-29T20:15:00Z",
+      expiresAt: "2027-01-11T20:59:59Z"
+    },
+    {
+      id: "70mai-a810-4k-dual-dashcam",
+      asin: "B0C9TBZF8X",
+      category: "automotive",
+      featured: true,
+      deal: true,
+      price: 499,
+      originalPrice: 640,
+      rating: 4.4,
+      reviews: 2063,
+      badge: {
+        ar: "خصم 22%",
+        en: "22% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "داش كام 70mai A810-2 المزدوجة 4K بمستشعر Sony STARVIS 2",
+        en: "70mai 4K Dash Cam A810-2 Front & Rear with Sony STARVIS 2"
+      },
+      description: {
+        ar: "كاميرا سيارة أمامية 4K وخلفية 1080P بمستشعر سوني STARVIS 2 لقراءة اللوحات ليلاً مع GPS وتنبيهات ADAS.",
+        en: "Dual-channel 4K + 1080P car camera powered by Sony STARVIS 2 IMX678 HDR night vision, built-in GPS, and AI motion detection."
+      },
+      highlights: {
+        ar: [
+          "مستشعر Sony STARVIS 2 IMX678 يلتقط تفاصيل اللوحات بوضوح ليلاً ونهاراً.",
+          "كشف حركة ذكي بالذكاء الاصطناعي مع GPS مدمج لتسجيل المسار والسرعة.",
+          "خصم مميز يوفر 141 ر.س على الباقة الأمامية والخلفية."
+        ],
+        en: [
+          "Sony STARVIS 2 IMX678 sensor delivers sharp license-plate clarity day and night.",
+          "Built-in multi-satellite GPS, Wi-Fi app transfer, and AI parking motion detection.",
+          "Saves 141 SAR off the previous front-and-rear bundle price."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/71-qX88h37L._AC_SL1000_.jpg",
+      addedAt: "2026-12-29T20:14:00Z",
+      expiresAt: "2027-01-10T20:59:59Z"
+    },
+    {
+      id: "logitech-pebble-keys-2-k380s",
+      asin: "B07W5JKJ4F",
+      category: "office",
+      featured: true,
+      deal: true,
+      price: 205.78,
+      originalPrice: 294,
+      rating: 4.6,
+      reviews: 3190,
+      badge: {
+        ar: "خصم 30%",
+        en: "30% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "كيبورد لوجيتك اللاسلكي Pebble Keys 2 K380s متعدد الأجهزة",
+        en: "Logitech Pebble Keys 2 K380s Multi-Device Bluetooth Keyboard"
+      },
+      description: {
+        ar: "لوحة مفاتيح بلوتوث نحيفة وهادئة تتصل بـ 3 أجهزة في وقت واحد (لابتوب، آيباد، جوال) ببطارية تدوم حتى 3 سنوات.",
+        en: "Slim, quiet Bluetooth keyboard with Easy-Switch across 3 devices (Windows, Mac, iPad, iPhone, Android) and 36-month battery life."
+      },
+      highlights: {
+        ar: [
+          "تبديل فوري بضغطة زر بين 3 أجهزة عبر أزرار Easy-Switch.",
+          "مفاتيح دائرية مريحة ومنخفضة الضجيج للعمل المكتبي والمقاهي.",
+          "عمر بطارية استثنائي يصل إلى 36 شهراً مع وزن خفيف سهل الحمل."
+        ],
+        en: [
+          "One-tap Easy-Switch pairs seamlessly with up to 3 Bluetooth devices.",
+          "Scooped low-profile quiet keys for comfortable, distraction-free typing.",
+          "Up to 36 months of battery life in a compact travel-ready frame."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/614GcB0jpvL._AC_SL1000_.jpg",
+      addedAt: "2026-12-29T20:13:00Z",
+      expiresAt: "2027-01-09T20:59:59Z"
+    },
+    {
+      id: "logitech-mx-creative-console",
+      asin: "B0DDPZK8SV",
+      category: "office",
+      featured: true,
+      deal: true,
+      price: 699,
+      originalPrice: 864,
+      rating: 4.5,
+      reviews: 380,
+      badge: {
+        ar: "خصم 19%",
+        en: "19% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "منصة التحكم الاحترافية Logitech MX Creative Console للمصممين والمونتاج",
+        en: "Logitech MX Creative Console Programmable LCD Keypad & Dialpad"
+      },
+      description: {
+        ar: "لوحة اختصارات ذكية بـ 9 أزرار شاشة LCD قابلة للتخصيص مع قرص تحكم دقيق لتسريع المونتاج والتصميم والإنتاجية.",
+        en: "9 customizable LCD display keys paired with a precision analog dialpad for video editing, design, and studio workflows."
+      },
+      highlights: {
+        ar: [
+          "9 مفاتيح بشاشات LCD قابلة للبرمجة مع قرص دوار فائق الدقة.",
+          "تكامل جاهز مع برامج التصميم والمونتاج وتطبيقات المكتب اليومية.",
+          "توفير مباشر 165 ر.س مقارنة بالسعر السابق على Amazon.sa."
+        ],
+        en: [
+          "9 dynamic LCD keys plus a tactile aluminum dial for rapid tool control.",
+          "Deep native plugins for creative suites, streaming, and daily productivity.",
+          "Direct 165 SAR markdown off its previous 864 SAR price."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/41WBZn8zo4L._AC_SL1000_.jpg",
+      addedAt: "2026-12-29T20:12:00Z",
+      expiresAt: "2027-01-11T20:59:59Z"
+    },
+    {
+      id: "amazfit-active-max-amoled",
+      asin: "B0G4F6ZCSV",
+      category: "fitness",
+      featured: true,
+      deal: true,
+      price: 618.68,
+      originalPrice: 799,
+      rating: 4.6,
+      reviews: 520,
+      badge: {
+        ar: "خصم 23%",
+        en: "23% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "ساعة ذكية Amazfit Active Max بشاشة AMOLED 1.5 بوصة وبطارية 25 يوماً",
+        en: "Amazfit Active Max Smartwatch (1.5\" AMOLED, 25-Day Battery, GPS)"
+      },
+      description: {
+        ar: "ساعة رياضية ساطعة بقوة 3000 شمعة مع خرائط بدون إنترنت وذاكرة 4GB وأكثر من 170 وضعاً رياضياً ومقاومة ماء 5ATM.",
+        en: "3000-nit 1.5-inch AMOLED GPS smartwatch with 25-day battery life, offline maps, 4GB music storage, and 170+ sport modes."
+      },
+      highlights: {
+        ar: [
+          "بطارية تدوم حتى 25 يوماً بشحنة واحدة مع شاشة AMOLED فائقة السطوع.",
+          "نظام GPS مدمج مع خرائط بدون اتصال وذاكرة 4GB للملفات الصوتية.",
+          "متوافقة مع آيفون وأندرويد مع تتبع دقيق للنبض والنوم والتعافي."
+        ],
+        en: [
+          "Up to 25-day battery life with an ultra-bright 3000-nit 1.5\" AMOLED screen.",
+          "Built-in GPS with turn-by-turn offline maps and 4GB onboard storage.",
+          "5 ATM water resistance and 24/7 heart-rate, SpO2, and sleep coaching."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/61eLhGc40TL._AC_SL1000_.jpg",
+      addedAt: "2026-12-29T20:11:00Z",
+      expiresAt: "2027-01-12T20:59:59Z"
+    },
+    {
+      id: "amazfit-helio-strap-tracker",
+      asin: "B0F9J3TFMB",
+      category: "fitness",
+      featured: true,
+      deal: true,
+      price: 499,
+      originalPrice: 624,
+      rating: 4.5,
+      reviews: 410,
+      badge: {
+        ar: "خصم 20%",
+        en: "20% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "سوار اللياقة والتعافي Amazfit Helio Strap بدون اشتراك شهري",
+        en: "Amazfit Helio Strap 24/7 Fitness & Sleep Recovery Wristband"
+      },
+      description: {
+        ar: "سوار رياضي خفيف لتتبع النشاط والنوم ومعدل النبض على مدار الساعة ببطارية 10 أيام و27 وضع تمرين بدون أي رسوم اشتراك.",
+        en: "Screen-free 24/7 recovery, sleep, and heart-rate fitness strap with 10-day battery life and zero monthly subscription fees."
+      },
+      highlights: {
+        ar: [
+          "جميع تحليلات النوم والتعافي متاحة مجاناً بدون اشتراك شهري.",
+          "بطارية تدوم حتى 10 أيام بوزن خفيف مريح للنوم والتمارين.",
+          "يدعم 27 وضعاً رياضياً بما فيها تمارين القوة والجري مع آيفون وأندرويد."
+        ],
+        en: [
+          "Full recovery, sleep, and BioCharge analytics with no monthly subscription.",
+          "Featherlight comfortable strap delivers up to 10 days of continuous battery.",
+          "27 sports modes including strength training and running for iOS & Android."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/416O4StdwQL._AC_SL1000_.jpg",
+      addedAt: "2026-12-29T20:10:00Z",
+      expiresAt: "2027-01-10T20:59:59Z"
+    },
+    {
+      id: "braun-satin-hair-3-hd380",
+      asin: "B071NQ7P76",
+      category: "beauty",
+      featured: true,
+      deal: true,
+      price: 124,
+      originalPrice: 180,
+      rating: 4.5,
+      reviews: 1640,
+      badge: {
+        ar: "خصم 31%",
+        en: "31% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "مجفف الشعر الأيوني براون Satin Hair 3 بقوة 2000 واط (HD380)",
+        en: "Braun Satin Hair 3 Ionic Hair Dryer 2000W (HD380)"
+      },
+      description: {
+        ar: "تجفيف سريع بوزن خفيف مع تقنية الأيونات لتقليل الهيشان وزر الهواء البارد لتثبيت التسريحة بلمعان طبيعي.",
+        en: "Lightweight 2000W ionic blow dryer engineered to tame frizz, distribute heat evenly, and lock styles with a cool shot."
+      },
+      highlights: {
+        ar: [
+          "خاصية الأيونات تقلل تطاير الشعر وتمنحه نعومة ولمعاناً واضحاً.",
+          "قدرة 2000 واط في هيكل خفيف الوزن ومريح للاستخدام اليومي.",
+          "إعدادات حرارة وسرعة متعددة مع دفعة هواء بارد لتثبيت التصفيف."
+        ],
+        en: [
+          "Ionic function noticeably reduces static and frizz for smoother shine.",
+          "2000W fast-drying airflow in an ergonomic, lightweight body.",
+          "Multiple heat/speed settings plus a dedicated cool-shot button."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/71himUYOKkL._AC_SL1000_.jpg",
+      addedAt: "2026-12-29T20:09:00Z",
+      expiresAt: "2027-01-07T20:59:59Z"
+    },
+    {
+      id: "philips-multigroom-7000-mg7910",
+      asin: "B0BQN7TMFS",
+      category: "beauty",
+      featured: true,
+      deal: true,
+      price: 404.1,
+      originalPrice: 569,
+      rating: 4.6,
+      reviews: 2780,
+      badge: {
+        ar: "خصم 29%",
+        en: "29% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "ماكينة الحلاقة والتشذيب الشاملة فيليبس Series 7000 المقاومة للماء",
+        en: "Philips Norelco Multigroom Series 7000 All-in-One Trimmer (MG7910)"
+      },
+      description: {
+        ar: "طقم عناية متكامل للوجه والرأس والجسم بشفرات فولاذية ذاتية الشحذ ومقاومة كاملة للماء وبطارية طويلة العمر.",
+        en: "All-in-one stainless-steel trimmer kit for beard, hair, and body with BeardSense power adaptation and showerproof build."
+      },
+      highlights: {
+        ar: [
+          "شفرات ستانلس ستيل ذاتية الشحذ تبقى حادة بدون الحاجة إلى تزييت.",
+          "مقاومة للماء بالكامل للاستخدام الجاف أو أثناء الاستحمام وسهلة الغسل.",
+          "توفير 164.90 ر.س عن السعر السابق لطقم العناية المتكامل."
+        ],
+        en: [
+          "Self-sharpening stainless-steel blades stay sharp with zero blade oil needed.",
+          "100% showerproof design for convenient wet/dry grooming and rinsing.",
+          "Saves nearly 165 SAR off the previous price on Amazon.sa."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/41PYDgmFpKL._AC_SL1000_.jpg",
+      addedAt: "2026-12-29T20:08:00Z",
+      expiresAt: "2027-01-09T20:59:59Z"
+    },
+    {
+      id: "eufy-video-doorbell-c30",
+      asin: "B0DHRYZ4JJ",
+      category: "home",
+      featured: true,
+      deal: true,
+      price: 219,
+      originalPrice: 249,
+      rating: 4.3,
+      reviews: 955,
+      badge: {
+        ar: "خصم 12%",
+        en: "12% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "جرس باب ذكي لاسلكي بكاميرا eufy Video Doorbell C30 بدقة 2K",
+        en: "eufy Security Video Doorbell C30 (2K FHD Wireless, No Monthly Fee)"
+      },
+      description: {
+        ar: "جرس باب يعمل بالبطارية بدون تمديد أسلاك مع مكالمة فيديو فورية للجوال وكشف ذكي للأشخاص والطرود بدون رسوم شهرية.",
+        en: "Battery-powered 2K FHD wireless video doorbell with live smartphone video calls, 16:9 wide view, and local microSD storage."
+      },
+      highlights: {
+        ar: [
+          "تركيب لاسلكي سهل بالبطارية مع تخزين محلي بدون أي اشتراك شهري.",
+          "مكالمة فيديو حية وصوت ثنائي الاتجاه مباشرة على جوالك عند ضغط الجرس.",
+          "دقة 2K واضحة بزاوية عريضة 16:9 مع تمييز ذكي للبشر والطرود."
+        ],
+        en: [
+          "Wire-free battery installation with local storage and zero monthly fees.",
+          "Instant live video call notifications with two-way talk on your phone.",
+          "2K FHD clarity in an expansive 16:9 view with AI human detection."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/61mqtVFitPL._AC_SL1000_.jpg",
+      addedAt: "2026-12-29T20:07:00Z",
+      expiresAt: "2027-01-08T20:59:59Z"
+    },
+    {
+      id: "eufy-x8-pro-robot-vacuum",
+      asin: "B0C4MZBCVK",
+      category: "home",
+      featured: true,
+      deal: true,
+      price: 1499,
+      originalPrice: 1972,
+      rating: 4.5,
+      reviews: 940,
+      badge: {
+        ar: "خصم 24%",
+        en: "24% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "مكنسة الروبوت والماسحة eufy Clean X8 Pro بمحرك مزدوج 2×4000Pa",
+        en: "eufy Clean X8 Pro Robot Vacuum & Mop (Twin-Turbine 2×4,000Pa)"
+      },
+      description: {
+        ar: "شفط مزدوج قوي للسجاد والأرضيات مع فرشاة فك تشابك الشعر تلقائياً وملاحة ليزر iPath لرسم خرائط دقيقة للمنزل.",
+        en: "Twin-Turbine 2×4,000Pa suction robot vacuum and mop with active self-detangling roller brush and iPath laser mapping."
+      },
+      highlights: {
+        ar: [
+          "محرك Twin-Turbine مزدوج بقوة 2×4,000Pa لتنظيف عميق للسجاد.",
+          "فرشاة ذكية تفك تشابك الشعر تلقائياً دون عناء التنظيف اليدوي.",
+          "ملاحة ليزر iPath دقيقة مع توفير 473 ر.س عن السعر السابق."
+        ],
+        en: [
+          "Twin-Turbine 2×4,000Pa suction lifts embedded dust and hair from carpets.",
+          "Active detangling roller brush clears wrapped hair automatically.",
+          "Precise iPath laser multi-floor mapping saving 473 SAR off list price."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/61W7DyV3ZCL.jpg",
+      addedAt: "2026-12-29T20:06:00Z",
+      expiresAt: "2027-01-11T20:59:59Z"
+    },
+    {
+      id: "eufy-indoor-cam-s350-4k",
+      asin: "B0CD9YQMKS",
+      category: "home",
+      featured: true,
+      deal: true,
+      price: 499,
+      originalPrice: 665,
+      rating: 4.6,
+      reviews: 1850,
+      badge: {
+        ar: "خصم 25%",
+        en: "25% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "كاميرا مراقبة منزلية مزدوجة العدسات eufy Indoor Cam S350 بدقة 4K",
+        en: "eufy Security 4K Indoor Cam S350 (Dual Cameras, 8× Zoom, 360°)"
+      },
+      description: {
+        ar: "عدستان 4K مع تقريب هجين 8× وتغطية 360° وتتبع ذكي للأطفال والمنزل مع دعم Wi-Fi 6 ووضع خصوصية بدون اشتراك.",
+        en: "Dual-lens 4K UHD + 2K telephoto indoor security camera with 8× hybrid zoom, 360° pan-tilt, Wi-Fi 6, and no monthly fee."
+      },
+      highlights: {
+        ar: [
+          "عدسة 4K عريضة وعدسة تقريب تمنح زووم 8× وتغطية شاملة 360 درجة.",
+          "تتبع ذكي للحركة ورؤية ليلية واضحة حتى 10 أمتار بدون رسوم شهرية.",
+          "دعم شبكات Wi-Fi 6 المزدوجة مع توفير 166 ر.س عن السعر السابق."
+        ],
+        en: [
+          "4K wide-angle + 2K telephoto dual cameras enable crisp 8× hybrid zoom.",
+          "360° pan-tilt AI tracking and clear night vision with zero monthly fees.",
+          "Dual-band Wi-Fi 6 connectivity at 25% off (166 SAR savings)."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/41ABLZ+umAL._AC_SL1000_.jpg",
+      addedAt: "2026-12-29T20:05:00Z",
+      expiresAt: "2027-01-10T20:59:59Z"
+    },
+    {
+      id: "baseus-bc1-open-ear-clip",
+      asin: "B0FN4GNDK4",
+      category: "tech",
+      featured: true,
+      deal: true,
+      price: 149,
+      originalPrice: 200,
+      rating: 4.4,
+      reviews: 290,
+      badge: {
+        ar: "خصم 26%",
+        en: "26% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "سماعة بيسوس المفتوحة Baseus Bass BC1 بتصميم مشبك مريح للأذن",
+        en: "Baseus Bass BC1 Open-Ear Clip-On Wireless Earbuds (38H, IP55)"
+      },
+      description: {
+        ar: "سماعات لاسلكية مفتوحة الأذن خفيفة ومريحة طوال اليوم مع 4 ميكروفونات لعزل الضوضاء في المكالمات ومقاومة ماء IP55.",
+        en: "Featherlight clip-on open-ear earbuds with SuperBass sound, 4-mic clear calls, IP55 water resistance, and 38-hour playtime."
+      },
+      highlights: {
+        ar: [
+          "تصميم مفتوح بمشبك مرن يبقيك منتبهاً لما حولك دون ضغط داخل الأذن.",
+          "بطارية إجمالية تصل إلى 38 ساعة مع مقاومة التعرق والماء IP55.",
+          "4 ميكروفونات مدعومة بتقليل الضجيج لمكالمات واضحة أثناء التنقل."
+        ],
+        en: [
+          "Open-ring clip-on comfort eliminates ear-canal pressure during long wear.",
+          "Up to 38 hours total battery life with IP55 sweat and splash resistance.",
+          "Quad-mic noise reduction keeps voice calls crisp outdoors."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/317BRDJVcJL._AC_SL1000_.jpg",
+      addedAt: "2026-12-29T20:04:00Z",
+      expiresAt: "2027-01-07T20:59:59Z"
+    },
+    {
+      id: "soundcore-space-one-anc",
+      asin: "B0C6KJ3R71",
+      category: "tech",
+      featured: true,
+      deal: true,
+      price: 248.98,
+      originalPrice: 349,
+      rating: 4.5,
+      reviews: 4150,
+      badge: {
+        ar: "خصم 29%",
+        en: "29% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "سماعة الرأس اللاسلكية Soundcore Space One من أنكر بعزل ضوضاء متكيف",
+        en: "Soundcore by Anker Space One Adaptive ANC Headphones (LDAC, 40H)"
+      },
+      description: {
+        ar: "عزل ضوضاء متكيف يخفض الأصوات المحيطة بفعالية عالية مع صوت Hi-Res LDAC وبطارية تدوم 40 ساعة مع تفعيل العزل.",
+        en: "Adaptive active noise cancelling over-ear headphones with 2× stronger voice reduction, LDAC Hi-Res Wireless audio, and 40H ANC battery."
+      },
+      highlights: {
+        ar: [
+          "عزل ضوضاء متكيف ذكي مع دعم صوت عالي الدقة LDAC Hi-Res.",
+          "بطارية تدوم 40 ساعة مع العزل النشط (وحتى 55 ساعة بدون العزل).",
+          "وسائد أذن مرنة بزاوية 8 درجات لراحة طويلة في السفر والعمل."
+        ],
+        en: [
+          "Adaptive ANC actively targets ambient noise and human voices.",
+          "40 hours of playtime with ANC on (55 hours ANC off) plus fast charging.",
+          "8° floating-axis earcups and soft headband for all-day travel comfort."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/31X8dWbACML._AC_SL1000_.jpg",
+      addedAt: "2026-12-29T20:03:00Z",
+      expiresAt: "2027-01-09T20:59:59Z"
+    },
+    {
+      id: "soundcore-p40i-anc-earbuds",
+      asin: "B0D35YY27Q",
+      category: "tech",
+      featured: true,
+      deal: true,
+      price: 148,
+      originalPrice: 229,
+      rating: 4.5,
+      reviews: 3420,
+      badge: {
+        ar: "خصم 35%",
+        en: "35% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "سماعة أنكر اللاسلكية Soundcore P40i بعزل ضوضاء متكيف وبطارية 60 ساعة",
+        en: "Soundcore P40i by Anker Adaptive ANC Wireless Earbuds (60H)"
+      },
+      description: {
+        ar: "عزل ضوضاء تلقائي يتكيف مع البيئة المحيطة مع صوت Bass قوي وبطارية ضخمة 60 ساعة وعلبة شحن تعمل كحامل للجوال.",
+        en: "Smart adaptive noise-cancelling earbuds with 11mm drivers, 60-hour total battery life, wireless charging, and a 2-in-1 phone-stand case."
+      },
+      highlights: {
+        ar: [
+          "بطارية تدوم حتى 12 ساعة للسماعة و60 ساعة مع علبة الشحن اللاسلكي.",
+          "علبة مبتكرة 2 في 1 تتحول إلى حامل مدمج للجوال لمشاهدة الفيديو.",
+          "عزل ضوضاء متكيف مع 6 ميكروفونات مدعومة بالذكاء الاصطناعي للمكالمات."
+        ],
+        en: [
+          "Massive 60-hour total playtime (12 hours single charge) with wireless charging.",
+          "Clever 2-in-1 charging case doubles as a hands-free smartphone stand.",
+          "Adaptive ANC plus 6-mic AI call clarity at 35% off on Amazon.sa."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/6124sv69cNL._AC_SL1000_.jpg",
+      addedAt: "2026-12-29T20:02:00Z",
+      expiresAt: "2027-01-08T20:59:59Z"
+    },
     {
       id: "roborock-qrevo-s-pro",
       asin: "B0GVQLB88P",
@@ -1290,7 +1914,7 @@ window.SOUQMIX_APP_DATA = {
       linkPrivacy: "سياسة الخصوصية",
       linkTerms: "الشروط وإفصاح الروابط التابعة",
       linkAdmin: "لوحة إدارة التطبيق (Admin)",
-      footerCopyright: "© 2026 سوق ميكس · v1.3.0",
+      footerCopyright: "© 2026 سوق ميكس · v1.4.0",
       footerDisclosure: "بصفتنا شريكًا في برنامج أمازون، نحقق عائدًا من عمليات الشراء المؤهلة دون أي تكلفة إضافية عليك.",
 
       sheetHighlightsTitle: "لماذا اخترناه؟",
@@ -1502,7 +2126,7 @@ window.SOUQMIX_APP_DATA = {
       linkPrivacy: "Privacy policy",
       linkTerms: "Terms & affiliate disclosure",
       linkAdmin: "App Admin Dashboard",
-      footerCopyright: "© 2026 Souq Mix · v1.3.0",
+      footerCopyright: "© 2026 Souq Mix · v1.4.0",
       footerDisclosure: "As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.",
 
       sheetHighlightsTitle: "Why we picked it",

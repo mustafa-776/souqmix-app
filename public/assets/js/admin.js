@@ -23,9 +23,29 @@
     purgeLog: "smx_admin_purge_log"
   };
 
+  const BUNDLED_VER = String(BASE_DATA.config.catalogVersion || BASE_DATA.config.appVersion || "1.4.0");
   const BUNDLED_META = new Map(
     BASE_DATA.products.map((p) => [p.id, { addedAt: p.addedAt || null, expiresAt: p.expiresAt ?? null }])
   );
+
+  function compareVersions(a, b) {
+    const pa = String(a || "0").split(".").map((n) => parseInt(n, 10) || 0);
+    const pb = String(b || "0").split(".").map((n) => parseInt(n, 10) || 0);
+    const len = Math.max(pa.length, pb.length);
+    for (let i = 0; i < len; i++) {
+      const va = pa[i] || 0;
+      const vb = pb[i] || 0;
+      if (va > vb) return 1;
+      if (va < vb) return -1;
+    }
+    return 0;
+  }
+
+  function adminAffiliateUrl(asin) {
+    const tag = String(state.config.affiliateTag || "souqmix-21").trim() || "souqmix-21";
+    const locale = state.lang === "ar" ? "/-/ar" : "/-/en";
+    return `https://www.amazon.sa${locale}/dp/${encodeURIComponent(String(asin || "").trim().toUpperCase())}?tag=${encodeURIComponent(tag)}`;
+  }
 
   const FALLBACK_IMG = "assets/icons/icon-192.png";
 
@@ -579,6 +599,29 @@
       });
   }
 
+  function mergeBundledReleaseIfNewer(loadedProducts, remoteVer, cfg, fallbackIso = null) {
+    const normalized = normalizeLoadedProducts(loadedProducts, fallbackIso);
+    if (compareVersions(BUNDLED_VER, remoteVer) > 0) {
+      const deletedSet = new Set(Array.isArray(cfg?.deletedIds) ? cfg.deletedIds : []);
+      const existingIds = new Set(normalized.map((p) => p.id));
+      const existingAsins = new Set(normalized.map((p) => String(p.asin || "").trim().toUpperCase()));
+      const additions = BASE_DATA.products
+        .filter(
+          (bp) =>
+            !existingIds.has(bp.id) &&
+            !existingAsins.has(String(bp.asin || "").trim().toUpperCase()) &&
+            !deletedSet.has(bp.id)
+        )
+        .map((bp) => clone(bp));
+      return {
+        products: additions.length ? [...additions, ...normalized] : normalized,
+        upgraded: true,
+        addedCount: additions.length
+      };
+    }
+    return { products: normalized, upgraded: false, addedCount: 0 };
+  }
+
   function toLocalDatetimeInputValue(iso) {
     if (!iso) return "";
     const d = new Date(iso);
@@ -876,6 +919,10 @@
     if (!expired.length) return 0;
 
     state.products = state.products.filter((p) => !isExpiredDealProduct(p, nowMs));
+    const purgedIds = expired.map((p) => p.id).filter(Boolean);
+    state.config.deletedIds = Array.from(
+      new Set([...(Array.isArray(state.config.deletedIds) ? state.config.deletedIds : []), ...purgedIds])
+    ).slice(-200);
     const summary = {
       count: expired.length,
       titles: expired.slice(0, 4).map((p) => p.title?.[state.lang] || p.title?.ar || p.title?.en || p.id),
@@ -902,18 +949,28 @@
   async function loadAllData() {
     if (state.mode === "firebase" && state.firebaseCtx) {
       const { db, fsMod } = state.firebaseCtx;
+      let upgraded = false;
+      let addedCount = 0;
       try {
         const catSnap = await fsMod.getDoc(fsMod.doc(db, "souqmix", "catalog"));
         if (catSnap.exists()) {
           const data = catSnap.data();
+          const remoteVer = data.catalogVersion || data.config?.catalogVersion || "1.0.0";
           if (data.config) state.config = { ...clone(BASE_DATA.config), ...data.config };
           if (Array.isArray(data.products)) {
-            state.products = normalizeLoadedProducts(data.products, data.updatedAt || null);
+            const resMerge = mergeBundledReleaseIfNewer(data.products, remoteVer, state.config, data.updatedAt || null);
+            state.products = resMerge.products;
+            upgraded = resMerge.upgraded;
+            addedCount = resMerge.addedCount;
+          }
+          if (upgraded) {
+            state.config.catalogVersion = BUNDLED_VER;
+            state.config.appVersion = BASE_DATA.config.appVersion || BUNDLED_VER;
           }
           writeJson(KEYS.catalogCache, {
             config: state.config,
             products: state.products,
-            catalogVersion: state.config.catalogVersion || BASE_DATA.config.catalogVersion || "1.3.0",
+            catalogVersion: state.config.catalogVersion || BUNDLED_VER,
             source: "firestore",
             updatedAt: data.updatedAt || new Date().toISOString()
           });
@@ -940,8 +997,18 @@
       } catch (err) {
         toast(translateFirebaseError(err));
       }
-      const purged = await purgeExpiredDeals(true);
-      if (!purged) renderAll();
+      const purged = await purgeExpiredDeals(false);
+      if (upgraded || purged > 0) {
+        await persistCatalog(false);
+        if (addedCount > 0) {
+          toast(
+            state.lang === "ar"
+              ? `تم تحديث الكتالوج تلقائياً بإضافة ${addedCount} عرضاً جديداً (v${BUNDLED_VER})`
+              : `Auto-upgraded catalog with ${addedCount} new deals (v${BUNDLED_VER})`
+          );
+        }
+      }
+      renderAll();
       return;
     }
 
@@ -950,15 +1017,24 @@
         const res = await fetch("api/admin/overview", { cache: "no-cache" });
         if (res.ok) {
           const data = await res.json();
+          const remoteVer = data.config?.catalogVersion || "1.0.0";
           if (data.config) state.config = { ...clone(BASE_DATA.config), ...data.config };
+          let upgraded = false;
           if (Array.isArray(data.products)) {
-            state.products = normalizeLoadedProducts(data.products, data.updatedAt || null);
+            const resMerge = mergeBundledReleaseIfNewer(data.products, remoteVer, state.config, data.updatedAt || null);
+            state.products = resMerge.products;
+            upgraded = resMerge.upgraded;
+          }
+          if (upgraded) {
+            state.config.catalogVersion = BUNDLED_VER;
+            state.config.appVersion = BASE_DATA.config.appVersion || BUNDLED_VER;
           }
           state.events = Array.isArray(data.events) ? data.events : [];
           state.suggestions = Array.isArray(data.suggestions) ? data.suggestions : [];
           state.subscribers = Array.isArray(data.subscribers) ? data.subscribers : [];
-          const purged = await purgeExpiredDeals(true);
-          if (!purged) renderAll();
+          const purged = await purgeExpiredDeals(false);
+          if (upgraded || purged > 0) await persistCatalog(false);
+          renderAll();
           return;
         }
       } catch {
@@ -969,18 +1045,23 @@
 
     // Browser preview mode (localStorage)
     const rawCached = readJson(KEYS.catalogCache, null);
-    const bundledVer = BASE_DATA.config.catalogVersion || BASE_DATA.config.appVersion || "1.3.0";
-    const cached =
-      rawCached && (rawCached.source === "firestore" || rawCached.catalogVersion === bundledVer)
-        ? rawCached
-        : null;
-    if (rawCached && !cached) {
-      localStorage.removeItem(KEYS.catalogCache);
+    let upgraded = false;
+    let addedCount = 0;
+    if (rawCached && Array.isArray(rawCached.products)) {
+      const remoteVer = rawCached.catalogVersion || rawCached.config?.catalogVersion || "1.0.0";
+      state.config = rawCached.config ? { ...clone(BASE_DATA.config), ...rawCached.config } : clone(BASE_DATA.config);
+      const resMerge = mergeBundledReleaseIfNewer(rawCached.products, remoteVer, state.config, rawCached.updatedAt || null);
+      state.products = resMerge.products;
+      upgraded = resMerge.upgraded;
+      addedCount = resMerge.addedCount;
+      if (upgraded) {
+        state.config.catalogVersion = BUNDLED_VER;
+        state.config.appVersion = BASE_DATA.config.appVersion || BUNDLED_VER;
+      }
+    } else {
+      state.config = clone(BASE_DATA.config);
+      state.products = normalizeLoadedProducts(clone(BASE_DATA.products), null);
     }
-    state.config = cached?.config ? { ...clone(BASE_DATA.config), ...cached.config } : clone(BASE_DATA.config);
-    state.products = Array.isArray(cached?.products)
-      ? normalizeLoadedProducts(cached.products, cached.updatedAt || null)
-      : normalizeLoadedProducts(clone(BASE_DATA.products), null);
     state.events = readJson(KEYS.localEvents, []);
     state.suggestions = readJson(KEYS.offlineSuggest, []).map((s, idx) => ({
       id: s.id || `local-sug-${idx}`,
@@ -993,12 +1074,22 @@
       createdAt: s.savedAt || s.createdAt || new Date().toISOString(),
       ...s
     }));
-    const purged = await purgeExpiredDeals(true);
-    if (!purged) renderAll();
+    const purged = await purgeExpiredDeals(false);
+    if (upgraded || purged > 0) {
+      await persistCatalog(false);
+      if (addedCount > 0) {
+        toast(
+          state.lang === "ar"
+            ? `تم تحديث الكتالوج تلقائياً بإضافة ${addedCount} عرضاً جديداً (v${BUNDLED_VER})`
+            : `Auto-upgraded catalog with ${addedCount} new deals (v${BUNDLED_VER})`
+        );
+      }
+    }
+    renderAll();
   }
 
   async function persistCatalog(showToast = true) {
-    const ver = BASE_DATA.config.catalogVersion || BASE_DATA.config.appVersion || "1.3.0";
+    const ver = BASE_DATA.config.catalogVersion || BASE_DATA.config.appVersion || "1.4.0";
     const payload = {
       config: { ...state.config, catalogVersion: ver },
       products: state.products,
@@ -1106,7 +1197,37 @@
     `;
   }
 
+  function renderAffiliateAudit() {
+    const tag = String(state.config.affiliateTag || "souqmix-21").trim() || "souqmix-21";
+    const total = state.products.length;
+    const valid = state.products.filter((p) => /^[A-Z0-9]{10}$/i.test(String(p.asin || "").trim())).length;
+    const dealsCount = state.products.filter((p) => isDealProduct(p)).length;
+    const allGood = total > 0 && valid === total;
+
+    const badge = document.getElementById("affiliateAuditBadge");
+    if (badge) {
+      badge.className = allGood ? "status-pill status-pill--accent" : "status-pill expiry-pill--warn";
+      badge.textContent =
+        state.lang === "ar"
+          ? allGood
+            ? `🔗 إحالة ${tag} مربوطة 100% (${valid}/${total})`
+            : `⚠️ تحقق من ASIN (${valid}/${total})`
+          : allGood
+            ? `🔗 Tag ${tag} linked 100% (${valid}/${total})`
+            : `⚠️ Check ASINs (${valid}/${total})`;
+    }
+
+    const settingsAudit = document.getElementById("settingsAffiliateAudit");
+    if (settingsAudit) {
+      settingsAudit.textContent =
+        state.lang === "ar"
+          ? `✓ رمز الإحالة (${tag}) مفعّل تلقائياً على جميع المنتجات (${valid}) والعروض (${dealsCount}) عبر رابط Amazon.sa الرسمي.`
+          : `✓ Affiliate tag (${tag}) is active across all ${valid} products and ${dealsCount} deals.`;
+    }
+  }
+
   function renderRecentAdded() {
+    renderAffiliateAudit();
     const badge = document.getElementById("autoExpiryStatusBadge");
     if (badge) {
       const autoOn = state.config.autoDeleteExpiredDeals !== false;
@@ -1148,6 +1269,7 @@
             ? "زمن الإضافة غير مسجّل"
             : "Addition time unavailable";
 
+        const activeTag = String(state.config.affiliateTag || "souqmix-21").trim() || "souqmix-21";
         return `
           <div class="recent-row">
             <img class="ranked-thumb" src="${esc(p.image || FALLBACK_IMG)}" alt="" />
@@ -1157,6 +1279,7 @@
                 <strong>${formatMoney(p.price)}</strong>
                 ${disc > 0 ? `<span class="status-pill status-pill--accent">-${disc}%</span>` : ""}
                 <span class="status-pill status-pill--muted">${esc(catObj?.[state.lang] || p.category)}</span>
+                <a class="aff-link-pill" href="${esc(adminAffiliateUrl(p.asin))}" target="_blank" rel="noopener noreferrer" dir="ltr">🔗 ${esc(p.asin)} · ${esc(activeTag)} ↗</a>
               </div>
               <div class="recent-row-times">
                 <span class="time-pill">🕒 ${esc(addedLabel)}</span>
@@ -1422,7 +1545,7 @@
                   ${p.originalPrice ? `<span style="text-decoration:line-through;">${formatMoney(p.originalPrice)}</span>` : ""}
                   ${disc > 0 ? `<span class="status-pill status-pill--accent">-${disc}%</span>` : ""}
                   <span class="status-pill status-pill--muted">${esc(catObj?.[state.lang] || p.category)}</span>
-                  <code dir="ltr" style="font-size:0.72rem;">${esc(p.asin)}</code>
+                  <a class="aff-link-pill" href="${esc(adminAffiliateUrl(p.asin))}" target="_blank" rel="noopener noreferrer" dir="ltr">🔗 ${esc(p.asin)} · ${esc(String(state.config.affiliateTag || "souqmix-21").trim() || "souqmix-21")} ↗</a>
                   ${p.hidden ? `<span class="status-pill status-pill--muted">${esc(t("hide"))}</span>` : ""}
                 </div>
                 <div class="admin-prod-timestamps">
@@ -1517,6 +1640,7 @@
     document.getElementById("cfgAnnouncementEnabled").checked = Boolean(state.config.announcementEnabled);
     document.getElementById("cfgAnnouncementAr").value = state.config.announcementText?.ar || "";
     document.getElementById("cfgAnnouncementEn").value = state.config.announcementText?.en || "";
+    renderAffiliateAudit();
     updateModeBanner();
   }
 
@@ -1977,6 +2101,11 @@
       if (delBtn) {
         const id = delBtn.getAttribute("data-delete-prod");
         state.products = state.products.filter((p) => p.id !== id);
+        if (id) {
+          state.config.deletedIds = Array.from(
+            new Set([...(Array.isArray(state.config.deletedIds) ? state.config.deletedIds : []), id])
+          ).slice(-200);
+        }
         await persistCatalog(false);
         toast(t("toastDeleted"));
         renderProducts();

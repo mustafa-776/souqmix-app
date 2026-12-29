@@ -34,9 +34,24 @@
     offlineNews: "smx_app_offline_news"
   };
 
+  const BUNDLED_VER = String(CFG.catalogVersion || CFG.appVersion || "1.4.0");
+  const BUNDLED_PRODUCTS = PRODUCTS.map((p) => JSON.parse(JSON.stringify(p)));
   const BUNDLED_META = new Map(
-    PRODUCTS.map((p) => [p.id, { addedAt: p.addedAt || null, expiresAt: p.expiresAt ?? null }])
+    BUNDLED_PRODUCTS.map((p) => [p.id, { addedAt: p.addedAt || null, expiresAt: p.expiresAt ?? null }])
   );
+
+  function compareVersions(a, b) {
+    const pa = String(a || "0").split(".").map((n) => parseInt(n, 10) || 0);
+    const pb = String(b || "0").split(".").map((n) => parseInt(n, 10) || 0);
+    const len = Math.max(pa.length, pb.length);
+    for (let i = 0; i < len; i++) {
+      const va = pa[i] || 0;
+      const vb = pb[i] || 0;
+      if (va > vb) return 1;
+      if (va < vb) return -1;
+    }
+    return 0;
+  }
 
   function isDealItem(p) {
     return Boolean(p && (p.deal || (p.originalPrice && Number(p.originalPrice) > Number(p.price))));
@@ -189,7 +204,9 @@
 
   function amazonUrl(asin) {
     const locale = state.lang === "ar" ? "/-/ar" : "/-/en";
-    return `https://www.amazon.sa${locale}/dp/${encodeURIComponent(asin)}?tag=${encodeURIComponent(CFG.affiliateTag)}`;
+    const cleanAsin = String(asin || "").trim().toUpperCase();
+    const tag = String(CFG.affiliateTag || "souqmix-21").trim() || "souqmix-21";
+    return `https://www.amazon.sa${locale}/dp/${encodeURIComponent(cleanAsin)}?tag=${encodeURIComponent(tag)}`;
   }
 
   function categoryName(id) {
@@ -1094,7 +1111,9 @@
     }
 
     if (Array.isArray(cloudData.products)) {
-      const normalized = cloudData.products
+      const remoteVer = cloudData.catalogVersion || cloudData.config?.catalogVersion || "1.0.0";
+      const deletedSet = new Set(Array.isArray(cloudData.config?.deletedIds) ? cloudData.config.deletedIds : []);
+      let normalized = cloudData.products
         .filter((p) => p && p.id && p.asin)
         .map((p) => {
           const bundled = BUNDLED_META.get(p.id);
@@ -1104,6 +1123,21 @@
             expiresAt: p.expiresAt !== undefined ? p.expiresAt : bundled?.expiresAt ?? null
           };
         });
+
+      if (compareVersions(BUNDLED_VER, remoteVer) > 0) {
+        const existingIds = new Set(normalized.map((p) => p.id));
+        const existingAsins = new Set(normalized.map((p) => String(p.asin || "").trim().toUpperCase()));
+        const newFromBundle = BUNDLED_PRODUCTS.filter(
+          (bp) =>
+            !existingIds.has(bp.id) &&
+            !existingAsins.has(String(bp.asin || "").trim().toUpperCase()) &&
+            !deletedSet.has(bp.id)
+        );
+        if (newFromBundle.length > 0) {
+          normalized = [...newFromBundle.map((bp) => JSON.parse(JSON.stringify(bp))), ...normalized];
+        }
+      }
+
       const visibleProducts = normalized.filter((p) => !p.hidden && !isExpiredDeal(p));
       const wasAtCeiling = state.maxPrice >= maxPriceCeiling;
       PRODUCTS.splice(0, PRODUCTS.length, ...visibleProducts);

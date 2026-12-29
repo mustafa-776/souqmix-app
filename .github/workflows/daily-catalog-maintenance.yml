@@ -1,0 +1,52 @@
+name: Souq Mix Continuous Catalog Maintenance
+
+on:
+  schedule:
+    # Run every 6 hours (00:00, 06:00, 12:00, 18:00 UTC)
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  audit-and-purge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Audit affiliate links & purge expired deals
+        run: node scripts/maintain-catalog.js --write
+
+      - name: Rebuild & deploy if catalog changed
+        run: |
+          if [ -n "$(git status --porcelain public/data/catalog.js)" ]; then
+            node scripts/build-static.js
+            git config user.name "souqmix-bot"
+            git config user.email "bot@souqmix.github.io"
+            git add public/data/catalog.js
+            git commit -m "chore(catalog): auto-purge expired deals and verify affiliate tags"
+            git push origin main
+
+            TMP_GH=$(mktemp -d)
+            cp -a dist/. "$TMP_GH/"
+            touch "$TMP_GH/.nojekyll"
+            git -C "$TMP_GH" init -b gh-pages
+            git -C "$TMP_GH" config user.name "souqmix-bot"
+            git -C "$TMP_GH" config user.email "bot@souqmix.github.io"
+            git -C "$TMP_GH" add -A
+            git -C "$TMP_GH" commit -m "chore(pages): auto-deploy cleaned catalog"
+            git -C "$TMP_GH" push --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
+            rm -rf "$TMP_GH"
+          else
+            echo "Catalog is clean — no expired deals to remove."
+          fi

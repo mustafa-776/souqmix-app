@@ -1026,3 +1026,24 @@
   display: none !important;
 }
 
+.aff-link-pill {
+  text-decoration: none;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 9px;
+  border-radius: 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  transition: opacity var(--t);
+}
+
+.aff-link-pill:hover {
+  opacity: 0.85;
+  text-decoration: underline;
+}
+
