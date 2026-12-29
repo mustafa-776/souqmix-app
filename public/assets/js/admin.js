@@ -707,6 +707,8 @@
           writeJson(KEYS.catalogCache, {
             config: state.config,
             products: state.products,
+            catalogVersion: state.config.catalogVersion || BASE_DATA.config.catalogVersion || "1.2.0",
+            source: "firestore",
             updatedAt: data.updatedAt || new Date().toISOString()
           });
         } else {
@@ -756,7 +758,15 @@
     }
 
     // Browser preview mode (localStorage)
-    const cached = readJson(KEYS.catalogCache, null);
+    const rawCached = readJson(KEYS.catalogCache, null);
+    const bundledVer = BASE_DATA.config.catalogVersion || BASE_DATA.config.appVersion || "1.2.0";
+    const cached =
+      rawCached && (rawCached.source === "firestore" || rawCached.catalogVersion === bundledVer)
+        ? rawCached
+        : null;
+    if (rawCached && !cached) {
+      localStorage.removeItem(KEYS.catalogCache);
+    }
     state.config = cached?.config ? { ...clone(BASE_DATA.config), ...cached.config } : clone(BASE_DATA.config);
     state.products = Array.isArray(cached?.products) && cached.products.length ? cached.products : clone(BASE_DATA.products);
     state.events = readJson(KEYS.localEvents, []);
@@ -775,9 +785,12 @@
   }
 
   async function persistCatalog(showToast = true) {
+    const ver = BASE_DATA.config.catalogVersion || BASE_DATA.config.appVersion || "1.2.0";
     const payload = {
-      config: state.config,
+      config: { ...state.config, catalogVersion: ver },
       products: state.products,
+      catalogVersion: ver,
+      source: state.mode === "firebase" ? "firestore" : state.mode,
       updatedAt: new Date().toISOString()
     };
 

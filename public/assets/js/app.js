@@ -511,7 +511,12 @@
         .replace(/مناشف/g, "منشفه")
         .replace(/جوارب/g, "جورب")
         .replace(/ملابس/g, "ملابس")
-        .replace(/كاميرات/g, "كاميرا");
+        .replace(/كاميرات/g, "كاميرا")
+        .replace(/شاشات/g, "شاشه")
+        .replace(/قلايات/g, "قلايه")
+        .replace(/كراسي/g, "كرسي")
+        .replace(/حقائب/g, "حقيبه")
+        .replace(/شنط/g, "شنطه");
 
     const q = normalizeText(state.search.trim());
     let list = PRODUCTS.filter((p) => {

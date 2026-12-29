@@ -4,7 +4,7 @@
    Skips /api/* requests and /downloads/*.apk binary downloads.
    ========================================================================== */
 
-const CACHE_NAME = "souqmix-app-v4";
+const CACHE_NAME = "souqmix-app-v5";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -27,7 +27,11 @@ const PRECACHE_URLS = [
   "./assets/img/item-extension.png",
   "./assets/img/item-handgrip.png",
   "./assets/img/item-thermal.png",
-  "./assets/img/item-socks.png"
+  "./assets/img/item-socks.png",
+  "./assets/img/item-airfryer.png",
+  "./assets/img/item-coffeemaker.png",
+  "./assets/img/item-powerbank.png",
+  "./assets/img/item-inflator.png"
 ];
 
 self.addEventListener("install", (event) => {

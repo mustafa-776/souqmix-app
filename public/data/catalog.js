@@ -7,7 +7,8 @@
 window.SOUQMIX_APP_DATA = {
   config: {
     affiliateTag: "souqmix-21",
-    appVersion: "1.1.0",
+    appVersion: "1.2.0",
+    catalogVersion: "1.2.0",
     contactEmail: "hello@souqmix.example",
     maxCompare: 4,
     apkPath: "downloads/souqmix-android.apk",
@@ -124,6 +125,402 @@ window.SOUQMIX_APP_DATA = {
         ]
       },
       image: "https://m.media-amazon.com/images/I/71wZWHZH-CL._AC_SF226,226_QL85_.jpg"
+    },
+    {
+      id: "qv-skin-care-cream-100g",
+      asin: "B009F72YUI",
+      category: "beauty",
+      featured: true,
+      deal: true,
+      price: 29,
+      originalPrice: 86.25,
+      rating: 4.3,
+      reviews: 12581,
+      badge: { ar: "خصم 66%", en: "66% off", tone: "accent" },
+      title: {
+        ar: "كريم كيو في المرطب للعناية بالبشرة الجافة والحساسة (100 جم)",
+        en: "QV Skin Care Moisturising Cream (100g)"
+      },
+      description: {
+        ar: "تركيبة لطيفة خالية من العطور لترطيب البشرة الجافة والحساسة وحفظ الرطوبة طوال اليوم.",
+        en: "Gentle fragrance-free daily cream designed to lock moisture into dry and sensitive skin."
+      },
+      highlights: {
+        ar: [
+          "حجم 100 جم عملي للسفر والحقيبة اليومية وسريع الامتصاص.",
+          "خالٍ من العطور والألوان الصناعية ومناسب للبشرة الحساسة.",
+          "خصم استثنائي بنسبة 66% يوفر 57.25 ر.س مقارنة بالسعر السابق."
+        ],
+        en: [
+          "Compact 100g travel-friendly tube suitable for daily on-the-go care.",
+          "Fragrance- and color-free formula tailored for dry, sensitive skin.",
+          "Deep 66% markdown saving 57.25 SAR below the previous retail price."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/61pScs5dtQL._AC_SL1000_.jpg"
+    },
+    {
+      id: "asus-tuf-vg279qm5a-27-240hz",
+      asin: "B0GF9GP9B7",
+      category: "tech",
+      featured: true,
+      deal: true,
+      price: 499,
+      originalPrice: 825,
+      rating: 4.2,
+      reviews: 114,
+      badge: { ar: "خصم 40%", en: "40% off", tone: "accent" },
+      title: {
+        ar: "شاشة ألعاب ASUS TUF Gaming مقاس 27 بوصة FHD بتردد 240Hz",
+        en: "ASUS TUF Gaming Series 5 27\" FHD 240Hz Fast IPS Monitor"
+      },
+      description: {
+        ar: "لوحة Fast IPS سريعة بتردد 240 هرتز وزمن استجابة 0.3 مللي ثانية مع دعم G-SYNC وFreeSync.",
+        en: "27-inch Fast IPS gaming display with 240Hz refresh rate, 0.3ms response time, G-SYNC and FreeSync."
+      },
+      highlights: {
+        ar: [
+          "تردد 240Hz واستجابة 0.3ms لحركة فائقة السلاسة في الألعاب التنافسية.",
+          "دعم NVIDIA G-SYNC وAMD FreeSync Premium لمنع تقطّع الصورة.",
+          "خصم 40% يوفر 326 ر.س مقارنة بالسعر السابق."
+        ],
+        en: [
+          "240Hz refresh rate and 0.3ms response time deliver ultra-fluid motion.",
+          "Supports both NVIDIA G-SYNC and AMD FreeSync Premium tear-free sync.",
+          "Saves 326 SAR (40% off) compared with the previous list price."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/61iSM33bpsL._AC_SL1000_.jpg"
+    },
+    {
+      id: "efomao-leather-chair-gray",
+      asin: "B0B127CVGF",
+      category: "office",
+      featured: true,
+      deal: true,
+      price: 868.99,
+      originalPrice: 1399,
+      rating: 4.4,
+      reviews: 4739,
+      badge: { ar: "خصم 38%", en: "38% off", tone: "accent" },
+      title: {
+        ar: "كرسي مكتب تنفيذي جلد Efomao مع مسند قدم ودعم قطني (رمادي)",
+        en: "Efomao Executive Leather Office Chair with Footrest (Gray)"
+      },
+      description: {
+        ar: "كرسي مكتبي مريح بارتفاع قابل للتعديل ودعم لأسفل الظهر مع مسند قدم مدمج وهيكل معدني متين.",
+        en: "Adjustable ergonomic executive chair featuring lumbar support, extendable footrest, and sturdy metal base."
+      },
+      highlights: {
+        ar: [
+          "تقييم مرتفع (4.4 من أكثر من 4,700 مراجعة) لراحة العمل والألعاب.",
+          "دعم قطني مدمج ومسند قدم قابل للسحب للاستراحة بين الجلسات.",
+          "خصم 38% يوفر 530 ر.س مقارنة بالسعر السابق."
+        ],
+        en: [
+          "Proven 4.4 rating backed by over 4,700 buyer reviews.",
+          "Built-in lumbar cushion and pull-out footrest for long work sessions.",
+          "Major 38% discount saving 530 SAR off the previous listing."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/71uHKIRKl1L._AC_SL1000_.jpg"
+    },
+    {
+      id: "baseus-mini-tire-inflator",
+      asin: "B09TRNM4M3",
+      category: "automotive",
+      featured: true,
+      deal: true,
+      price: 123.9,
+      originalPrice: 198,
+      rating: 4.4,
+      reviews: 860,
+      badge: { ar: "خصم 37%", en: "37% off", tone: "accent" },
+      title: {
+        ar: "منفاخ إطارات سيارة رقمي محمول Baseus مع إضاءة LED وكابل 3 متر",
+        en: "Baseus Portable Digital Car Tire Inflator with LED Light"
+      },
+      description: {
+        ar: "ضاغط هواء رقمي ذكي مدمج لسياراتك مع شاشة قياس ضغط PSI وتوقف تلقائي وإضاءة طوارئ.",
+        en: "Compact 12V digital air compressor with PSI auto-shutoff display, built-in LED light, and 3m cable."
+      },
+      highlights: {
+        ar: [
+          "قياس ضغط رقمي دقيق وتوقف تلقائي عند الوصول للضغط المحدد.",
+          "كابل بطول 3 متر وإضاءة LED مدمجة لسهولة الاستخدام الليلي.",
+          "توفير مباشر قدره 74.10 ر.س (خصم 37%)."
+        ],
+        en: [
+          "Accurate digital PSI readout with automatic shutoff protection.",
+          "3-meter power cord and integrated LED flashlight for roadside ease.",
+          "Direct 74.10 SAR savings (37% off) versus prior listing price."
+        ]
+      },
+      image: "assets/img/item-inflator.png"
+    },
+    {
+      id: "efomao-fabric-pocket-spring-chair",
+      asin: "B0FWY4Z964",
+      category: "office",
+      featured: false,
+      deal: true,
+      price: 968.99,
+      originalPrice: 1499,
+      rating: 3.8,
+      reviews: 197,
+      badge: { ar: "خصم 35%", en: "35% off", tone: "accent" },
+      title: {
+        ar: "كرسي مكتب قماش للمقاسات الكبيرة Efomao بوسادة نوابض ومسند قدم",
+        en: "Efomao Big & Tall Fabric Pocket-Spring Office Chair"
+      },
+      description: {
+        ar: "وسادة مقعد سميكة بنوابض جيبية مريحة بسمك 14.5 سم وقماش متنفّس وإمالة 130° بسعة 180 كجم.",
+        en: "Breathable fabric big-and-tall chair with 14.5cm pocket-spring cushion, 130° recline, and 180kg capacity."
+      },
+      highlights: {
+        ar: [
+          "مقعد بنوابض جيبية بمستوى المراتب وسمك 14.5 سم لتقليل الضغط.",
+          "خامة قماش رمادية تسمح بالتهوية وتناسب أجواء المكاتب الدافئة.",
+          "خصم 35% يوفر 530 ر.س عن السعر السابق."
+        ],
+        en: [
+          "14.5cm pocket-spring cushion provides mattress-like all-day support.",
+          "Breathable gray fabric upholstery stays cooler during long hours.",
+          "Saves 530 SAR (35% off) compared with the previous list price."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/71N98CupS8L._AC_SL1000_.jpg"
+    },
+    {
+      id: "philips-daily-coffee-maker-hd7461",
+      asin: "B00R04CAH0",
+      category: "home",
+      featured: true,
+      deal: true,
+      price: 215.59,
+      originalPrice: 284,
+      rating: 4.2,
+      reviews: 1420,
+      badge: { ar: "خصم 24%", en: "24% off", tone: "accent" },
+      title: {
+        ar: "ماكينة تحضير القهوة المقطرة Philips Daily Collection سعة 1.2 لتر",
+        en: "Philips Daily Collection 1.2L Drip Coffee Maker (HD7461/20)"
+      },
+      description: {
+        ar: "ماكينة قهوة عملية بفوهة Aroma Twister لمزج النكهة وإيقاف تلقائي وإبريق زجاجي سعة 1.2 لتر.",
+        en: "1.2L filter coffee maker featuring Aroma Twister circulation, drip-stop spout, and auto shut-off."
+      },
+      highlights: {
+        ar: [
+          "فوهة Aroma Twister توزع القهوة داخل الإبريق لنكهة متوازنة من أول كوب.",
+          "سعة 1.2 لتر تكفي حتى 15 كوبًا صغيرًا مع أجزاء قابلة للغسل في غسالة الصحون.",
+          "توفير 68.41 ر.س (خصم 24%) عن السعر السابق."
+        ],
+        en: [
+          "Aroma Twister nozzle circulates coffee for consistent flavor in every cup.",
+          "1.2L glass carafe brews up to 15 small cups with dishwasher-safe parts.",
+          "Saves 68.41 SAR (24% off) compared to the previous list price."
+        ]
+      },
+      image: "assets/img/item-coffeemaker.png"
+    },
+    {
+      id: "lontek-foldable-incline-treadmill",
+      asin: "B0H6L99VCW",
+      category: "fitness",
+      featured: true,
+      deal: true,
+      price: 999.98,
+      originalPrice: 1299.99,
+      rating: 4.1,
+      reviews: 1944,
+      badge: { ar: "خصم 23%", en: "23% off", tone: "accent" },
+      title: {
+        ar: "جهاز سير ومشي منزلي قابل للطي بميل 16% ومحرك 3.0 حصان",
+        en: "Foldable Home Treadmill with 16% Incline & 3.0HP Motor"
+      },
+      description: {
+        ar: "جهاز مشي هادئ للمنزل والمكتب بسرعة تصل إلى 12 كم/ساعة وزاوية ميل 16% وتحمّل حتى 181 كجم.",
+        en: "Quiet folding treadmill reaching 12km/h with 16% incline, 3.0HP motor, and 181kg max load."
+      },
+      highlights: {
+        ar: [
+          "محرك 3.0 حصان منخفض الضوضاء مناسب للمنزل والمكتب دون إزعاج.",
+          "قابل للطي بسهولة للتخزين مع زاوية ميل 16% لحرق سعرات أعلى.",
+          "خصم 23% يوفر 300 ر.س مقارنة بالسعر السابق."
+        ],
+        en: [
+          "Low-noise 3.0HP motor built for apartments and home-office walks.",
+          "Compact foldable frame with 16% incline for higher-intensity workouts.",
+          "Direct 300 SAR discount (23% off) below the prior listing price."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/71INVq2hrlL._AC_SL1000_.jpg"
+    },
+    {
+      id: "anker-powercore-iii-10k",
+      asin: "B09P8T5LCL",
+      category: "tech",
+      featured: true,
+      deal: true,
+      price: 115,
+      originalPrice: 149,
+      rating: 4.5,
+      reviews: 3200,
+      badge: { ar: "خصم 23%", en: "23% off", tone: "accent" },
+      title: {
+        ar: "باور بانك أنكر PowerCore III النحيف بسعة 10,000mAh ومنفذ USB-C PD",
+        en: "Anker PowerCore III 10K Slim 10,000mAh Portable Charger"
+      },
+      description: {
+        ar: "بطارية متنقلة نحيفة وخفيفة من أنكر بمنفذي USB-A ومنفذ شحن سريع USB-C PD للاستخدام اليومي والسفر.",
+        en: "Slim pocket-ready 10,000mAh power bank with dual USB-A outputs and fast USB-C PD input."
+      },
+      highlights: {
+        ar: [
+          "تصميم نحيف وخفيف سهل الحمل في الجيب أو الحقيبة اليومية.",
+          "سعة 10,000mAh مع منظومة الحماية المتعددة من أنكر PowerIQ.",
+          "خصم 23% يوفر 34 ر.س عن السعر المرجعي المعتاد."
+        ],
+        en: [
+          "Ultra-slim chassis slips effortlessly into pockets and travel bags.",
+          "10,000mAh capacity backed by Anker PowerIQ and MultiProtect safety.",
+          "Saves 34 SAR (23% off) relative to its standard retail price."
+        ]
+      },
+      image: "assets/img/item-powerbank.png"
+    },
+    {
+      id: "asus-rog-oled-xg27aqwmg",
+      asin: "B0FP152SJW",
+      category: "tech",
+      featured: true,
+      deal: true,
+      price: 1949,
+      originalPrice: 2499,
+      rating: 3.9,
+      reviews: 347,
+      badge: { ar: "خصم 22%", en: "22% off", tone: "accent" },
+      title: {
+        ar: "شاشة ألعاب ASUS ROG Strix مقاس 26.5 بوصة QHD Tandem OLED بتردد 280Hz",
+        en: "ASUS ROG Strix XG27AQWMG 26.5\" QHD 280Hz OLED Gaming Monitor"
+      },
+      description: {
+        ar: "شاشة ألعاب رائدة بلوحة Tandem OLED لامعة TrueBlack وتردد 280 هرتز واستجابة 0.03ms لأجهزة PC وPS5 وXbox.",
+        en: "Flagship 26.5\" QHD Tandem OLED monitor featuring 280Hz, 0.03ms response, DisplayHDR 500, and G-SYNC."
+      },
+      highlights: {
+        ar: [
+          "لوحة Tandem OLED بتباين أسود حقيقي واستجابة شبه لحظية 0.03ms.",
+          "دقة QHD وتردد 280Hz مثالية لأجهزة الحاسب وPS5 وXbox.",
+          "توفير ضخم قدره 550 ر.س (خصم 22%)."
+        ],
+        en: [
+          "TrueBlack Tandem OLED panel delivers infinite contrast and 0.03ms speed.",
+          "QHD resolution at 280Hz built for competitive PC, PS5, and Xbox play.",
+          "Substantial 550 SAR savings (22% off) versus the previous listing."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/91UlQpj-YkL._AC_SL1000_.jpg"
+    },
+    {
+      id: "philips-airfryer-2000-na220",
+      asin: "B0D95VM5NK",
+      category: "home",
+      featured: true,
+      deal: true,
+      price: 322.15,
+      originalPrice: 399,
+      rating: 4.6,
+      reviews: 940,
+      badge: { ar: "خصم 19%", en: "19% off", tone: "accent" },
+      title: {
+        ar: "قلاية هوائية فيليبس السلسلة 2000 سعة 4.2 لتر مع نافذة طهي وشاشة لمس",
+        en: "Philips 2000 Series 4.2L Touchscreen Airfryer with Cooking Window"
+      },
+      description: {
+        ar: "قلاية هوائية بقدرة 1500 واط وتقنية RapidAir مع نافذة شفافة لمتابعة الطعام وتطبيق HomeID للوصفات.",
+        en: "1500W RapidAir air fryer with 4.2L basket, see-through cooking window, touchscreen, and HomeID app."
+      },
+      highlights: {
+        ar: [
+          "نافذة طهي شفافة تتيح متابعة التحمير دون فتح السلة وفقدان الحرارة.",
+          "تقنية RapidAir تطهو الطعام بدهون أقل حتى 90% وبقدرة 1500 واط.",
+          "توفير 76.85 ر.س (خصم 19%) مقارنة بالسعر السابق."
+        ],
+        en: [
+          "Transparent window lets you check progress without opening the basket.",
+          "1500W RapidAir circulation crisps food with up to 90% less fat.",
+          "Saves 76.85 SAR (19% off) below the standard retail price."
+        ]
+      },
+      image: "assets/img/item-airfryer.png"
+    },
+    {
+      id: "asus-tuf-vg249qm5a-24-240hz",
+      asin: "B0FXMQWXC1",
+      category: "tech",
+      featured: false,
+      deal: true,
+      price: 399,
+      originalPrice: 469,
+      rating: 4.4,
+      reviews: 195,
+      badge: { ar: "خصم 15%", en: "15% off", tone: "accent" },
+      title: {
+        ar: "شاشة ألعاب ASUS TUF Gaming مقاس 23.8 بوصة FHD بتردد 240Hz واستجابة 0.3ms",
+        en: "ASUS TUF Gaming Series 5 23.8\" FHD 240Hz Gaming Monitor"
+      },
+      description: {
+        ar: "خيار اقتصادي متميز للاعبين بشاشة Fast IPS مقاس 23.8 بوصة وتغطية ألوان sRGB 99% وتردد 240Hz.",
+        en: "Value-packed 23.8\" Fast IPS 240Hz gaming monitor with 0.3ms response time and 99% sRGB color."
+      },
+      highlights: {
+        ar: [
+          "حجم 23.8 بوصة مثالي للمكاتب الصغيرة مع تردد 240Hz حقيقي.",
+          "تغطية ألوان 99% sRGB وزمن استجابة 0.3ms للوضوح السريع.",
+          "سعر اقتصادي بعد خصم 15% بتوفير 70 ر.س."
+        ],
+        en: [
+          "Compact 23.8\" footprint delivering true 240Hz competitive refresh rate.",
+          "99% sRGB color coverage paired with crisp 0.3ms motion clarity.",
+          "Saves 70 SAR (15% off) compared with the previous list price."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/41kAB3fvQkL._AC_SL1000_.jpg"
+    },
+    {
+      id: "jw-pei-lucia-classic-handbag",
+      asin: "B0DWF4J3B9",
+      category: "fashion",
+      featured: true,
+      deal: true,
+      price: 358.7,
+      originalPrice: 422,
+      rating: 4.1,
+      reviews: 143,
+      badge: { ar: "خصم 15%", en: "15% off", tone: "accent" },
+      title: {
+        ar: "حقيبة يد كلاسيكية للنساء JW PEI Lucia بتصميم عصري أنيق",
+        en: "JW PEI Lucia Classic Women's Top-Handle Handbag"
+      },
+      description: {
+        ar: "شنطة يد نسائية أنيقة بتصميم كلاسيكي من جيه دبليو بي اي اي تناسب الإطلالات اليومية والمناسبات.",
+        en: "Structured classic top-handle handbag from JW PEI crafted for clean everyday and evening styling."
+      },
+      highlights: {
+        ar: [
+          "تصميم كلاسيكي راقٍ وسهل التنسيق مع الأزياء اليومية والرسمية.",
+          "حجم عملي متوازن لحمل الأساسيات اليومية بأناقة.",
+          "خصم 15% يوفر 63.30 ر.س عن السعر السابق."
+        ],
+        en: [
+          "Timeless structured silhouette pairs effortlessly with casual or formal looks.",
+          "Balanced everyday compartment fits daily essentials comfortably.",
+          "Saves 63.30 SAR (15% off) compared to its previous price."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/61JWsDqlWEL._AC_SL1000_.jpg"
     },
     {
       id: "apple-earpods-usbc",
@@ -736,7 +1133,7 @@ window.SOUQMIX_APP_DATA = {
       dealsSavedTag: (amt) => `توفير ${amt}`,
 
       exploreTitle: "كتالوج سوق ميكس",
-      exploreSub: "20 منتجًا منقّحًا ومرتبطًا مباشرة بصفحات Amazon.sa.",
+      exploreSub: "32 منتجًا وعرضًا منقّحًا ومرتبطًا مباشرة بصفحات Amazon.sa.",
       searchPlaceholder: "ابحث بالاسم أو الفئة أو الاستخدام...",
       sortLabel: "ترتيب المنتجات",
       sortFeatured: "مميز",
@@ -827,7 +1224,7 @@ window.SOUQMIX_APP_DATA = {
       linkPrivacy: "سياسة الخصوصية",
       linkTerms: "الشروط وإفصاح الروابط التابعة",
       linkAdmin: "لوحة إدارة التطبيق (Admin)",
-      footerCopyright: "© 2026 سوق ميكس · v1.1.0",
+      footerCopyright: "© 2026 سوق ميكس · v1.2.0",
       footerDisclosure: "بصفتنا شريكًا في برنامج أمازون، نحقق عائدًا من عمليات الشراء المؤهلة دون أي تكلفة إضافية عليك.",
 
       sheetHighlightsTitle: "لماذا اخترناه؟",
@@ -948,7 +1345,7 @@ window.SOUQMIX_APP_DATA = {
       dealsSavedTag: (amt) => `Save ${amt}`,
 
       exploreTitle: "Souq Mix catalog",
-      exploreSub: "20 curated products linked directly to Amazon.sa.",
+      exploreSub: "32 curated products and deals linked directly to Amazon.sa.",
       searchPlaceholder: "Search by name, category, or use...",
       sortLabel: "Sort products",
       sortFeatured: "Featured",
@@ -1039,7 +1436,7 @@ window.SOUQMIX_APP_DATA = {
       linkPrivacy: "Privacy policy",
       linkTerms: "Terms & affiliate disclosure",
       linkAdmin: "App Admin Dashboard",
-      footerCopyright: "© 2026 Souq Mix · v1.1.0",
+      footerCopyright: "© 2026 Souq Mix · v1.2.0",
       footerDisclosure: "As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.",
 
       sheetHighlightsTitle: "Why we picked it",

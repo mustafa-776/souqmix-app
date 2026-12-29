@@ -83,11 +83,17 @@
     return fbPromise;
   }
 
-  function applyAndCacheCatalog(payload) {
+  function currentCatalogVersion() {
+    return window.SOUQMIX_APP_DATA?.config?.catalogVersion || window.SOUQMIX_APP_DATA?.config?.appVersion || "1.0.0";
+  }
+
+  function applyAndCacheCatalog(payload, source = "local") {
     if (!payload || !Array.isArray(payload.products) || payload.products.length === 0) return;
     writeJson(CACHE_KEY, {
       config: payload.config || {},
       products: payload.products,
+      catalogVersion: payload.catalogVersion || payload.config?.catalogVersion || currentCatalogVersion(),
+      source: payload.source || source,
       updatedAt: payload.updatedAt || new Date().toISOString()
     });
     if (typeof window.__souqmixApplyCloudCatalog === "function") {
@@ -98,10 +104,17 @@
   // 1. Apply cached catalog synchronously on boot for 0ms repeat-visit paint
   function applyCachedCatalogImmediately() {
     const cached = readJson(CACHE_KEY, null);
-    if (cached && Array.isArray(cached.products) && cached.products.length > 0) {
-      if (typeof window.__souqmixApplyCloudCatalog === "function") {
-        window.__souqmixApplyCloudCatalog(cached);
+    if (!cached || !Array.isArray(cached.products) || cached.products.length === 0) return;
+    if (cached.source !== "firestore" && cached.catalogVersion !== currentCatalogVersion()) {
+      try {
+        localStorage.removeItem(CACHE_KEY);
+      } catch {
+        // Ignore storage errors
       }
+      return;
+    }
+    if (typeof window.__souqmixApplyCloudCatalog === "function") {
+      window.__souqmixApplyCloudCatalog(cached);
     }
   }
 
@@ -114,7 +127,7 @@
         const ref = fb.fsMod.doc(fb.db, "souqmix", "catalog");
         const snap = await fb.fsMod.getDoc(ref);
         if (snap.exists()) {
-          applyAndCacheCatalog(snap.data());
+          applyAndCacheCatalog(snap.data(), "firestore");
         }
       } catch (err) {
         console.warn("[SouqMix Cloud] Catalog fetch skipped:", err?.message || err);
