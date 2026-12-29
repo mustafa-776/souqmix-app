@@ -1,0 +1,1769 @@
+/* ==========================================================================
+   Souq Mix Admin Dashboard (لوحة الإدارة والتحليلات)
+   Modes:
+     1) "firebase"        — Official Firebase Auth (Email/Pass) + Cloud Firestore
+     2) "local-api"       — Local Node.js 22 server mirror (/api/admin/*)
+     3) "browser-preview" — Static GitHub Pages preview (localStorage sync)
+   ========================================================================== */
+
+(() => {
+  "use strict";
+
+  const BASE_DATA = window.SOUQMIX_APP_DATA;
+  const CATEGORIES = BASE_DATA.categories;
+  const FIREBASE_SDK = "10.14.1";
+
+  const KEYS = {
+    lang: "smx_app_lang",
+    theme: "smx_app_theme",
+    catalogCache: "smx_cloud_catalog_cache",
+    localEvents: "smx_local_demo_events",
+    offlineSuggest: "smx_app_offline_suggest",
+    offlineNews: "smx_app_offline_news"
+  };
+
+  const FALLBACK_IMG = "assets/icons/icon-192.png";
+
+  const AI18N = {
+    ar: {
+      pageTitle: "لوحة الإدارة والتحليلات | سوق ميكس Admin",
+      brandTitle: "سوق ميكس · Admin",
+      brandSub: "لوحة الإدارة والتحليلات",
+      brandSubFirebase: (pid) => `متصل بـ Firebase · ${pid}`,
+      brandSubLocalApi: "خادم Node المحلي · معاينة حية",
+      brandSubPreview: "وضع المعاينة المحلية على جهازك",
+      langBtn: "English",
+      logoutBtn: "خروج",
+      openStoreTitle: "فتح التطبيق",
+
+      tabAnalytics: "التحليلات",
+      tabProducts: "المنتجات",
+      tabSuggestions: "الاقتراحات",
+      tabSubscribers: "المشتركون",
+      tabSettings: "الإعدادات",
+
+      setupEyebrow: "الخيار الثاني · Google Firebase",
+      setupTitle: "ربط لوحة الإدارة السحابية بـ Google Firebase",
+      setupSub: "خطوة واحدة فقط لمدة 3 دقائق تمنحك تسجيل دخول آمن بالبريد وكلمة المرور، تحديثاً فورياً للمنتجات لجميع الزوار، وتحليلات حقيقية مباشرة على جوالك — مجاناً.",
+      setupStepsTitle: "خطوات الربط السريع (مجاناً)",
+      step1Title: "إنشاء مشروع في Firebase",
+      step1Desc: "افتح console.firebase.google.com بحسابك، اضغط Add project، ثم أضف تطبيق ويب </> وانسخ كود firebaseConfig.",
+      step2Title: "تفعيل تسجيل الدخول (Email/Password)",
+      step2Desc: "من القائمة الجانبية اختر Authentication → Get started → Sign-in method وفعّل خيار Email/Password.",
+      step3Title: "إنشاء قاعدة البيانات Firestore ولصق الحماية",
+      step3Desc: "اختر Firestore Database → Create database، ثم من تبويب Rules الصق قواعد الحماية الجاهزة بالأسفل واضغط Publish.",
+      adminEmailLabel: "بريد الأدمن المصرّح له (Admin Email)",
+      rulesPreviewLabel: "قواعد حماية Firestore المشددة (تمنع التعديل لغير الأدمن)",
+      copyRulesBtn: "نسخ القواعد",
+      pasteConfigTitle: "الصق كود firebaseConfig هنا",
+      pasteConfigSub: "يقبل الكود كما تنسخه مباشرة من Firebase Console (سواء JSON أو const firebaseConfig = ...).",
+      saveConfigBtn: "حفظ وتفعيل الربط السحابي",
+      copyConfigFileBtn: "نسخ ملف firebase-config.js الجاهز لإرساله لي",
+      previewTitle: "تريد تجربة اللوحة الآن قبل إنشاء مشروع Firebase؟",
+      previewDesc: "يمكنك الدخول فوراً بوضع المعاينة لاستعراض التحليلات وتجربة إضافة المنتجات واستخراج ASIN من روابط أمازون.",
+      enterPreviewBtn: "دخول وضع المعاينة والتجربة الفورية",
+
+      authEyebrow: "تسجيل دخول الأدمن · Firebase Auth",
+      loginHeading: "الدخول إلى لوحة الإدارة",
+      registerHeading: "إنشاء حساب الأدمن لأول مرة",
+      loginBtn: "تسجيل الدخول",
+      registerBtn: "إنشاء حساب الأدمن",
+      switchToRegister: "إنشاء حساب الأدمن لأول مرة",
+      switchToLogin: "لدي حساب بالفعل — تسجيل الدخول",
+      forgotPasswordBtn: "استعادة كلمة المرور",
+      editFirebaseConfigBtn: "تعديل إعدادات Firebase",
+      authEmailLabel: "البريد الإلكتروني",
+      authPasswordLabel: "كلمة المرور",
+
+      analyticsTitle: "لوحة التحليلات المباشرة",
+      analyticsSub: "تتابع الزيارات، نقرات التحويل نحو أمازون، وأكثر الكلمات بحثاً في التطبيق.",
+      range14: "آخر 14 يوماً",
+      range1: "اليوم",
+      range30: "30 يوماً",
+      rangeAll: "الكل",
+      refreshBtn: "تحديث",
+      kpiVisits: "إجمالي الزيارات",
+      kpiVisitsHint: "جلسات التصفح المسجّلة",
+      kpiClicks: "نقرات أمازون",
+      kpiClicksHint: "تحويلات نحو Amazon.sa",
+      kpiCtr: "نسبة التحويل (CTR)",
+      kpiCtrHint: "نقرات أمازون ÷ الزيارات",
+      kpiViewsSearches: "المشاهدات والبحث",
+      chartTitle: "نشاط آخر 14 يوماً",
+      legendVisits: "زيارات",
+      legendClicks: "نقرات أمازون",
+      topProductsTitle: "أكثر المنتجات نقراً ومشاهدة",
+      topSearchesTitle: "كلمات البحث في التطبيق",
+      topSearchesSub: "الكلمات ذات 0 نتائج هي فرص ذهبية لإضافة منتجات جديدة مطلوبة.",
+      devicesTitle: "الأجهزة واللغات",
+
+      productsTitle: "إدارة المنتجات والعروض",
+      productsSub: "عدّل الأسعار أو أضف منتجات جديدة من رابط Amazon.sa مباشرة.",
+      syncCatalogBtn: "نشر الكتالوج للسحابة",
+      addProductBtn: "+ إضافة منتج جديد",
+      prodSearchPh: "ابحث بالاسم أو رمز ASIN...",
+      filterAll: "كل الحالات",
+      filterDeals: "العروض فقط",
+      filterFeatured: "المميزة فقط",
+      filterHidden: "المخفية فقط",
+
+      suggestionsTitle: "اقتراحات الزوار",
+      suggestionsSub: "حوّل أي طلب من الزوار مباشرة إلى منتج جديد في الكتالوج.",
+      subscribersTitle: "المشتركون في النشرة",
+      copyEmailsBtn: "نسخ الإيميلات",
+      exportCsvBtn: "تصدير CSV",
+
+      settingsTitle: "إعدادات التطبيق والربط السحابي",
+      settingsSub: "تحكم في كود الأفلييت، شريط الإعلانات المباشر، واتصال Google Firebase.",
+      storeSettingsTitle: "إعدادات المتجر والشريط الإعلاني",
+      affiliateTagLabel: "كود شركاء أمازون (Affiliate Tag)",
+      contactEmailLabel: "بريد التواصل الظاهر",
+      announcementToggleLabel: "تفعيل شريط الإعلانات أعلى التطبيق",
+      announcementArLabel: "نص الإعلان (عربي)",
+      announcementEnLabel: "نص الإعلان (إنجليزي)",
+      saveSettingsBtn: "حفظ ونشر الإعدادات",
+      firebaseManageTitle: "إدارة ربط Firebase والنسخ الاحتياطي",
+      exportCatalogJsBtn: "تصدير نسخة احتياطية (JSON)",
+      changeFirebaseBtn: "ربط / تغيير مشروع Firebase",
+      resetDemoBtn: "مسح تعديلات المعاينة المحلية",
+
+      editorAddTitle: "إضافة منتج جديد",
+      editorEditTitle: "تعديل المنتج",
+      asinExtractorLabel: "رابط Amazon.sa أو رمز ASIN (يستخرج الكود تلقائياً)",
+      extractBtn: "استخراج",
+      titleArLabel: "اسم المنتج (عربي) *",
+      titleEnLabel: "اسم المنتج (إنجليزي - اختياري)",
+      categoryLabel: "الفئة",
+      priceLabel: "السعر الحالي (ر.س) *",
+      oldPriceLabel: "السعر السابق (اختياري)",
+      ratingLabel: "التقييم (من 5)",
+      reviewsLabel: "عدد المراجعات",
+      slugLabel: "معرّف المنتج (Slug)",
+      imageUrlLabel: "رابط الصورة",
+      descArLabel: "وصف مختصر (عربي)",
+      descEnLabel: "وصف مختصر (إنجليزي)",
+      highlightsArLabel: "أبرز المميزات (سطر لكل نقطة - عربي)",
+      flagDeal: "عرض مخفّض (Deal)",
+      flagFeatured: "مميز في الرئيسية",
+      flagHidden: "إخفاء مؤقت",
+      saveProductBtn: "حفظ ونشر المنتج",
+      cancelBtn: "إلغاء",
+
+      edit: "تعديل",
+      toggleDeal: "تبديل العرض",
+      hide: "إخفاء",
+      show: "إظهار",
+      delete: "حذف",
+      markReviewed: "تمت المراجعة",
+      convertToProduct: "+ تحويل إلى منتج",
+      addOppProduct: "+ أضف منتجاً",
+      foundResults: (n) => `${n} نتائج`,
+      zeroResults: "0 نتائج — فرصة!",
+      noEvents: "لا توجد بيانات تحليلات في هذه الفترة بعد. تصفّح التطبيق ثم اضغط «تحديث».",
+      noSearches: "لم تُسجّل عمليات بحث بعد.",
+      noSuggestions: "لا توجد اقتراحات من الزوار بعد.",
+      noSubscribers: "لا يوجد مشتركون مسجلون بعد.",
+      noMatchingProds: "لا توجد منتجات مطابقة للفلتر الحالي.",
+      toastCopied: "تم النسخ بنجاح",
+      toastSaved: "تم الحفظ بنجاح",
+      toastDeleted: "تم الحذف",
+      toastSynced: "تم نشر الكتالوج وتحديث التطبيق فوراً",
+      currency: "ر.س"
+    },
+
+    en: {
+      pageTitle: "Admin & Analytics | Souq Mix",
+      brandTitle: "Souq Mix",
+      brandSub: "Admin & Analytics Dashboard",
+      brandSubFirebase: (pid) => `Firebase Live · ${pid}`,
+      brandSubLocalApi: "Local Node Server · Live Preview",
+      brandSubPreview: "Local Browser Preview Mode",
+      langBtn: "العربية",
+      logoutBtn: "Sign out",
+      openStoreTitle: "Open storefront",
+
+      tabAnalytics: "Analytics",
+      tabProducts: "Products",
+      tabSuggestions: "Suggestions",
+      tabSubscribers: "Subscribers",
+      tabSettings: "Settings",
+
+      setupEyebrow: "Option 2 · Google Firebase",
+      setupTitle: "Connect Souq Mix Admin to Google Firebase",
+      setupSub: "One quick 3-minute setup unlocks email/password admin login, instant catalog sync for all users, and real-time analytics on your phone — free.",
+      setupStepsTitle: "Quick Setup Steps (Free)",
+      step1Title: "Create a Firebase project",
+      step1Desc: "Open console.firebase.google.com, click Add project, add a Web App </>, and copy firebaseConfig.",
+      step2Title: "Enable Email/Password Auth",
+      step2Desc: "Go to Authentication → Get started → Sign-in method and enable Email/Password.",
+      step3Title: "Create Firestore & paste security rules",
+      step3Desc: "Open Firestore Database → Create database, then paste the rules below under the Rules tab and click Publish.",
+      adminEmailLabel: "Authorized Admin Email",
+      rulesPreviewLabel: "Strict Firestore Security Rules (Admin-only writes/reads)",
+      copyRulesBtn: "Copy Rules",
+      pasteConfigTitle: "Paste your firebaseConfig here",
+      pasteConfigSub: "Accepts either raw JS from Firebase Console (const firebaseConfig = ...) or JSON.",
+      saveConfigBtn: "Save & Activate Cloud Sync",
+      copyConfigFileBtn: "Copy ready firebase-config.js snippet",
+      previewTitle: "Want to preview before creating Firebase?",
+      previewDesc: "Enter instant preview mode to explore analytics, test ASIN extraction, and manage products.",
+      enterPreviewBtn: "Enter Instant Preview Mode",
+
+      authEyebrow: "Admin Sign-in · Firebase Auth",
+      loginHeading: "Sign in to Admin Dashboard",
+      registerHeading: "Create Admin Account (First Time)",
+      loginBtn: "Sign in",
+      registerBtn: "Create admin account",
+      switchToRegister: "First time? Create admin account",
+      switchToLogin: "Already have an account? Sign in",
+      forgotPasswordBtn: "Forgot password?",
+      editFirebaseConfigBtn: "Edit Firebase settings",
+      authEmailLabel: "Email address",
+      authPasswordLabel: "Password",
+
+      analyticsTitle: "Live Analytics Dashboard",
+      analyticsSub: "Track visits, Amazon.sa click conversions, and visitor search queries.",
+      range14: "Last 14 days",
+      range1: "Today",
+      range30: "30 days",
+      rangeAll: "All time",
+      refreshBtn: "Refresh",
+      kpiVisits: "Total Visits",
+      kpiVisitsHint: "Recorded browsing sessions",
+      kpiClicks: "Amazon Clicks",
+      kpiClicksHint: "Outbound Amazon.sa clicks",
+      kpiCtr: "Conversion (CTR)",
+      kpiCtrHint: "Amazon clicks ÷ Visits",
+      kpiViewsSearches: "Views & Searches",
+      chartTitle: "Last 14 Days Activity",
+      legendVisits: "Visits",
+      legendClicks: "Amazon Clicks",
+      topProductsTitle: "Top Products by Clicks & Views",
+      topSearchesTitle: "Top Search Queries",
+      topSearchesSub: "Zero-result queries highlight high-demand products to add next.",
+      devicesTitle: "Devices & Languages",
+
+      productsTitle: "Products & Deals",
+      productsSub: "Update prices or add new items directly from an Amazon.sa link.",
+      syncCatalogBtn: "Publish Catalog to Cloud",
+      addProductBtn: "+ Add Product",
+      prodSearchPh: "Search by name or ASIN...",
+      filterAll: "All statuses",
+      filterDeals: "Deals only",
+      filterFeatured: "Featured only",
+      filterHidden: "Hidden only",
+
+      suggestionsTitle: "Visitor Suggestions",
+      suggestionsSub: "Convert any visitor request straight into a catalog product.",
+      subscribersTitle: "Newsletter Subscribers",
+      copyEmailsBtn: "Copy Emails",
+      exportCsvBtn: "Export CSV",
+
+      settingsTitle: "Store Settings & Cloud Connection",
+      settingsSub: "Manage affiliate tag, live announcement bar, and Google Firebase.",
+      storeSettingsTitle: "Store & Announcement Settings",
+      affiliateTagLabel: "Amazon Affiliate Tag",
+      contactEmailLabel: "Public Contact Email",
+      announcementToggleLabel: "Enable top announcement bar",
+      announcementArLabel: "Announcement text (Arabic)",
+      announcementEnLabel: "Announcement text (English)",
+      saveSettingsBtn: "Save & Publish Settings",
+      firebaseManageTitle: "Firebase Connection & Backup",
+      exportCatalogJsBtn: "Export Backup (JSON)",
+      changeFirebaseBtn: "Connect / Change Firebase Project",
+      resetDemoBtn: "Clear local preview changes",
+
+      editorAddTitle: "Add New Product",
+      editorEditTitle: "Edit Product",
+      asinExtractorLabel: "Amazon.sa URL or ASIN (auto-extracts ASIN)",
+      extractBtn: "Extract",
+      titleArLabel: "Title (Arabic) *",
+      titleEnLabel: "Title (English - optional)",
+      categoryLabel: "Category",
+      priceLabel: "Current Price (SAR) *",
+      oldPriceLabel: "Previous Price (optional)",
+      ratingLabel: "Rating (1–5)",
+      reviewsLabel: "Reviews Count",
+      slugLabel: "Product ID (Slug)",
+      imageUrlLabel: "Image URL",
+      descArLabel: "Short Description (Arabic)",
+      descEnLabel: "Short Description (English)",
+      highlightsArLabel: "Highlights (one per line - Arabic)",
+      flagDeal: "Deal / Discounted",
+      flagFeatured: "Featured on Home",
+      flagHidden: "Temporarily Hidden",
+      saveProductBtn: "Save & Publish Product",
+      cancelBtn: "Cancel",
+
+      edit: "Edit",
+      toggleDeal: "Toggle Deal",
+      hide: "Hide",
+      show: "Show",
+      delete: "Delete",
+      markReviewed: "Mark Reviewed",
+      convertToProduct: "+ Turn into Product",
+      addOppProduct: "+ Add Product",
+      foundResults: (n) => `${n} results`,
+      zeroResults: "0 results — Gap!",
+      noEvents: "No analytics events recorded in this period yet. Browse the app and hit Refresh.",
+      noSearches: "No search queries logged yet.",
+      noSuggestions: "No visitor suggestions yet.",
+      noSubscribers: "No newsletter subscribers yet.",
+      noMatchingProds: "No products match your filter.",
+      toastCopied: "Copied!",
+      toastSaved: "Saved successfully",
+      toastDeleted: "Deleted",
+      toastSynced: "Catalog published live",
+      currency: "SAR"
+    }
+  };
+
+  function readJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function writeJson(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
+  function esc(str) {
+    return String(str ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+  }
+
+  function clone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function getRiyadhDay(dateObj) {
+    try {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Riyadh",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).format(dateObj);
+    } catch {
+      return dateObj.toISOString().slice(0, 10);
+    }
+  }
+
+  function isGitHubPages() {
+    return window.location.hostname.toLowerCase().endsWith("github.io");
+  }
+
+  function isNodeApiEligible() {
+    return window.location.protocol.startsWith("http") && !isGitHubPages();
+  }
+
+  function extractAsin(input) {
+    const raw = String(input || "").trim();
+    if (/^[A-Z0-9]{10}$/i.test(raw)) return raw.toUpperCase();
+    const patterns = [
+      /\/dp\/([A-Z0-9]{10})(?:[/?#]|$)/i,
+      /\/gp\/product\/([A-Z0-9]{10})(?:[/?#]|$)/i,
+      /\/product\/([A-Z0-9]{10})(?:[/?#]|$)/i,
+      /[?&]asin=([A-Z0-9]{10})(?:[&#]|$)/i
+    ];
+    for (const re of patterns) {
+      const m = raw.match(re);
+      if (m && m[1]) return m[1].toUpperCase();
+    }
+    return "";
+  }
+
+  function slugify(text, fallbackAsin) {
+    const ascii = String(text || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 40);
+    return ascii || `item-${String(fallbackAsin || Date.now()).toLowerCase()}`;
+  }
+
+  function formatMoney(val) {
+    const num = Number(val || 0);
+    return `${num.toLocaleString("en-US", { maximumFractionDigits: 2 })} ${t("currency")}`;
+  }
+
+  function formatDate(iso) {
+    if (!iso) return "";
+    try {
+      return new Intl.DateTimeFormat(state.lang === "ar" ? "ar-SA" : "en-US", {
+        dateStyle: "medium",
+        timeStyle: "short"
+      }).format(new Date(iso));
+    } catch {
+      return String(iso).slice(0, 16);
+    }
+  }
+
+  const state = {
+    lang: readJson(KEYS.lang, "ar") === "en" ? "en" : "ar",
+    theme: readJson(KEYS.theme, "light") === "dark" ? "dark" : "light",
+    mode: "setup", // "setup" | "firebase" | "local-api" | "browser-preview"
+    authMode: "login", // "login" | "register"
+    tab: "analytics",
+    rangeDays: "14",
+    firebaseCtx: null, // { app, auth, db, authMod, fsMod, cfg, user }
+    config: clone(BASE_DATA.config),
+    products: clone(BASE_DATA.products),
+    events: [],
+    suggestions: [],
+    subscribers: [],
+    pendingSuggestionId: null
+  };
+
+  let toastTimer = null;
+
+  function t(key) {
+    return AI18N[state.lang][key];
+  }
+
+  function toast(msg) {
+    const el = document.getElementById("adminToast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("is-visible"), 2600);
+  }
+
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    toast(t("toastCopied"));
+  }
+
+  function translateFirebaseError(err) {
+    const code = String(err?.code || "");
+    const isAr = state.lang === "ar";
+    const map = {
+      "auth/invalid-credential": isAr ? "البريد الإلكتروني أو كلمة المرور غير صحيحة." : "Invalid email or password.",
+      "auth/wrong-password": isAr ? "كلمة المرور غير صحيحة." : "Incorrect password.",
+      "auth/user-not-found": isAr ? "لا يوجد حساب مسجّل بهذا البريد. استخدم «إنشاء حساب الأدمن لأول مرة»." : "Account not found. Switch to Create Admin Account first.",
+      "auth/email-already-in-use": isAr ? "هذا البريد مسجّل مسبقاً، اختر «تسجيل الدخول»." : "Email already exists. Switch to Sign in.",
+      "auth/weak-password": isAr ? "كلمة المرور ضعيفة، يجب أن تكون 6 أحرف على الأقل." : "Password must be at least 6 characters.",
+      "auth/invalid-email": isAr ? "صيغة البريد الإلكتروني غير صحيحة." : "Invalid email format.",
+      "auth/operation-not-allowed": isAr ? "يرجى تفعيل Email/Password من Firebase Authentication → Sign-in method." : "Enable Email/Password in Firebase Authentication first.",
+      "auth/too-many-requests": isAr ? "محاولات كثيرة متتالية، انتظر قليلاً ثم أعد المحاولة." : "Too many attempts. Please wait and try again.",
+      "auth/network-request-failed": isAr ? "تعذّر الاتصال بخوادم Firebase، تحقق من الإنترنت." : "Network error connecting to Firebase.",
+      "permission-denied": isAr ? "تم رفض الصلاحية — تأكد من لصق قواعد Firestore ومطابقة بريد الأدمن." : "Permission denied — verify Firestore rules match your admin email."
+    };
+    return map[code] || (err?.message ? String(err.message) : isAr ? "حدث خطأ غير متوقع." : "Unexpected error.");
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    const isDark = state.theme === "dark";
+    const moon = document.getElementById("adminMoonIcon");
+    const sun = document.getElementById("adminSunIcon");
+    if (moon) moon.toggleAttribute("hidden", isDark);
+    if (sun) sun.toggleAttribute("hidden", !isDark);
+  }
+
+  function applyLocale() {
+    const dict = AI18N[state.lang];
+    document.documentElement.lang = state.lang;
+    document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+    document.title = dict.pageTitle;
+
+    document.querySelectorAll("[data-ai18n]").forEach((el) => {
+      const k = el.getAttribute("data-ai18n");
+      if (typeof dict[k] === "string") el.textContent = dict[k];
+    });
+    document.querySelectorAll("[data-ai18n-placeholder]").forEach((el) => {
+      const k = el.getAttribute("data-ai18n-placeholder");
+      if (typeof dict[k] === "string") el.setAttribute("placeholder", dict[k]);
+    });
+    document.querySelectorAll("[data-ai18n-title]").forEach((el) => {
+      const k = el.getAttribute("data-ai18n-title");
+      if (typeof dict[k] === "string") el.setAttribute("title", dict[k]);
+    });
+    const langBtn = document.getElementById("adminLangBtn");
+    if (langBtn) langBtn.textContent = dict.langBtn;
+
+    populateCategorySelects();
+    updateAuthTexts();
+    updateModeBanner();
+    applyTheme();
+  }
+
+  function populateCategorySelects() {
+    const filterSel = document.getElementById("adminProdCat");
+    if (filterSel) {
+      const prev = filterSel.value || "all";
+      filterSel.innerHTML = [
+        `<option value="all">${state.lang === "ar" ? "كل الفئات" : "All categories"}</option>`,
+        ...CATEGORIES.map((c) => `<option value="${esc(c.id)}">${esc(c[state.lang])}</option>`)
+      ].join("");
+      filterSel.value = prev;
+    }
+
+    const editSel = document.getElementById("editCategory");
+    if (editSel) {
+      const prev = editSel.value || "tech";
+      editSel.innerHTML = CATEGORIES.map(
+        (c) => `<option value="${esc(c.id)}">${esc(c[state.lang])}</option>`
+      ).join("");
+      editSel.value = prev;
+    }
+  }
+
+  function updateRulesPreview() {
+    const email = document.getElementById("setupAdminEmail")?.value || "mohammad776@gmail.com";
+    const pre = document.getElementById("firestoreRulesPreview");
+    if (pre && window.buildSouqmixFirestoreRules) {
+      pre.textContent = window.buildSouqmixFirestoreRules(email);
+    }
+  }
+
+  function updateModeBanner() {
+    const banner = document.getElementById("adminModeBanner");
+    const sub = document.getElementById("adminStatusSubtitle");
+    const connInfo = document.getElementById("activeConnectionInfo");
+    const cfg = window.getSouqmixFirebaseConfig?.() || {};
+
+    if (state.mode === "firebase") {
+      if (banner) banner.hidden = true;
+      if (sub) sub.textContent = t("brandSubFirebase")(cfg.projectId);
+      if (connInfo) {
+        connInfo.textContent =
+          state.lang === "ar"
+            ? `متصل حالياً بمشروع Firebase: ${cfg.projectId} · الأدمن: ${state.firebaseCtx?.user?.email || cfg.adminEmail}`
+            : `Connected to Firebase: ${cfg.projectId} · Admin: ${state.firebaseCtx?.user?.email || cfg.adminEmail}`;
+      }
+    } else if (state.mode === "local-api") {
+      if (banner) {
+        banner.hidden = false;
+        banner.innerHTML =
+          state.lang === "ar"
+            ? `وضع المعاينة على الخادم المحلي (Node API) — <button type="button" id="bannerOpenSetupBtn">اربط Google Firebase للتفعيل السحابي لجميع الزوار</button>`
+            : `Local Node API Preview Mode — <button type="button" id="bannerOpenSetupBtn">Connect Google Firebase for global cloud sync</button>`;
+        document.getElementById("bannerOpenSetupBtn")?.addEventListener("click", showSetupGate);
+      }
+      if (sub) sub.textContent = t("brandSubLocalApi");
+      if (connInfo) {
+        connInfo.textContent =
+          state.lang === "ar"
+            ? "يعمل حالياً على خادم Node المحلي (/api/admin/*). اربط Firebase للعمل على الإنترنت 24/7."
+            : "Running on local Node API (/api/admin/*). Connect Firebase for live 24/7 cloud sync.";
+      }
+    } else if (state.mode === "browser-preview") {
+      if (banner) {
+        banner.hidden = false;
+        banner.innerHTML =
+          state.lang === "ar"
+            ? `وضع المعاينة المحلية (تُحفظ التعديلات في هذا المتصفح فقط) — <button type="button" id="bannerOpenSetupBtn">اربط Google Firebase للنشر لجميع الزوار</button>`
+            : `Local Browser Preview (changes stay on this device) — <button type="button" id="bannerOpenSetupBtn">Connect Google Firebase to publish globally</button>`;
+        document.getElementById("bannerOpenSetupBtn")?.addEventListener("click", showSetupGate);
+      }
+      if (sub) sub.textContent = t("brandSubPreview");
+      if (connInfo) {
+        connInfo.textContent =
+          state.lang === "ar"
+            ? "وضع معاينة على المتصفح فقط (localStorage). اربط مشروع Firebase لإدارة كل الزوار من جوالك."
+            : "Browser-only preview (localStorage). Connect Firebase to manage all live visitors.";
+      }
+    } else {
+      if (banner) banner.hidden = true;
+      if (sub) sub.textContent = t("brandSub");
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     Gate Switching
+     -------------------------------------------------------------------------- */
+  function showSetupGate() {
+    state.mode = "setup";
+    document.getElementById("gateSetup").hidden = false;
+    document.getElementById("gateAuth").hidden = true;
+    document.getElementById("adminWorkspace").hidden = true;
+    document.getElementById("adminDesktopTabs").hidden = true;
+    document.getElementById("adminBottomNav").hidden = true;
+    document.getElementById("adminLogoutBtn").hidden = true;
+    updateRulesPreview();
+    updateModeBanner();
+  }
+
+  function showAuthGate() {
+    document.getElementById("gateSetup").hidden = true;
+    document.getElementById("gateAuth").hidden = false;
+    document.getElementById("adminWorkspace").hidden = true;
+    document.getElementById("adminDesktopTabs").hidden = true;
+    document.getElementById("adminBottomNav").hidden = true;
+    document.getElementById("adminLogoutBtn").hidden = true;
+
+    const cfg = window.getSouqmixFirebaseConfig?.() || {};
+    const badge = document.getElementById("authProjectBadge");
+    if (badge) badge.textContent = cfg.projectId || "";
+    const emailInput = document.getElementById("authEmail");
+    if (emailInput && !emailInput.value) emailInput.value = cfg.adminEmail || "mohammad776@gmail.com";
+    updateAuthTexts();
+  }
+
+  function showWorkspace() {
+    document.getElementById("gateSetup").hidden = true;
+    document.getElementById("gateAuth").hidden = true;
+    document.getElementById("adminWorkspace").hidden = false;
+    document.getElementById("adminDesktopTabs").hidden = false;
+    document.getElementById("adminBottomNav").hidden = false;
+    document.getElementById("adminLogoutBtn").hidden = false;
+    updateModeBanner();
+    switchAdminTab(state.tab);
+  }
+
+  function updateAuthTexts() {
+    const isReg = state.authMode === "register";
+    const h = document.getElementById("authHeading");
+    const submit = document.getElementById("authSubmitBtn");
+    const sw = document.getElementById("toggleAuthModeBtn");
+    if (h) h.textContent = isReg ? t("registerHeading") : t("loginHeading");
+    if (submit) submit.textContent = isReg ? t("registerBtn") : t("loginBtn");
+    if (sw) sw.textContent = isReg ? t("switchToLogin") : t("switchToRegister");
+  }
+
+  function switchAdminTab(tab) {
+    state.tab = tab;
+    document.querySelectorAll(".admin-view").forEach((el) => {
+      el.classList.toggle("is-active", el.getAttribute("data-aview") === tab);
+    });
+    document.querySelectorAll("[data-admin-tab]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.getAttribute("data-admin-tab") === tab);
+    });
+    renderAll();
+  }
+
+  /* --------------------------------------------------------------------------
+     Firebase SDK Initialization
+     -------------------------------------------------------------------------- */
+  async function initFirebaseSdk() {
+    const cfg = window.getSouqmixFirebaseConfig?.();
+    if (!cfg || !cfg.apiKey || !cfg.projectId) return null;
+
+    const appMod = await import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK}/firebase-app.js`);
+    const authMod = await import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK}/firebase-auth.js`);
+    const fsMod = await import(`https://www.gstatic.com/firebasejs/${FIREBASE_SDK}/firebase-firestore.js`);
+
+    const existing = appMod.getApps().find((a) => a.name === "souqmix-admin");
+    const app = existing || appMod.initializeApp(cfg, "souqmix-admin");
+    const auth = authMod.getAuth(app);
+    const db = fsMod.getFirestore(app);
+
+    state.firebaseCtx = { app, auth, db, authMod, fsMod, cfg, user: auth.currentUser || null };
+    return state.firebaseCtx;
+  }
+
+  /* --------------------------------------------------------------------------
+     Data Loading & Saving Adapters
+     -------------------------------------------------------------------------- */
+  async function loadAllData() {
+    if (state.mode === "firebase" && state.firebaseCtx) {
+      const { db, fsMod } = state.firebaseCtx;
+      try {
+        const catSnap = await fsMod.getDoc(fsMod.doc(db, "souqmix", "catalog"));
+        if (catSnap.exists()) {
+          const data = catSnap.data();
+          if (data.config) state.config = { ...clone(BASE_DATA.config), ...data.config };
+          if (Array.isArray(data.products) && data.products.length) state.products = data.products;
+          writeJson(KEYS.catalogCache, {
+            config: state.config,
+            products: state.products,
+            updatedAt: data.updatedAt || new Date().toISOString()
+          });
+        } else {
+          // Not seeded yet; keep defaults ready for one-click publish
+          state.config = clone(BASE_DATA.config);
+          state.products = clone(BASE_DATA.products);
+        }
+
+        const evSnap = await fsMod.getDocs(
+          fsMod.query(fsMod.collection(db, "analytics_events"), fsMod.orderBy("createdAt", "desc"), fsMod.limit(1000))
+        );
+        state.events = evSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+
+        const sugSnap = await fsMod.getDocs(
+          fsMod.query(fsMod.collection(db, "suggestions"), fsMod.orderBy("createdAt", "desc"), fsMod.limit(300))
+        );
+        state.suggestions = sugSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+
+        const subSnap = await fsMod.getDocs(
+          fsMod.query(fsMod.collection(db, "subscribers"), fsMod.orderBy("createdAt", "desc"), fsMod.limit(500))
+        );
+        state.subscribers = subSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      } catch (err) {
+        toast(translateFirebaseError(err));
+      }
+      renderAll();
+      return;
+    }
+
+    if (state.mode === "local-api") {
+      try {
+        const res = await fetch("api/admin/overview", { cache: "no-cache" });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.config) state.config = { ...clone(BASE_DATA.config), ...data.config };
+          if (Array.isArray(data.products)) state.products = data.products;
+          state.events = Array.isArray(data.events) ? data.events : [];
+          state.suggestions = Array.isArray(data.suggestions) ? data.suggestions : [];
+          state.subscribers = Array.isArray(data.subscribers) ? data.subscribers : [];
+          renderAll();
+          return;
+        }
+      } catch {
+        // Fallback to browser preview
+      }
+      state.mode = "browser-preview";
+    }
+
+    // Browser preview mode (localStorage)
+    const cached = readJson(KEYS.catalogCache, null);
+    state.config = cached?.config ? { ...clone(BASE_DATA.config), ...cached.config } : clone(BASE_DATA.config);
+    state.products = Array.isArray(cached?.products) && cached.products.length ? cached.products : clone(BASE_DATA.products);
+    state.events = readJson(KEYS.localEvents, []);
+    state.suggestions = readJson(KEYS.offlineSuggest, []).map((s, idx) => ({
+      id: s.id || `local-sug-${idx}`,
+      status: s.status || "new",
+      createdAt: s.savedAt || s.createdAt || new Date().toISOString(),
+      ...s
+    }));
+    state.subscribers = readJson(KEYS.offlineNews, []).map((s, idx) => ({
+      id: s.id || `local-sub-${idx}`,
+      createdAt: s.savedAt || s.createdAt || new Date().toISOString(),
+      ...s
+    }));
+    renderAll();
+  }
+
+  async function persistCatalog(showToast = true) {
+    const payload = {
+      config: state.config,
+      products: state.products,
+      updatedAt: new Date().toISOString()
+    };
+
+    writeJson(KEYS.catalogCache, payload);
+
+    if (state.mode === "firebase" && state.firebaseCtx) {
+      try {
+        const { db, fsMod } = state.firebaseCtx;
+        await fsMod.setDoc(fsMod.doc(db, "souqmix", "catalog"), payload);
+        if (showToast) toast(t("toastSynced"));
+        return true;
+      } catch (err) {
+        toast(translateFirebaseError(err));
+        return false;
+      }
+    }
+
+    if (state.mode === "local-api") {
+      try {
+        const res = await fetch("api/admin/catalog", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("Save failed");
+        if (showToast) toast(t("toastSynced"));
+        return true;
+      } catch (err) {
+        toast(String(err.message || err));
+        return false;
+      }
+    }
+
+    if (showToast) toast(t("toastSaved"));
+    return true;
+  }
+
+  /* --------------------------------------------------------------------------
+     Rendering: Badges, Analytics, Products, Suggestions, Subscribers, Settings
+     -------------------------------------------------------------------------- */
+  function updateNavBadges() {
+    const prodBadge = document.getElementById("navProductsCount");
+    const sugBadge = document.getElementById("navSuggestionsCount");
+    const mobSugBadge = document.getElementById("mobileSuggestionsCount");
+    const subBadge = document.getElementById("navSubscribersCount");
+
+    const openSugs = state.suggestions.filter((s) => s.status !== "reviewed" && s.status !== "added").length;
+
+    if (prodBadge) prodBadge.textContent = String(state.products.length);
+    if (sugBadge) {
+      sugBadge.textContent = String(openSugs);
+      sugBadge.classList.toggle("is-zero", openSugs === 0);
+    }
+    if (mobSugBadge) {
+      mobSugBadge.textContent = String(openSugs);
+      mobSugBadge.classList.toggle("is-zero", openSugs === 0);
+    }
+    if (subBadge) {
+      subBadge.textContent = String(state.subscribers.length);
+      subBadge.classList.toggle("is-zero", state.subscribers.length === 0);
+    }
+  }
+
+  function filterEventsByRange(events) {
+    if (state.rangeDays === "all") return events;
+    const days = Number(state.rangeDays) || 14;
+    const cutoff = new Date();
+    cutoff.setHours(0, 0, 0, 0);
+    cutoff.setDate(cutoff.getDate() - (days - 1));
+    const cutoffDay = getRiyadhDay(cutoff);
+    return events.filter((ev) => {
+      const evDay = ev.day || (ev.createdAt ? String(ev.createdAt).slice(0, 10) : "");
+      return evDay >= cutoffDay;
+    });
+  }
+
+  function renderAnalytics() {
+    const events = filterEventsByRange(state.events);
+    let visits = 0;
+    let clicks = 0;
+    let views = 0;
+    let searches = 0;
+
+    const prodStats = new Map();
+    const searchStats = new Map();
+    const deviceStats = { iOS: 0, Android: 0, Desktop: 0 };
+    const langStats = { ar: 0, en: 0 };
+    const dayStats = new Map();
+
+    events.forEach((ev) => {
+      const d = ev.day || (ev.createdAt ? String(ev.createdAt).slice(0, 10) : "");
+      if (d) {
+        if (!dayStats.has(d)) dayStats.set(d, { visits: 0, clicks: 0 });
+      }
+      if (ev.device && deviceStats[ev.device] !== undefined) deviceStats[ev.device]++;
+      if (ev.lang === "en") langStats.en++;
+      else langStats.ar++;
+
+      if (ev.type === "visit") {
+        visits++;
+        if (d) dayStats.get(d).visits++;
+      } else if (ev.type === "amazon_click") {
+        clicks++;
+        if (d) dayStats.get(d).clicks++;
+      } else if (ev.type === "product_view") {
+        views++;
+      } else if (ev.type === "search") {
+        searches++;
+        const q = String(ev.query || "").trim().toLowerCase();
+        if (q) {
+          const prev = searchStats.get(q) || { query: ev.query.trim(), count: 0, lastResults: 0 };
+          prev.count++;
+          prev.lastResults = typeof ev.resultsCount === "number" ? ev.resultsCount : prev.lastResults;
+          searchStats.set(q, prev);
+        }
+      }
+
+      if (ev.productId) {
+        const prev = prodStats.get(ev.productId) || {
+          id: ev.productId,
+          title: ev.title || ev.productId,
+          views: 0,
+          clicks: 0,
+          favorites: 0
+        };
+        if (ev.type === "product_view") prev.views++;
+        if (ev.type === "amazon_click") prev.clicks++;
+        if (ev.type === "favorite") prev.favorites++;
+        prodStats.set(ev.productId, prev);
+      }
+    });
+
+    const ctr = visits > 0 ? Math.round((clicks / visits) * 100) : clicks > 0 ? 100 : 0;
+
+    document.getElementById("kpiVisits").textContent = visits.toLocaleString("en-US");
+    document.getElementById("kpiClicks").textContent = clicks.toLocaleString("en-US");
+    document.getElementById("kpiCtr").textContent = `${ctr}%`;
+    document.getElementById("kpiViews").textContent = views.toLocaleString("en-US");
+    document.getElementById("kpiSearchesHint").textContent =
+      state.lang === "ar" ? `${searches} عملية بحث` : `${searches} searches`;
+
+    // 14-day chart
+    const chartEl = document.getElementById("activityChart");
+    if (chartEl) {
+      const days = [];
+      for (let i = 13; i >= 0; i--) {
+        const dt = new Date();
+        dt.setDate(dt.getDate() - i);
+        const key = getRiyadhDay(dt);
+        const rec = dayStats.get(key) || { visits: 0, clicks: 0 };
+        days.push({ key, label: key.slice(5), visits: rec.visits, clicks: rec.clicks });
+      }
+      const maxVal = Math.max(1, ...days.flatMap((d) => [d.visits, d.clicks]));
+      chartEl.innerHTML = days
+        .map((d) => {
+          const vh = Math.max(d.visits ? 8 : 2, Math.round((d.visits / maxVal) * 100));
+          const ch = Math.max(d.clicks ? 8 : 2, Math.round((d.clicks / maxVal) * 100));
+          return `
+            <div class="chart-col" title="${esc(d.key)}: ${d.visits} / ${d.clicks}">
+              <div class="chart-bars">
+                <div class="chart-bar chart-bar--visits" style="height:${vh}%;"></div>
+                <div class="chart-bar chart-bar--clicks" style="height:${ch}%;"></div>
+              </div>
+              <span class="chart-day">${esc(d.label.slice(3))}</span>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    // Top products
+    const topProdEl = document.getElementById("topProductsList");
+    if (topProdEl) {
+      const ranked = Array.from(prodStats.values())
+        .sort((a, b) => b.clicks * 3 + b.views - (a.clicks * 3 + a.views))
+        .slice(0, 8);
+      if (!ranked.length) {
+        topProdEl.innerHTML = `<div class="admin-empty">${esc(t("noEvents"))}</div>`;
+      } else {
+        topProdEl.innerHTML = ranked
+          .map((row) => {
+            const p = state.products.find((item) => item.id === row.id);
+            const title = p?.title?.[state.lang] || p?.title?.ar || row.title;
+            const img = p?.image || FALLBACK_IMG;
+            const itemCtr = row.views > 0 ? Math.round((row.clicks / row.views) * 100) : row.clicks ? 100 : 0;
+            return `
+              <div class="ranked-row">
+                <img class="ranked-thumb" src="${esc(img)}" alt="" />
+                <div class="ranked-info">
+                  <div class="ranked-title">${esc(title)}</div>
+                  <div class="ranked-meta">${state.lang === "ar" ? `مشاهدات: ${row.views} · نقرات أمازون: ${row.clicks} · مفضلة: ${row.favorites}` : `Views: ${row.views} · Clicks: ${row.clicks} · Favs: ${row.favorites}`}</div>
+                </div>
+                <span class="status-pill ${row.clicks > 0 ? "status-pill--accent" : "status-pill--muted"}">${itemCtr}% CTR</span>
+              </div>
+            `;
+          })
+          .join("");
+      }
+    }
+
+    // Top searches
+    const topSearchEl = document.getElementById("topSearchesList");
+    if (topSearchEl) {
+      const ranked = Array.from(searchStats.values()).sort((a, b) => b.count - a.count).slice(0, 10);
+      if (!ranked.length) {
+        topSearchEl.innerHTML = `<div class="admin-empty">${esc(t("noSearches"))}</div>`;
+      } else {
+        topSearchEl.innerHTML = ranked
+          .map((s) => {
+            const isGap = s.lastResults === 0;
+            return `
+              <div class="ranked-row">
+                <div class="ranked-info">
+                  <div class="ranked-title">${esc(s.query)}</div>
+                  <div class="ranked-meta">${state.lang === "ar" ? `${s.count} مرات بحث` : `${s.count} searches`}</div>
+                </div>
+                <span class="status-pill ${isGap ? "status-pill--accent" : "status-pill--ok"}">${esc(isGap ? t("zeroResults") : t("foundResults")(s.lastResults))}</span>
+                ${isGap ? `<button type="button" class="mini-btn mini-btn--accent" data-add-from-query="${esc(s.query)}">${esc(t("addOppProduct"))}</button>` : ""}
+              </div>
+            `;
+          })
+          .join("");
+      }
+    }
+
+    // Devices & Languages
+    const barsEl = document.getElementById("devicesLangBars");
+    if (barsEl) {
+      const totalEv = Math.max(1, events.length);
+      const devRows = Object.entries(deviceStats)
+        .map(([label, cnt]) => {
+          const pct = Math.round((cnt / totalEv) * 100);
+          return `
+            <div class="bar-row">
+              <div class="bar-label-row"><span>${esc(label)}</span><span>${pct}% (${cnt})</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+            </div>
+          `;
+        })
+        .join("");
+
+      const langRows = [
+        [state.lang === "ar" ? "العربية" : "Arabic", langStats.ar],
+        [state.lang === "ar" ? "الإنجليزية" : "English", langStats.en]
+      ]
+        .map(([label, cnt]) => {
+          const pct = Math.round((cnt / totalEv) * 100);
+          return `
+            <div class="bar-row">
+              <div class="bar-label-row"><span>${esc(label)}</span><span>${pct}% (${cnt})</span></div>
+              <div class="bar-track"><div class="bar-fill bar-fill--ink" style="width:${pct}%;"></div></div>
+            </div>
+          `;
+        })
+        .join("");
+
+      barsEl.innerHTML = `<div>${devRows}</div><div>${langRows}</div>`;
+    }
+  }
+
+  function renderProducts() {
+    const q = (document.getElementById("adminProdSearch")?.value || "").trim().toLowerCase();
+    const cat = document.getElementById("adminProdCat")?.value || "all";
+    const filter = document.getElementById("adminProdFilter")?.value || "all";
+
+    const list = state.products.filter((p) => {
+      if (cat !== "all" && p.category !== cat) return false;
+      if (filter === "deals" && !p.deal) return false;
+      if (filter === "featured" && !p.featured) return false;
+      if (filter === "hidden" && !p.hidden) return false;
+      if (q) {
+        const hay = `${p.title?.ar || ""} ${p.title?.en || ""} ${p.asin || ""} ${p.id || ""}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const el = document.getElementById("adminProductsList");
+    if (!el) return;
+    if (!list.length) {
+      el.innerHTML = `<div class="admin-empty" style="grid-column:1/-1;">${esc(t("noMatchingProds"))}</div>`;
+      return;
+    }
+
+    el.innerHTML = list
+      .map((p) => {
+        const catObj = CATEGORIES.find((c) => c.id === p.category);
+        const disc =
+          p.originalPrice && p.originalPrice > p.price
+            ? Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100)
+            : 0;
+        return `
+          <article class="admin-prod-card ${p.hidden ? "is-hidden" : ""}">
+            <div class="admin-prod-top">
+              <img class="admin-prod-thumb" src="${esc(p.image || FALLBACK_IMG)}" alt="" />
+              <div class="admin-prod-info">
+                <h3 class="admin-prod-title">${esc(p.title?.[state.lang] || p.title?.ar || p.id)}</h3>
+                <div class="admin-prod-meta">
+                  <strong>${formatMoney(p.price)}</strong>
+                  ${p.originalPrice ? `<span style="text-decoration:line-through;">${formatMoney(p.originalPrice)}</span>` : ""}
+                  ${disc > 0 ? `<span class="status-pill status-pill--accent">-${disc}%</span>` : ""}
+                  <span class="status-pill status-pill--muted">${esc(catObj?.[state.lang] || p.category)}</span>
+                  <code dir="ltr" style="font-size:0.72rem;">${esc(p.asin)}</code>
+                  ${p.hidden ? `<span class="status-pill status-pill--muted">${esc(t("hide"))}</span>` : ""}
+                </div>
+              </div>
+            </div>
+            <div class="admin-prod-actions">
+              <button type="button" class="mini-btn" data-edit-prod="${esc(p.id)}">${esc(t("edit"))}</button>
+              <button type="button" class="mini-btn" data-toggle-deal="${esc(p.id)}">${esc(t("toggleDeal"))}</button>
+              <button type="button" class="mini-btn" data-toggle-hide="${esc(p.id)}">${esc(p.hidden ? t("show") : t("hide"))}</button>
+              <button type="button" class="mini-btn mini-btn--danger" data-delete-prod="${esc(p.id)}">${esc(t("delete"))}</button>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  function renderSuggestions() {
+    const el = document.getElementById("adminSuggestionsList");
+    if (!el) return;
+    if (!state.suggestions.length) {
+      el.innerHTML = `<div class="admin-empty">${esc(t("noSuggestions"))}</div>`;
+      return;
+    }
+
+    el.innerHTML = state.suggestions
+      .map(
+        (s) => `
+        <article class="lead-card">
+          <div class="lead-main">
+            <div class="lead-title">${esc(s.productQuery)}</div>
+            <div class="lead-meta">
+              ${s.email ? `<span dir="ltr">${esc(s.email)}</span> · ` : ""}
+              ${esc(formatDate(s.createdAt))} ·
+              <span class="status-pill ${s.status === "added" || s.status === "reviewed" ? "status-pill--ok" : "status-pill--accent"}">${esc(s.status || "new")}</span>
+            </div>
+          </div>
+          <div class="lead-actions">
+            <button type="button" class="mini-btn mini-btn--accent" data-convert-sug="${esc(s.id)}">${esc(t("convertToProduct"))}</button>
+            <button type="button" class="mini-btn" data-review-sug="${esc(s.id)}">${esc(t("markReviewed"))}</button>
+            <button type="button" class="mini-btn mini-btn--danger" data-delete-sug="${esc(s.id)}">${esc(t("delete"))}</button>
+          </div>
+        </article>
+      `
+      )
+      .join("");
+  }
+
+  function renderSubscribers() {
+    const sub = document.getElementById("subscribersCountSub");
+    if (sub) {
+      sub.textContent =
+        state.lang === "ar"
+          ? `إجمالي المشتركين: ${state.subscribers.length}`
+          : `Total subscribers: ${state.subscribers.length}`;
+    }
+
+    const el = document.getElementById("adminSubscribersList");
+    if (!el) return;
+    if (!state.subscribers.length) {
+      el.innerHTML = `<div class="admin-empty">${esc(t("noSubscribers"))}</div>`;
+      return;
+    }
+
+    el.innerHTML = state.subscribers
+      .map(
+        (s) => `
+        <article class="lead-card">
+          <div class="lead-main">
+            <div class="lead-title" dir="ltr">${esc(s.email)}</div>
+            <div class="lead-meta">${esc(s.lang === "en" ? "EN" : "AR")} · ${esc(formatDate(s.createdAt))}</div>
+          </div>
+          <div class="lead-actions">
+            <button type="button" class="mini-btn mini-btn--danger" data-delete-sub="${esc(s.id)}">${esc(t("delete"))}</button>
+          </div>
+        </article>
+      `
+      )
+      .join("");
+  }
+
+  function renderSettings() {
+    document.getElementById("cfgAffiliateTag").value = state.config.affiliateTag || "souqmix-21";
+    document.getElementById("cfgContactEmail").value = state.config.contactEmail || "";
+    document.getElementById("cfgAnnouncementEnabled").checked = Boolean(state.config.announcementEnabled);
+    document.getElementById("cfgAnnouncementAr").value = state.config.announcementText?.ar || "";
+    document.getElementById("cfgAnnouncementEn").value = state.config.announcementText?.en || "";
+    updateModeBanner();
+  }
+
+  function renderAll() {
+    updateNavBadges();
+    renderAnalytics();
+    renderProducts();
+    renderSuggestions();
+    renderSubscribers();
+    renderSettings();
+  }
+
+  /* --------------------------------------------------------------------------
+     Product Editor Modal Sheet
+     -------------------------------------------------------------------------- */
+  function openEditor(product = null, prefillQuery = "", suggestionId = null) {
+    state.pendingSuggestionId = suggestionId;
+    document.getElementById("editorTitle").textContent = product ? t("editorEditTitle") : t("editorAddTitle");
+    document.getElementById("editProdOriginalId").value = product ? product.id : "";
+
+    const amzVal = product ? product.asin : prefillQuery;
+    document.getElementById("editAmazonInput").value = amzVal || "";
+    document.getElementById("editTitleAr").value = product?.title?.ar || (!extractAsin(prefillQuery) ? prefillQuery : "");
+    document.getElementById("editTitleEn").value = product?.title?.en || "";
+    document.getElementById("editCategory").value = product?.category || "tech";
+    document.getElementById("editPrice").value = product?.price ?? "";
+    document.getElementById("editOriginalPrice").value = product?.originalPrice || "";
+    document.getElementById("editRating").value = product?.rating ?? 4.5;
+    document.getElementById("editReviews").value = product?.reviews ?? 100;
+    document.getElementById("editProdId").value = product?.id || "";
+    document.getElementById("editImageUrl").value = product?.image || "";
+    document.getElementById("editImagePreview").src = product?.image || FALLBACK_IMG;
+    document.getElementById("editDescAr").value = product?.description?.ar || "";
+    document.getElementById("editDescEn").value = product?.description?.en || "";
+    document.getElementById("editHighlightsAr").value = (product?.highlights?.ar || []).join("\n");
+    document.getElementById("editDeal").checked = Boolean(product?.deal);
+    document.getElementById("editFeatured").checked = product ? Boolean(product.featured) : true;
+    document.getElementById("editHidden").checked = Boolean(product?.hidden);
+    document.getElementById("editorMsg").textContent = "";
+
+    updateAsinPreview();
+
+    const sheet = document.getElementById("productEditorSheet");
+    sheet.classList.add("is-open");
+    sheet.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeEditor() {
+    const sheet = document.getElementById("productEditorSheet");
+    sheet.classList.remove("is-open");
+    sheet.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    state.pendingSuggestionId = null;
+  }
+
+  function updateAsinPreview() {
+    const raw = document.getElementById("editAmazonInput").value;
+    const asin = extractAsin(raw);
+    const preview = document.getElementById("asinMetaPreview");
+    if (!preview) return;
+    if (asin) {
+      const tag = state.config.affiliateTag || "souqmix-21";
+      const url = `https://www.amazon.sa/-/ar/dp/${asin}?tag=${encodeURIComponent(tag)}`;
+      preview.innerHTML = `ASIN: <strong dir="ltr">${esc(asin)}</strong> · <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">${state.lang === "ar" ? "معاينة الرابط" : "Test link"} ↗</a>`;
+      if (!document.getElementById("editProdId").value && !document.getElementById("editProdOriginalId").value) {
+        const titleHint = document.getElementById("editTitleEn").value || document.getElementById("editTitleAr").value;
+        document.getElementById("editProdId").value = slugify(titleHint, asin);
+      }
+    } else {
+      preview.textContent = raw.trim()
+        ? state.lang === "ar"
+          ? "أدخل رابط منتج Amazon.sa صحيح أو رمز ASIN مكوّن من 10 أحرف وأرقام."
+          : "Enter a valid Amazon.sa URL or 10-character ASIN."
+        : "";
+    }
+  }
+
+  async function saveProductFromEditor(e) {
+    e.preventDefault();
+    const msgEl = document.getElementById("editorMsg");
+    const asin = extractAsin(document.getElementById("editAmazonInput").value);
+    const titleAr = document.getElementById("editTitleAr").value.trim();
+    const titleEn = document.getElementById("editTitleEn").value.trim() || titleAr;
+    const price = Number(document.getElementById("editPrice").value);
+    const oldPriceRaw = Number(document.getElementById("editOriginalPrice").value || 0);
+    const originalPrice = oldPriceRaw > price ? oldPriceRaw : null;
+
+    if (!asin) {
+      msgEl.classList.add("is-error");
+      msgEl.textContent = state.lang === "ar" ? "رمز ASIN غير صالح." : "Invalid ASIN.";
+      return;
+    }
+    if (!titleAr || !Number.isFinite(price) || price <= 0) {
+      msgEl.classList.add("is-error");
+      msgEl.textContent = state.lang === "ar" ? "أدخل اسم المنتج والسعر." : "Enter title and valid price.";
+      return;
+    }
+
+    const originalId = document.getElementById("editProdOriginalId").value;
+    const id = (document.getElementById("editProdId").value.trim() || slugify(titleEn, asin)).replace(/[^a-zA-Z0-9_-]/g, "-");
+    const disc = originalPrice ? Math.round(((originalPrice - price) / originalPrice) * 100) : 0;
+    const isDeal = document.getElementById("editDeal").checked || disc >= 10;
+
+    const highlightsAr = document
+      .getElementById("editHighlightsAr")
+      .value.split("\n")
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    const existing = originalId ? state.products.find((p) => p.id === originalId) : null;
+    const productObj = {
+      id,
+      asin,
+      category: document.getElementById("editCategory").value || "tech",
+      featured: document.getElementById("editFeatured").checked,
+      deal: isDeal,
+      hidden: document.getElementById("editHidden").checked,
+      price,
+      originalPrice,
+      rating: Math.min(5, Math.max(1, Number(document.getElementById("editRating").value) || 4.5)),
+      reviews: Math.max(0, Math.round(Number(document.getElementById("editReviews").value) || 0)),
+      badge:
+        disc > 0
+          ? { ar: `خصم ${disc}%`, en: `${disc}% off`, tone: "accent" }
+          : existing?.badge || { ar: "اختيار جديد", en: "New pick", tone: "success" },
+      title: { ar: titleAr, en: titleEn },
+      description: {
+        ar: document.getElementById("editDescAr").value.trim() || titleAr,
+        en: document.getElementById("editDescEn").value.trim() || titleEn
+      },
+      highlights: {
+        ar: highlightsAr.length ? highlightsAr : [titleAr],
+        en: existing?.highlights?.en?.length ? existing.highlights.en : [titleEn]
+      },
+      image: document.getElementById("editImageUrl").value.trim() || FALLBACK_IMG
+    };
+
+    if (originalId) {
+      const idx = state.products.findIndex((p) => p.id === originalId);
+      if (idx !== -1) state.products[idx] = productObj;
+      else state.products.unshift(productObj);
+    } else {
+      state.products.unshift(productObj);
+    }
+
+    const ok = await persistCatalog(true);
+    if (ok) {
+      if (state.pendingSuggestionId) {
+        await updateSuggestionStatus(state.pendingSuggestionId, "added");
+      }
+      closeEditor();
+      renderAll();
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     Lead Mutations (Suggestions & Subscribers)
+     -------------------------------------------------------------------------- */
+  async function updateSuggestionStatus(id, status) {
+    const sug = state.suggestions.find((s) => s.id === id);
+    if (!sug) return;
+    sug.status = status;
+
+    if (state.mode === "firebase" && state.firebaseCtx) {
+      try {
+        const { db, fsMod } = state.firebaseCtx;
+        await fsMod.updateDoc(fsMod.doc(db, "suggestions", id), { status });
+      } catch (err) {
+        toast(translateFirebaseError(err));
+      }
+    } else if (state.mode === "local-api") {
+      await fetch("api/admin/suggestions", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, status })
+      }).catch(() => {});
+    } else {
+      writeJson(KEYS.offlineSuggest, state.suggestions);
+    }
+    renderSuggestions();
+    updateNavBadges();
+  }
+
+  async function deleteSuggestion(id) {
+    state.suggestions = state.suggestions.filter((s) => s.id !== id);
+    if (state.mode === "firebase" && state.firebaseCtx) {
+      try {
+        const { db, fsMod } = state.firebaseCtx;
+        await fsMod.deleteDoc(fsMod.doc(db, "suggestions", id));
+      } catch (err) {
+        toast(translateFirebaseError(err));
+      }
+    } else if (state.mode === "local-api") {
+      await fetch("api/admin/item", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ collection: "suggestions", id })
+      }).catch(() => {});
+    } else {
+      writeJson(KEYS.offlineSuggest, state.suggestions);
+    }
+    toast(t("toastDeleted"));
+    renderSuggestions();
+    updateNavBadges();
+  }
+
+  async function deleteSubscriber(id) {
+    state.subscribers = state.subscribers.filter((s) => s.id !== id);
+    if (state.mode === "firebase" && state.firebaseCtx) {
+      try {
+        const { db, fsMod } = state.firebaseCtx;
+        await fsMod.deleteDoc(fsMod.doc(db, "subscribers", id));
+      } catch (err) {
+        toast(translateFirebaseError(err));
+      }
+    } else if (state.mode === "local-api") {
+      await fetch("api/admin/item", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ collection: "subscribers", id })
+      }).catch(() => {});
+    } else {
+      writeJson(KEYS.offlineNews, state.subscribers);
+    }
+    toast(t("toastDeleted"));
+    renderSubscribers();
+    updateNavBadges();
+  }
+
+  function exportSubscribersCsv() {
+    const rows = [["email", "lang", "createdAt"]];
+    state.subscribers.forEach((s) => {
+      rows.push([
+        `"${String(s.email || "").replaceAll('"', '""')}"`,
+        `"${String(s.lang || "ar")}"`,
+        `"${String(s.createdAt || "")}"`
+      ]);
+    });
+    const csv = "\uFEFF" + rows.map((r) => r.join(",")).join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "souqmix-subscribers.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function exportCatalogBackup() {
+    const data = {
+      config: state.config,
+      products: state.products,
+      exportedAt: new Date().toISOString()
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "souqmix-catalog-backup.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  /* --------------------------------------------------------------------------
+     Preview Mode Entry Helper
+     -------------------------------------------------------------------------- */
+  async function enterPreviewMode() {
+    if (isNodeApiEligible()) {
+      try {
+        const res = await fetch("api/admin/overview", { cache: "no-cache" });
+        if (res.ok) {
+          state.mode = "local-api";
+          showWorkspace();
+          await loadAllData();
+          return;
+        }
+      } catch {
+        // Fall back to browser preview
+      }
+    }
+    state.mode = "browser-preview";
+    showWorkspace();
+    await loadAllData();
+  }
+
+  /* --------------------------------------------------------------------------
+     Event Wiring
+     -------------------------------------------------------------------------- */
+  function bindEvents() {
+    document.getElementById("adminThemeBtn")?.addEventListener("click", () => {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      writeJson(KEYS.theme, state.theme);
+      applyTheme();
+    });
+
+    document.getElementById("adminLangBtn")?.addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      writeJson(KEYS.lang, state.lang);
+      applyLocale();
+      renderAll();
+    });
+
+    document.getElementById("adminLogoutBtn")?.addEventListener("click", async () => {
+      if (state.mode === "firebase" && state.firebaseCtx) {
+        await state.firebaseCtx.authMod.signOut(state.firebaseCtx.auth);
+        showAuthGate();
+      } else {
+        showSetupGate();
+      }
+    });
+
+    // Global click delegation
+    document.addEventListener("click", async (e) => {
+      const tabBtn = e.target.closest("[data-admin-tab]");
+      if (tabBtn) {
+        switchAdminTab(tabBtn.getAttribute("data-admin-tab"));
+        return;
+      }
+
+      const rangeBtn = e.target.closest("[data-range]");
+      if (rangeBtn) {
+        state.rangeDays = rangeBtn.getAttribute("data-range");
+        document.querySelectorAll("[data-range]").forEach((b) => b.classList.toggle("is-active", b === rangeBtn));
+        renderAnalytics();
+        return;
+      }
+
+      const editBtn = e.target.closest("[data-edit-prod]");
+      if (editBtn) {
+        const prod = state.products.find((p) => p.id === editBtn.getAttribute("data-edit-prod"));
+        if (prod) openEditor(prod);
+        return;
+      }
+
+      const dealBtn = e.target.closest("[data-toggle-deal]");
+      if (dealBtn) {
+        const prod = state.products.find((p) => p.id === dealBtn.getAttribute("data-toggle-deal"));
+        if (prod) {
+          prod.deal = !prod.deal;
+          await persistCatalog(true);
+          renderProducts();
+        }
+        return;
+      }
+
+      const hideBtn = e.target.closest("[data-toggle-hide]");
+      if (hideBtn) {
+        const prod = state.products.find((p) => p.id === hideBtn.getAttribute("data-toggle-hide"));
+        if (prod) {
+          prod.hidden = !prod.hidden;
+          await persistCatalog(true);
+          renderProducts();
+        }
+        return;
+      }
+
+      const delBtn = e.target.closest("[data-delete-prod]");
+      if (delBtn) {
+        const id = delBtn.getAttribute("data-delete-prod");
+        state.products = state.products.filter((p) => p.id !== id);
+        await persistCatalog(false);
+        toast(t("toastDeleted"));
+        renderProducts();
+        updateNavBadges();
+        return;
+      }
+
+      const addFromQ = e.target.closest("[data-add-from-query]");
+      if (addFromQ) {
+        openEditor(null, addFromQ.getAttribute("data-add-from-query"));
+        return;
+      }
+
+      const convSug = e.target.closest("[data-convert-sug]");
+      if (convSug) {
+        const sug = state.suggestions.find((s) => s.id === convSug.getAttribute("data-convert-sug"));
+        if (sug) openEditor(null, sug.productQuery, sug.id);
+        return;
+      }
+
+      const revSug = e.target.closest("[data-review-sug]");
+      if (revSug) {
+        await updateSuggestionStatus(revSug.getAttribute("data-review-sug"), "reviewed");
+        return;
+      }
+
+      const delSug = e.target.closest("[data-delete-sug]");
+      if (delSug) {
+        await deleteSuggestion(delSug.getAttribute("data-delete-sug"));
+        return;
+      }
+
+      const delSub = e.target.closest("[data-delete-sub]");
+      if (delSub) {
+        await deleteSubscriber(delSub.getAttribute("data-delete-sub"));
+        return;
+      }
+
+      if (e.target.closest("[data-close-editor]")) {
+        closeEditor();
+      }
+    });
+
+    // Setup Gate Controls
+    document.getElementById("setupAdminEmail")?.addEventListener("input", updateRulesPreview);
+    document.getElementById("copyRulesBtn")?.addEventListener("click", () => {
+      copyText(document.getElementById("firestoreRulesPreview").textContent);
+    });
+
+    document.getElementById("saveFirebaseConfigBtn")?.addEventListener("click", async () => {
+      const msgEl = document.getElementById("setupMsg");
+      const raw = document.getElementById("firebaseConfigInput").value;
+      const adminEmail = document.getElementById("setupAdminEmail").value.trim() || "mohammad776@gmail.com";
+      const parsed = window.parseSouqmixFirebaseInput?.(raw);
+
+      if (!parsed) {
+        msgEl.classList.add("is-error");
+        msgEl.textContent =
+          state.lang === "ar"
+            ? "تعذّر قراءة الكود — تأكد من لصق firebaseConfig كامل يحتوي على apiKey و projectId."
+            : "Could not parse config. Make sure apiKey and projectId are included.";
+        return;
+      }
+
+      parsed.adminEmail = adminEmail;
+      window.saveSouqmixFirebaseConfigOverride(parsed);
+      msgEl.classList.remove("is-error");
+      msgEl.textContent =
+        state.lang === "ar"
+          ? `تم حفظ إعدادات مشروع ${parsed.projectId} بنجاح!`
+          : `Saved Firebase project ${parsed.projectId}!`;
+
+      const copyBtn = document.getElementById("copyConfigSnippetBtn");
+      if (copyBtn) {
+        copyBtn.hidden = false;
+        copyBtn.onclick = () => copyText(JSON.stringify(parsed, null, 2));
+      }
+
+      try {
+        await initFirebaseSdk();
+        state.mode = "firebase";
+        showAuthGate();
+      } catch (err) {
+        msgEl.classList.add("is-error");
+        msgEl.textContent = translateFirebaseError(err);
+      }
+    });
+
+    document.getElementById("enterPreviewBtn")?.addEventListener("click", enterPreviewMode);
+
+    // Auth Gate Controls
+    document.getElementById("togglePasswordBtn")?.addEventListener("click", () => {
+      const inp = document.getElementById("authPassword");
+      const isHidden = inp.type === "password";
+      inp.type = isHidden ? "text" : "password";
+      document.getElementById("eyeShowIcon")?.toggleAttribute("hidden", isHidden);
+      document.getElementById("eyeHideIcon")?.toggleAttribute("hidden", !isHidden);
+    });
+
+    document.getElementById("toggleAuthModeBtn")?.addEventListener("click", () => {
+      state.authMode = state.authMode === "login" ? "register" : "login";
+      document.getElementById("authMsg").textContent = "";
+      updateAuthTexts();
+    });
+
+    document.getElementById("reconfigureFirebaseBtn")?.addEventListener("click", showSetupGate);
+
+    document.getElementById("resetPasswordBtn")?.addEventListener("click", async () => {
+      const msgEl = document.getElementById("authMsg");
+      const email = document.getElementById("authEmail").value.trim();
+      if (!email) {
+        msgEl.classList.add("is-error");
+        msgEl.textContent = state.lang === "ar" ? "أدخل بريدك الإلكتروني أولاً." : "Enter your email first.";
+        return;
+      }
+      try {
+        await state.firebaseCtx.authMod.sendPasswordResetEmail(state.firebaseCtx.auth, email);
+        msgEl.classList.remove("is-error");
+        msgEl.textContent =
+          state.lang === "ar" ? "تم إرسال رابط استعادة كلمة المرور إلى بريدك." : "Password reset email sent.";
+      } catch (err) {
+        msgEl.classList.add("is-error");
+        msgEl.textContent = translateFirebaseError(err);
+      }
+    });
+
+    document.getElementById("authForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msgEl = document.getElementById("authMsg");
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+      const submitBtn = document.getElementById("authSubmitBtn");
+
+      if (!email || password.length < 6) {
+        msgEl.classList.add("is-error");
+        msgEl.textContent =
+          state.lang === "ar" ? "أدخل بريداً صحيحاً وكلمة مرور من 6 أحرف على الأقل." : "Enter valid email and 6+ char password.";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      msgEl.textContent = "";
+      try {
+        const ctx = state.firebaseCtx || (await initFirebaseSdk());
+        const cred =
+          state.authMode === "register"
+            ? await ctx.authMod.createUserWithEmailAndPassword(ctx.auth, email, password)
+            : await ctx.authMod.signInWithEmailAndPassword(ctx.auth, email, password);
+        ctx.user = cred.user;
+        state.mode = "firebase";
+        showWorkspace();
+        await loadAllData();
+      } catch (err) {
+        msgEl.classList.add("is-error");
+        msgEl.textContent = translateFirebaseError(err);
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    // Workspace Controls
+    document.getElementById("refreshAnalyticsBtn")?.addEventListener("click", loadAllData);
+    document.getElementById("syncCatalogNowBtn")?.addEventListener("click", () => persistCatalog(true));
+    document.getElementById("addProductBtn")?.addEventListener("click", () => openEditor(null));
+    document.getElementById("adminProdSearch")?.addEventListener("input", renderProducts);
+    document.getElementById("adminProdCat")?.addEventListener("change", renderProducts);
+    document.getElementById("adminProdFilter")?.addEventListener("change", renderProducts);
+
+    document.getElementById("extractAsinBtn")?.addEventListener("click", updateAsinPreview);
+    document.getElementById("editAmazonInput")?.addEventListener("input", updateAsinPreview);
+    document.getElementById("editImageUrl")?.addEventListener("input", (e) => {
+      const url = e.target.value.trim();
+      document.getElementById("editImagePreview").src = url || FALLBACK_IMG;
+    });
+    document.getElementById("productEditorForm")?.addEventListener("submit", saveProductFromEditor);
+
+    document.getElementById("copyEmailsBtn")?.addEventListener("click", () => {
+      const emails = state.subscribers.map((s) => s.email).filter(Boolean).join(", ");
+      if (emails) copyText(emails);
+    });
+    document.getElementById("exportCsvBtn")?.addEventListener("click", exportSubscribersCsv);
+
+    // Settings Form
+    document.getElementById("storeSettingsForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      state.config.affiliateTag = document.getElementById("cfgAffiliateTag").value.trim() || "souqmix-21";
+      state.config.contactEmail = document.getElementById("cfgContactEmail").value.trim();
+      state.config.announcementEnabled = document.getElementById("cfgAnnouncementEnabled").checked;
+      state.config.announcementText = {
+        ar: document.getElementById("cfgAnnouncementAr").value.trim(),
+        en: document.getElementById("cfgAnnouncementEn").value.trim()
+      };
+      const ok = await persistCatalog(true);
+      const msgEl = document.getElementById("settingsMsg");
+      if (ok && msgEl) {
+        msgEl.classList.remove("is-error");
+        msgEl.textContent = t("toastSynced");
+      }
+    });
+
+    document.getElementById("settingsCopyRulesBtn")?.addEventListener("click", () => {
+      const email = window.getSouqmixFirebaseConfig?.()?.adminEmail || "mohammad776@gmail.com";
+      copyText(window.buildSouqmixFirestoreRules(email));
+    });
+    document.getElementById("settingsDownloadBackupBtn")?.addEventListener("click", exportCatalogBackup);
+    document.getElementById("settingsOpenSetupBtn")?.addEventListener("click", showSetupGate);
+    document.getElementById("settingsResetPreviewBtn")?.addEventListener("click", () => {
+      localStorage.removeItem(KEYS.catalogCache);
+      localStorage.removeItem(KEYS.localEvents);
+      window.clearSouqmixFirebaseConfigOverride?.();
+      state.config = clone(BASE_DATA.config);
+      state.products = clone(BASE_DATA.products);
+      state.events = [];
+      renderAll();
+      toast(t("toastDeleted"));
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeEditor();
+    });
+  }
+
+  async function init() {
+    applyLocale();
+    bindEvents();
+
+    if (window.isSouqmixFirebaseConfigured?.()) {
+      try {
+        const ctx = await initFirebaseSdk();
+        state.mode = "firebase";
+        ctx.authMod.onAuthStateChanged(ctx.auth, async (user) => {
+          ctx.user = user;
+          if (user) {
+            showWorkspace();
+            await loadAllData();
+          } else {
+            showAuthGate();
+          }
+        });
+        return;
+      } catch (err) {
+        console.warn("Firebase failed, showing setup:", err);
+      }
+    }
+
+    showSetupGate();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

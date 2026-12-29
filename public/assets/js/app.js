@@ -34,7 +34,12 @@
     offlineNews: "smx_app_offline_news"
   };
 
-  const MAX_PRICE = Math.ceil(Math.max(...PRODUCTS.map((p) => p.price), 2000) / 100) * 100;
+  function computeMaxPrice() {
+    if (!PRODUCTS.length) return 2000;
+    return Math.ceil(Math.max(...PRODUCTS.map((p) => Number(p.price) || 0), 2000) / 100) * 100;
+  }
+
+  let maxPriceCeiling = computeMaxPrice();
   const VALID_TABS = new Set(["home", "deals", "explore", "compare", "saved"]);
 
   const urlParams = new URLSearchParams(window.location.search);
@@ -75,7 +80,7 @@
     search: "",
     sort: "featured",
     minRating: 0,
-    maxPrice: MAX_PRICE,
+    maxPrice: maxPriceCeiling,
     favorites: favSet,
     compare: readStore(KEYS.compare, []).filter((id) => PRODUCTS.some((p) => p.id === id)),
     openSheetId: null,
@@ -220,7 +225,45 @@
     const compareSub = document.getElementById("compareSubText");
     if (compareSub) compareSub.textContent = t("compareSub")(CFG.maxCompare);
 
+    const exploreSub = document.querySelector('#view-explore .view-sub');
+    if (exploreSub) {
+      exploreSub.textContent =
+        state.lang === "ar"
+          ? `${PRODUCTS.length} منتجًا منقّحًا ومرتبطًا مباشرة بصفحات Amazon.sa.`
+          : `${PRODUCTS.length} curated products linked directly to Amazon.sa.`;
+    }
+
+    renderAnnouncementBar();
     applyTheme();
+  }
+
+  let announcementDismissed = false;
+  function renderAnnouncementBar() {
+    const bar = document.getElementById("announcementBar");
+    if (!bar) return;
+    const textObj = CFG.announcementText;
+    const text =
+      typeof textObj === "string"
+        ? textObj.trim()
+        : String(textObj?.[state.lang] || textObj?.ar || textObj?.en || "").trim();
+
+    if (!CFG.announcementEnabled || !text || announcementDismissed) {
+      bar.hidden = true;
+      bar.innerHTML = "";
+      return;
+    }
+
+    bar.hidden = false;
+    bar.innerHTML = `
+      <div class="announcement-bar-inner">
+        <span class="announcement-bar-text">${esc(text)}</span>
+        <button type="button" class="announcement-close-btn" id="announcementCloseBtn" aria-label="${esc(t("closeText"))}">×</button>
+      </div>
+    `;
+    document.getElementById("announcementCloseBtn")?.addEventListener("click", () => {
+      announcementDismissed = true;
+      bar.hidden = true;
+    });
   }
 
   function updateBadges() {
@@ -309,7 +352,7 @@
             </div>
             <div class="card-btns">
               <button type="button" class="mini-btn" data-compare-toggle="${esc(item.id)}" aria-pressed="${isComp ? "true" : "false"}">${esc(isComp ? t("cardCompared") : t("cardCompare"))}</button>
-              <a class="mini-btn mini-btn--accent" href="${url}" target="_blank" rel="noopener noreferrer sponsored">${esc(t("cardBuy"))}</a>
+              <a class="mini-btn mini-btn--accent" href="${url}" target="_blank" rel="noopener noreferrer sponsored" data-amazon-product="${esc(item.id)}">${esc(t("cardBuy"))}</a>
             </div>
           </div>
         </div>
@@ -344,7 +387,7 @@
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:8px;">
                 <button type="button" class="btn btn-primary btn-sm" data-open-product="${esc(topDeal.id)}">${esc(t("cardDetails"))}</button>
-                <a class="btn btn-accent btn-sm" href="${amazonUrl(topDeal.asin)}" target="_blank" rel="noopener noreferrer sponsored">${esc(t("compareOpenAmazon"))}</a>
+                <a class="btn btn-accent btn-sm" href="${amazonUrl(topDeal.asin)}" target="_blank" rel="noopener noreferrer sponsored" data-amazon-product="${esc(topDeal.id)}">${esc(t("compareOpenAmazon"))}</a>
               </div>
             </div>
           </div>
@@ -416,6 +459,8 @@
   /* --------------------------------------------------------------------------
      VIEW 3: EXPLORE
      -------------------------------------------------------------------------- */
+  let lastExploreResultsCount = PRODUCTS.length;
+
   function syncExploreControls() {
     const search = document.getElementById("exploreSearch");
     const sort = document.getElementById("exploreSort");
@@ -427,7 +472,7 @@
     if (sort) sort.value = state.sort;
     if (rating) rating.value = String(state.minRating);
     if (slider) {
-      slider.max = String(MAX_PRICE);
+      slider.max = String(maxPriceCeiling);
       slider.value = String(state.maxPrice);
     }
     if (val) val.textContent = formatMoney(state.maxPrice);
@@ -489,6 +534,8 @@
     else if (state.sort === "price-desc") list.sort((a, b) => b.price - a.price);
     else list.sort((a, b) => Number(b.featured) - Number(a.featured) || Number(b.deal) - Number(a.deal) || b.reviews - a.reviews);
 
+    lastExploreResultsCount = list.length;
+
     const countEl = document.getElementById("exploreCount");
     if (countEl) countEl.textContent = t("resultsCount")(list.length);
 
@@ -517,7 +564,7 @@
     state.search = "";
     state.sort = "featured";
     state.minRating = 0;
-    state.maxPrice = MAX_PRICE;
+    state.maxPrice = maxPriceCeiling;
     renderExplore();
     toast(t("toastReset"));
   }
@@ -603,7 +650,7 @@
                   .map(
                     (p) => `
                   <td>
-                    <a class="btn btn-accent btn-sm" href="${amazonUrl(p.asin)}" target="_blank" rel="noopener noreferrer sponsored">${esc(t("compareOpenAmazon"))}</a>
+                    <a class="btn btn-accent btn-sm" href="${amazonUrl(p.asin)}" target="_blank" rel="noopener noreferrer sponsored" data-amazon-product="${esc(p.id)}">${esc(t("compareOpenAmazon"))}</a>
                   </td>`
                   )
                   .join("")}
@@ -722,6 +769,14 @@
   function openProductSheet(id) {
     const item = PRODUCTS.find((p) => p.id === id);
     if (!item) return;
+    if (state.activeProductId !== id) {
+      window.__souqmixTrack?.("product_view", {
+        productId: item.id,
+        asin: item.asin,
+        title: item.title?.ar || item.title?.en || item.id,
+        category: item.category
+      });
+    }
     state.activeProductId = id;
     state.openSheetId = "productSheet";
     lastFocusedEl = document.activeElement;
@@ -762,10 +817,16 @@
           <button type="button" class="btn btn-secondary btn-sm" data-compare-toggle="${esc(item.id)}" aria-pressed="${isComp ? "true" : "false"}">${esc(isComp ? t("sheetInCompare") : t("sheetAddCompare"))}</button>
           <button type="button" class="btn btn-secondary btn-sm" id="sheetShareProductBtn">${esc(t("sheetShare"))}</button>
         </div>
-        <a class="btn btn-accent btn-block" href="${url}" target="_blank" rel="noopener noreferrer sponsored">${esc(t("sheetBuyAmazon"))}</a>
+        <a class="btn btn-accent btn-block" href="${url}" target="_blank" rel="noopener noreferrer sponsored" data-amazon-product="${esc(item.id)}">${esc(t("sheetBuyAmazon"))}</a>
       `;
       attachFallbackHandlers(bodyEl);
       document.getElementById("sheetShareProductBtn")?.addEventListener("click", () => {
+        window.__souqmixTrack?.("share", {
+          productId: item.id,
+          asin: item.asin,
+          title: item.title?.ar || item.title?.en || item.id,
+          category: item.category
+        });
         copyText(`${item.title[state.lang]} — ${formatMoney(item.price)}\n${url}`);
       });
     }
@@ -824,12 +885,21 @@
      State Mutations
      -------------------------------------------------------------------------- */
   function toggleFavorite(id) {
+    const item = PRODUCTS.find((p) => p.id === id);
     if (state.favorites.has(id)) {
       state.favorites.delete(id);
       toast(t("toastFavRemoved"));
     } else {
       state.favorites.add(id);
       toast(t("toastFavAdded"));
+      if (item) {
+        window.__souqmixTrack?.("favorite", {
+          productId: item.id,
+          asin: item.asin,
+          title: item.title?.ar || item.title?.en || item.id,
+          category: item.category
+        });
+      }
     }
     writeStore(KEYS.favorites, Array.from(state.favorites));
     renderActiveView();
@@ -839,6 +909,7 @@
   }
 
   function toggleCompare(id) {
+    const item = PRODUCTS.find((p) => p.id === id);
     const idx = state.compare.indexOf(id);
     if (idx !== -1) {
       state.compare.splice(idx, 1);
@@ -850,6 +921,14 @@
       }
       state.compare.push(id);
       toast(t("toastCompAdded"));
+      if (item) {
+        window.__souqmixTrack?.("compare", {
+          productId: item.id,
+          asin: item.asin,
+          title: item.title?.ar || item.title?.en || item.id,
+          category: item.category
+        });
+      }
     }
     writeStore(KEYS.compare, state.compare);
     renderActiveView();
@@ -879,9 +958,23 @@
   }
 
   /* --------------------------------------------------------------------------
-     API Submissions with Graceful Offline Fallback
+     API / Cloud Submissions with Graceful Offline Fallback
      -------------------------------------------------------------------------- */
-  async function submitJsonWithFallback(endpoint, payload, offlineKey, msgEl, okText, offlineText) {
+  async function submitJsonWithFallback(kind, endpoint, payload, offlineKey, msgEl, okText, offlineText) {
+    if (typeof window.__souqmixSubmitLead === "function") {
+      const result = await window.__souqmixSubmitLead(kind, payload);
+      if (result && result.ok) {
+        msgEl.classList.remove("is-error");
+        msgEl.textContent = okText;
+        return true;
+      }
+      const list = readStore(offlineKey, []);
+      list.push({ ...payload, savedAt: new Date().toISOString() });
+      writeStore(offlineKey, list);
+      msgEl.classList.remove("is-error");
+      msgEl.textContent = offlineText;
+      return true;
+    }
     try {
       const res = await fetch(endpoint, {
         method: "POST",
@@ -903,11 +996,89 @@
   }
 
   /* --------------------------------------------------------------------------
+     Live Cloud Catalog Synchronization Hook (invoked by cloud-sync.js)
+     -------------------------------------------------------------------------- */
+  window.__souqmixApplyCloudCatalog = function applyCloudCatalog(cloudData) {
+    if (!cloudData || typeof cloudData !== "object") return;
+    if (cloudData.config && typeof cloudData.config === "object") {
+      if (typeof cloudData.config.affiliateTag === "string" && cloudData.config.affiliateTag.trim()) {
+        CFG.affiliateTag = cloudData.config.affiliateTag.trim();
+      }
+      if (typeof cloudData.config.contactEmail === "string" && cloudData.config.contactEmail.trim()) {
+        CFG.contactEmail = cloudData.config.contactEmail.trim();
+      }
+      if (typeof cloudData.config.announcementEnabled === "boolean") {
+        CFG.announcementEnabled = cloudData.config.announcementEnabled;
+        announcementDismissed = false;
+      }
+      if (cloudData.config.announcementText && typeof cloudData.config.announcementText === "object") {
+        CFG.announcementText = {
+          ar: String(cloudData.config.announcementText.ar || ""),
+          en: String(cloudData.config.announcementText.en || "")
+        };
+      }
+    }
+
+    if (Array.isArray(cloudData.products) && cloudData.products.length > 0) {
+      const visibleProducts = cloudData.products.filter((p) => p && !p.hidden && p.id && p.asin);
+      if (visibleProducts.length > 0) {
+        const wasAtCeiling = state.maxPrice >= maxPriceCeiling;
+        PRODUCTS.splice(0, PRODUCTS.length, ...visibleProducts);
+        maxPriceCeiling = computeMaxPrice();
+        if (wasAtCeiling || state.maxPrice > maxPriceCeiling) {
+          state.maxPrice = maxPriceCeiling;
+        }
+        // Remove deleted/hidden IDs from compare & favorites views safely without erasing cache needlessly
+        state.compare = state.compare.filter((id) => PRODUCTS.some((p) => p.id === id));
+      }
+    }
+
+    applyLocale();
+    renderActiveView();
+    if (state.openSheetId === "productSheet" && state.activeProductId) {
+      if (PRODUCTS.some((p) => p.id === state.activeProductId)) {
+        openProductSheet(state.activeProductId);
+      } else {
+        closeSheet("productSheet");
+      }
+    }
+  };
+
+  /* --------------------------------------------------------------------------
      Event Wiring
      -------------------------------------------------------------------------- */
+  let searchTrackTimer = null;
+
+  function scheduleSearchTrack(rawQuery) {
+    const clean = String(rawQuery || "").trim();
+    clearTimeout(searchTrackTimer);
+    if (clean.length < 2) return;
+    searchTrackTimer = setTimeout(() => {
+      window.__souqmixTrack?.("search", {
+        query: clean,
+        resultsCount: lastExploreResultsCount
+      });
+    }, 900);
+  }
+
   function bindEvents() {
     // Global click delegation
     document.addEventListener("click", (e) => {
+      const amzLink = e.target.closest("a[data-amazon-product]");
+      if (amzLink) {
+        const pid = amzLink.getAttribute("data-amazon-product");
+        const item = PRODUCTS.find((p) => p.id === pid);
+        if (item) {
+          window.__souqmixTrack?.("amazon_click", {
+            productId: item.id,
+            asin: item.asin,
+            title: item.title?.ar || item.title?.en || item.id,
+            category: item.category
+          });
+        }
+        return;
+      }
+
       const navBtn = e.target.closest("[data-nav-tab]");
       if (navBtn) {
         switchTab(navBtn.getAttribute("data-nav-tab"));
@@ -998,6 +1169,13 @@
       state.search = document.getElementById("homeSearchInput")?.value || "";
       state.category = "all";
       switchTab("explore");
+      const clean = state.search.trim();
+      if (clean.length >= 2) {
+        window.__souqmixTrack?.("search", {
+          query: clean,
+          resultsCount: lastExploreResultsCount
+        });
+      }
     });
 
     document.getElementById("budgetSeeAllBtn")?.addEventListener("click", () => {
@@ -1015,6 +1193,7 @@
     document.getElementById("exploreSearch")?.addEventListener("input", (e) => {
       state.search = e.target.value;
       renderExplore();
+      scheduleSearchTrack(state.search);
     });
     document.getElementById("exploreSort")?.addEventListener("change", (e) => {
       state.sort = e.target.value;
@@ -1053,6 +1232,7 @@
       deferredInstallPrompt = e;
     });
     installBtn?.addEventListener("click", async () => {
+      window.__souqmixTrack?.("pwa_install", { tab: "saved" });
       if (deferredInstallPrompt) {
         deferredInstallPrompt.prompt();
         await deferredInstallPrompt.userChoice;
@@ -1078,6 +1258,7 @@
         return;
       }
       await submitJsonWithFallback(
+        "suggest",
         "api/suggest",
         { productQuery: query, email, lang: state.lang },
         KEYS.offlineSuggest,
@@ -1101,6 +1282,7 @@
         return;
       }
       await submitJsonWithFallback(
+        "subscribe",
         "api/subscribe",
         { email, lang: state.lang },
         KEYS.offlineNews,
@@ -1123,6 +1305,9 @@
     switchTab(state.tab, { preserveScroll: true });
     bindEvents();
     registerServiceWorker();
+    setTimeout(() => {
+      window.__souqmixTrack?.("visit", { tab: state.tab });
+    }, 120);
   }
 
   if (document.readyState === "loading") {

@@ -41,6 +41,9 @@
   <link rel="stylesheet" href="assets/css/app.css" />
 </head>
 <body>
+  <!-- Optional Live Announcement Bar (managed via Admin Dashboard) -->
+  <div class="announcement-bar" id="announcementBar" hidden></div>
+
   <!-- Sticky Top App Header -->
   <header class="app-header" id="appHeader">
     <div class="container app-header-inner">
@@ -352,12 +355,16 @@
               <span data-i18n="linkTerms">الشروط وإفصاح الروابط التابعة</span>
               <span aria-hidden="true">↗</span>
             </button>
+            <a class="legal-list-btn" href="admin.html">
+              <span data-i18n="linkAdmin">لوحة إدارة التطبيق (Admin)</span>
+              <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </article>
       </div>
 
       <footer class="app-footer-note">
-        <span data-i18n="footerCopyright">© 2026 سوق ميكس · v1.0.1</span>
+        <span data-i18n="footerCopyright">© 2026 سوق ميكس · v1.1.0</span>
         <span data-i18n="footerDisclosure">بصفتنا شريكًا في برنامج أمازون، نحقق عائدًا من عمليات الشراء المؤهلة دون أي تكلفة إضافية عليك.</span>
       </footer>
     </section>
@@ -460,7 +467,9 @@
   <!-- Live Toast -->
   <div class="app-toast" id="appToast" role="status" aria-live="polite"></div>
 
+  <script src="data/firebase-config.js"></script>
   <script src="data/catalog.js"></script>
   <script src="assets/js/app.js"></script>
+  <script src="assets/js/cloud-sync.js"></script>
 </body>
 </html>

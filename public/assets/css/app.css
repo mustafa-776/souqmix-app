@@ -1764,3 +1764,53 @@ html[dir="rtl"] .app-toast.is-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   OPTIONAL LIVE ANNOUNCEMENT BAR (controlled via Admin Dashboard)
+   ========================================================================== */
+.announcement-bar {
+  background: var(--surface-dark);
+  color: var(--ink-inverse);
+  font-size: 0.84rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.announcement-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 6px 16px;
+  text-align: center;
+  position: relative;
+}
+
+.announcement-bar-text {
+  line-height: 1.4;
+}
+
+.announcement-close-btn {
+  position: absolute;
+  inset-inline-end: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.14);
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+html[data-theme="dark"] .announcement-close-btn {
+  background: rgba(14, 23, 29, 0.14);
+}
+

@@ -102,25 +102,68 @@ function readBody(req, maxBytes = 16384) {
   });
 }
 
+function readJsonFile(filename, fallback) {
+  try {
+    fs.mkdirSync(DATA_STORE_DIR, { recursive: true });
+    const filePath = path.join(DATA_STORE_DIR, filename);
+    if (!fs.existsSync(filePath)) return fallback;
+    return JSON.parse(fs.readFileSync(filePath, "utf8"));
+  } catch {
+    return fallback;
+  }
+}
+
+function writeJsonFile(filename, value) {
+  fs.mkdirSync(DATA_STORE_DIR, { recursive: true });
+  const filePath = path.join(DATA_STORE_DIR, filename);
+  fs.writeFileSync(filePath, JSON.stringify(value, null, 2) + "\n", "utf8");
+}
+
+function getEffectiveCatalog() {
+  const override = readJsonFile("catalog-override.json", null);
+  if (override && Array.isArray(override.products) && override.products.length > 0) {
+    return {
+      customized: true,
+      config: { ...APP_DATA.config, ...(override.config || {}) },
+      categories: APP_DATA.categories,
+      products: override.products,
+      updatedAt: override.updatedAt || null
+    };
+  }
+  return {
+    customized: false,
+    config: APP_DATA.config,
+    categories: APP_DATA.categories,
+    products: APP_DATA.products,
+    updatedAt: null
+  };
+}
+
 function handleApi(req, res, url) {
   const pathname = url.pathname;
 
   if (req.method === "GET" && pathname === "/api/health") {
+    const cat = getEffectiveCatalog();
     return sendJson(res, 200, {
       status: "ok",
       app: "souqmix-app",
-      version: APP_DATA.config.appVersion,
-      productsCount: APP_DATA.products.length,
+      version: cat.config.appVersion,
+      productsCount: cat.products.length,
       timestamp: new Date().toISOString()
     });
   }
 
+  if (req.method === "GET" && pathname === "/api/catalog") {
+    return sendJson(res, 200, getEffectiveCatalog());
+  }
+
   if (req.method === "GET" && pathname === "/api/products") {
+    const cat = getEffectiveCatalog();
     const category = (url.searchParams.get("category") || "").trim().toLowerCase();
     const dealsOnly = url.searchParams.get("deals") === "1";
     const q = (url.searchParams.get("q") || "").trim().toLowerCase();
 
-    let items = APP_DATA.products.slice();
+    let items = cat.products.filter((p) => !p.hidden);
     if (category && category !== "all") {
       items = items.filter((p) => p.category === category);
     }
@@ -139,10 +182,119 @@ function handleApi(req, res, url) {
     return sendJson(res, 200, {
       count: items.length,
       currency: "SAR",
-      affiliateTag: APP_DATA.config.affiliateTag,
-      categories: APP_DATA.categories,
+      affiliateTag: cat.config.affiliateTag,
+      categories: cat.categories,
       products: items
     });
+  }
+
+  if (req.method === "POST" && pathname === "/api/analytics/event") {
+    const allowedTypes = new Set([
+      "visit", "product_view", "amazon_click", "search",
+      "favorite", "compare", "share", "pwa_install"
+    ]);
+    return readBody(req)
+      .then((body) => {
+        const type = String(body.type || "").trim();
+        if (!allowedTypes.has(type)) {
+          return sendJson(res, 400, { ok: false, error: "Unsupported event type" });
+        }
+        const events = readJsonArray("analytics-events.json");
+        const ev = {
+          id: `ev-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          type,
+          createdAt: typeof body.createdAt === "string" ? body.createdAt : new Date().toISOString(),
+          day: typeof body.day === "string" ? body.day.slice(0, 10) : new Date().toISOString().slice(0, 10),
+          device: ["iOS", "Android", "Desktop"].includes(body.device) ? body.device : "Desktop",
+          lang: body.lang === "en" ? "en" : "ar"
+        };
+        if (body.productId) ev.productId = String(body.productId).slice(0, 100);
+        if (body.asin) ev.asin = String(body.asin).slice(0, 32);
+        if (body.title) ev.title = String(body.title).slice(0, 180);
+        if (body.category) ev.category = String(body.category).slice(0, 60);
+        if (typeof body.query === "string") ev.query = body.query.trim().slice(0, 120);
+        if (typeof body.resultsCount === "number") ev.resultsCount = body.resultsCount;
+        events.push(ev);
+        if (events.length > 2000) events.splice(0, events.length - 2000);
+        writeJsonArray("analytics-events.json", events);
+        return sendJson(res, 200, { ok: true, id: ev.id });
+      })
+      .catch((err) => sendJson(res, 400, { ok: false, error: err.message }));
+  }
+
+  if (req.method === "GET" && pathname === "/api/admin/overview") {
+    const cat = getEffectiveCatalog();
+    const events = readJsonArray("analytics-events.json").slice().reverse();
+    const suggestions = readJsonArray("suggestions.json")
+      .map((s, idx) => ({ id: s.id || `sug-${idx}`, status: s.status || "new", ...s }))
+      .reverse();
+    const subscribers = readJsonArray("subscribers.json")
+      .map((s, idx) => ({ id: s.id || `sub-${idx}`, ...s }))
+      .reverse();
+    return sendJson(res, 200, {
+      ok: true,
+      customized: cat.customized,
+      config: cat.config,
+      products: cat.products,
+      updatedAt: cat.updatedAt,
+      events,
+      suggestions,
+      subscribers
+    });
+  }
+
+  if (req.method === "PUT" && pathname === "/api/admin/catalog") {
+    return readBody(req, 2 * 1024 * 1024)
+      .then((body) => {
+        if (!Array.isArray(body.products) || body.products.length === 0) {
+          return sendJson(res, 400, { ok: false, error: "Products array required" });
+        }
+        const saved = {
+          config: { ...APP_DATA.config, ...(body.config || {}) },
+          products: body.products,
+          updatedAt: new Date().toISOString()
+        };
+        writeJsonFile("catalog-override.json", saved);
+        return sendJson(res, 200, { ok: true, count: saved.products.length, updatedAt: saved.updatedAt });
+      })
+      .catch((err) => sendJson(res, 400, { ok: false, error: err.message }));
+  }
+
+  if (req.method === "PATCH" && pathname === "/api/admin/suggestions") {
+    return readBody(req)
+      .then((body) => {
+        const id = String(body.id || "");
+        const status = String(body.status || "reviewed");
+        const list = readJsonArray("suggestions.json").map((s, idx) => ({
+          id: s.id || `sug-${idx}`,
+          status: s.status || "new",
+          ...s
+        }));
+        const target = list.find((s) => s.id === id);
+        if (!target) return sendJson(res, 404, { ok: false, error: "Suggestion not found" });
+        target.status = status;
+        writeJsonArray("suggestions.json", list);
+        return sendJson(res, 200, { ok: true });
+      })
+      .catch((err) => sendJson(res, 400, { ok: false, error: err.message }));
+  }
+
+  if (req.method === "DELETE" && pathname === "/api/admin/item") {
+    return readBody(req)
+      .then((body) => {
+        const col = body.collection === "subscribers" ? "subscribers" : "suggestions";
+        const filename = col === "subscribers" ? "subscribers.json" : "suggestions.json";
+        const prefix = col === "subscribers" ? "sub" : "sug";
+        const id = String(body.id || "");
+        const list = readJsonArray(filename).map((item, idx) => ({
+          id: item.id || `${prefix}-${idx}`,
+          ...item
+        }));
+        const filtered = list.filter((item) => item.id !== id);
+        writeJsonArray(filename, filtered);
+        return sendJson(res, 200, { ok: true, remaining: filtered.length });
+      })
+      .catch((err) => sendJson(res, 400, { ok: false, error: err.message }));
   }
 
   if (req.method === "POST" && pathname === "/api/subscribe") {
@@ -155,7 +307,12 @@ function handleApi(req, res, url) {
         }
         const subs = readJsonArray("subscribers.json");
         if (!subs.some((s) => s.email === email)) {
-          subs.push({ email, lang, createdAt: new Date().toISOString() });
+          subs.push({
+            id: `sub-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            email,
+            lang,
+            createdAt: new Date().toISOString()
+          });
           writeJsonArray("subscribers.json", subs);
         }
         return sendJson(res, 200, { ok: true, email, totalSubscribers: subs.length });
@@ -173,7 +330,14 @@ function handleApi(req, res, url) {
           return sendJson(res, 400, { ok: false, error: "Product query is required" });
         }
         const suggestions = readJsonArray("suggestions.json");
-        suggestions.push({ productQuery, email, lang, createdAt: new Date().toISOString() });
+        suggestions.push({
+          id: `sug-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          productQuery,
+          email,
+          lang,
+          status: "new",
+          createdAt: new Date().toISOString()
+        });
         writeJsonArray("suggestions.json", suggestions);
         return sendJson(res, 200, { ok: true, totalSuggestions: suggestions.length });
       })

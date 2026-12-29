@@ -4,13 +4,17 @@
    Skips /api/* requests and /downloads/*.apk binary downloads.
    ========================================================================== */
 
-const CACHE_NAME = "souqmix-app-v2";
+const CACHE_NAME = "souqmix-app-v3";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
+  "./admin.html",
   "./manifest.webmanifest",
   "./assets/css/app.css",
+  "./assets/css/admin.css",
   "./assets/js/app.js",
+  "./assets/js/cloud-sync.js",
+  "./data/firebase-config.js",
   "./data/catalog.js",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",

@@ -7,10 +7,12 @@
 window.SOUQMIX_APP_DATA = {
   config: {
     affiliateTag: "souqmix-21",
-    appVersion: "1.0.1",
+    appVersion: "1.1.0",
     contactEmail: "hello@souqmix.example",
     maxCompare: 4,
-    apkPath: "downloads/souqmix-android.apk"
+    apkPath: "downloads/souqmix-android.apk",
+    announcementEnabled: false,
+    announcementText: { ar: "", en: "" }
   },
 
   categories: [
@@ -824,7 +826,8 @@ window.SOUQMIX_APP_DATA = {
       linkAbout: "من نحن",
       linkPrivacy: "سياسة الخصوصية",
       linkTerms: "الشروط وإفصاح الروابط التابعة",
-      footerCopyright: "© 2026 سوق ميكس · v1.0.1",
+      linkAdmin: "لوحة إدارة التطبيق (Admin)",
+      footerCopyright: "© 2026 سوق ميكس · v1.1.0",
       footerDisclosure: "بصفتنا شريكًا في برنامج أمازون، نحقق عائدًا من عمليات الشراء المؤهلة دون أي تكلفة إضافية عليك.",
 
       sheetHighlightsTitle: "لماذا اخترناه؟",
@@ -1035,7 +1038,8 @@ window.SOUQMIX_APP_DATA = {
       linkAbout: "About us",
       linkPrivacy: "Privacy policy",
       linkTerms: "Terms & affiliate disclosure",
-      footerCopyright: "© 2026 Souq Mix · v1.0.1",
+      linkAdmin: "App Admin Dashboard",
+      footerCopyright: "© 2026 Souq Mix · v1.1.0",
       footerDisclosure: "As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.",
 
       sheetHighlightsTitle: "Why we picked it",
