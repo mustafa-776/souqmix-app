@@ -181,8 +181,8 @@
     const isDark = state.theme === "dark";
     const moon = document.getElementById("themeIconMoon");
     const sun = document.getElementById("themeIconSun");
-    if (moon) moon.hidden = isDark;
-    if (sun) sun.hidden = !isDark;
+    if (moon) moon.toggleAttribute("hidden", isDark);
+    if (sun) sun.toggleAttribute("hidden", !isDark);
 
     const prefBtn = document.getElementById("prefThemeBtn");
     if (prefBtn) prefBtn.textContent = isDark ? t("themeToLight") : t("themeToDark");

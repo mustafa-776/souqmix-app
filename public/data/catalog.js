@@ -7,7 +7,7 @@
 window.SOUQMIX_APP_DATA = {
   config: {
     affiliateTag: "souqmix-21",
-    appVersion: "1.0.0",
+    appVersion: "1.0.1",
     contactEmail: "hello@souqmix.example",
     maxCompare: 4,
     apkPath: "downloads/souqmix-android.apk"
@@ -796,7 +796,7 @@ window.SOUQMIX_APP_DATA = {
       iosStep2: "اختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen).",
       iosStep3: "اضغط «إضافة» وسيظهر تطبيق سوق ميكس كأيقونة مستقلة.",
       androidApkTitle: "تطبيق أندرويد الأصلي (APK)",
-      androidApkDesc: "نسخة v1.0.0 · يعمل على Android 7.0+ (تصفح + دعم زر الرجوع).",
+      androidApkDesc: "نسخة v1.0.1 · يعمل على Android 7.0+ (تصفح + دعم زر الرجوع).",
       androidApkBtn: "تحميل APK للأندرويد",
 
       prefsTitle: "إعدادات التطبيق",
@@ -824,7 +824,7 @@ window.SOUQMIX_APP_DATA = {
       linkAbout: "من نحن",
       linkPrivacy: "سياسة الخصوصية",
       linkTerms: "الشروط وإفصاح الروابط التابعة",
-      footerCopyright: "© 2026 سوق ميكس · v1.0.0",
+      footerCopyright: "© 2026 سوق ميكس · v1.0.1",
       footerDisclosure: "بصفتنا شريكًا في برنامج أمازون، نحقق عائدًا من عمليات الشراء المؤهلة دون أي تكلفة إضافية عليك.",
 
       sheetHighlightsTitle: "لماذا اخترناه؟",
@@ -1007,7 +1007,7 @@ window.SOUQMIX_APP_DATA = {
       iosStep2: "Scroll down and choose \"Add to Home Screen\".",
       iosStep3: "Tap \"Add\" to launch Souq Mix like a standalone app.",
       androidApkTitle: "Native Android App (APK)",
-      androidApkDesc: "Build v1.0.0 · Android 7.0+ with native back navigation.",
+      androidApkDesc: "Build v1.0.1 · Android 7.0+ with native back navigation.",
       androidApkBtn: "Download Android APK",
 
       prefsTitle: "App preferences",
@@ -1035,7 +1035,7 @@ window.SOUQMIX_APP_DATA = {
       linkAbout: "About us",
       linkPrivacy: "Privacy policy",
       linkTerms: "Terms & affiliate disclosure",
-      footerCopyright: "© 2026 Souq Mix · v1.0.0",
+      footerCopyright: "© 2026 Souq Mix · v1.0.1",
       footerDisclosure: "As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.",
 
       sheetHighlightsTitle: "Why we picked it",
