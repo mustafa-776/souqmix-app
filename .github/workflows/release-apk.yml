@@ -46,35 +46,33 @@ jobs:
         run: |
           API="https://api.github.com/repos/${REPO}"
           AUTH="Authorization: Bearer ${GH_TOKEN}"
-          RELEASE_BODY=$(cat <<EOF
-### إصدار تطبيق سوق ميكس ${TAG}
+          RELEASE_BODY="$(printf '%s\n' \
+            "### إصدار تطبيق سوق ميكس ${TAG}" \
+            "" \
+            "- **المتجر المباشر (PWA / iPhone / Web):** https://mustafa-776.github.io/souqmix-app/" \
+            "- **صفحة التحميل المباشرة:** https://mustafa-776.github.io/souqmix-app/download.html" \
+            "- **أحدث العروض:** https://mustafa-776.github.io/souqmix-app/deals.html" \
+            "- **حجم ملف APK:** ${SIZE}" \
+            "- **SHA-256:** \`${SHA}\`" \
+            "" \
+            "---" \
+            "### Souq Mix ${TAG} Release" \
+            "Official signed Android APK (\`com.souqmix.app\`) with automatic Amazon.sa affiliate curation (\`souqmix-21\`), 6-hour health monitoring, and offline PWA support.")"
 
-- **المتجر المباشر (PWA / iPhone / Web):** https://mustafa-776.github.io/souqmix-app/
-- **صفحة التحميل المباشرة:** https://mustafa-776.github.io/souqmix-app/download.html
-- **أحدث العروض:** https://mustafa-776.github.io/souqmix-app/deals.html
-- **حجم ملف APK:** ${SIZE}
-- **SHA-256:** \`${SHA}\`
-
----
-### Souq Mix ${TAG} Release
-Official signed Android APK (\`com.souqmix.app\`) with automatic Amazon.sa affiliate curation (\`souqmix-21\`), 6-hour health monitoring, and offline PWA support.
-EOF
-)
-          BODY=$(jq -n \
+          BODY="$(jq -n \
             --arg tag "$TAG" \
             --arg name "سوق ميكس | Souq Mix ${TAG}" \
             --arg body "$RELEASE_BODY" \
-            '{tag_name: $tag, name: $name, body: $body, draft: false, prerelease: false}')
+            '{tag_name: $tag, name: $name, body: $body, draft: false, prerelease: false}')"
 
-          REL_JSON=$(curl -sf -H "$AUTH" -H "Accept: application/vnd.github+json" "${API}/releases/tags/${TAG}" || true)
+          REL_JSON="$(curl -sf -H "$AUTH" -H "Accept: application/vnd.github+json" "${API}/releases/tags/${TAG}" || true)"
           if [ -z "$REL_JSON" ]; then
-            REL_JSON=$(curl -sf -X POST -H "$AUTH" -H "Accept: application/vnd.github+json" -H "Content-Type: application/json" "${API}/releases" -d "$BODY")
+            REL_JSON="$(curl -sf -X POST -H "$AUTH" -H "Accept: application/vnd.github+json" -H "Content-Type: application/json" "${API}/releases" -d "$BODY")"
           fi
-          UPLOAD_URL=$(echo "$REL_JSON" | jq -r '.upload_url' | sed 's/{?name,label}//')
-          REL_ID=$(echo "$REL_JSON" | jq -r '.id')
+          UPLOAD_URL="$(echo "$REL_JSON" | jq -r '.upload_url' | sed 's/{?name,label}//')"
+          REL_ID="$(echo "$REL_JSON" | jq -r '.id')"
 
-          # Remove existing APK asset with same name if re-running workflow
-          EXISTING_ID=$(echo "$REL_JSON" | jq -r '.assets[]? | select(.name=="souqmix-android.apk") | .id' | head -n1)
+          EXISTING_ID="$(echo "$REL_JSON" | jq -r '.assets[]? | select(.name=="souqmix-android.apk") | .id' | head -n1)"
           if [ -n "$EXISTING_ID" ]; then
             curl -sf -X DELETE -H "$AUTH" -H "Accept: application/vnd.github+json" "${API}/releases/assets/${EXISTING_ID}" || true
           fi
