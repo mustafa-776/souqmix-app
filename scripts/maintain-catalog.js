@@ -385,7 +385,7 @@ async function main() {
   const report = {
     status,
     lastCheckedAt: NOW_ISO,
-    scheduleCron: "0 */6 * * *",
+    scheduleCron: "0 */3 * * *",
     version: data.config.catalogVersion || data.config.appVersion,
     affiliateTag: tag,
     totalProducts,

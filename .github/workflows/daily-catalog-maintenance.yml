@@ -2,8 +2,8 @@ name: Souq Mix Continuous Catalog Maintenance
 
 on:
   schedule:
-    # Run every 6 hours (00:00, 06:00, 12:00, 18:00 UTC)
-    - cron: "0 */6 * * *"
+    # Run every 3 hours
+    - cron: "0 */3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,7 +25,7 @@ jobs:
           node-version: "22"
 
       - name: Audit links, check images, purge expired & auto-drip new deals
-        run: node scripts/maintain-catalog.js --write --auto-add --max-add=2 --check-images
+        run: node scripts/maintain-catalog.js --write --auto-add --max-add=4 --check-images
 
       - name: Rebuild SEO bundle & deploy
         run: |
