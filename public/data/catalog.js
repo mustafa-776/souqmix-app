@@ -7,8 +7,8 @@
 window.SOUQMIX_APP_DATA = {
   config: {
     affiliateTag: "souqmix-21",
-    appVersion: "1.5.0",
-    catalogVersion: "1.5.0",
+    appVersion: "1.5.1",
+    catalogVersion: "1.5.1",
     autoDeleteExpiredDeals: true,
     defaultDealDays: 7,
     contactEmail: "hello@souqmix.example",
@@ -29,6 +29,84 @@ window.SOUQMIX_APP_DATA = {
   ],
 
   products: [
+    {
+      id: "anker-100w-3port-gan-smart-charger",
+      asin: "B0FL2DR4TH",
+      category: "tech",
+      featured: true,
+      deal: true,
+      price: 218.89,
+      originalPrice: 279,
+      rating: 4.8,
+      reviews: 1680,
+      badge: {
+        ar: "خصم 22%",
+        en: "22% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "شاحن أنكر 100 واط GaN بـ 3 منافذ مع شاشة رقمية ذكية باللمس",
+        en: "Anker 100W Max 3-Port GaN USB-C Charger with Smart Display"
+      },
+      description: {
+        ar: "شاحن جداري فائق الصغر بقوة 100 واط وشاشة لعرض القدرة الحية لشحن اللابتوب والآيفون والآيباد بأمان.",
+        en: "Ultra-compact 100W 3-port GaN charger featuring a live power display for MacBook, iPad, and iPhone fast charging."
+      },
+      highlights: {
+        ar: [
+          "قدرة شحن إجمالية حتى 100 واط تكفي لأجهزة اللابتوب الحديثة.",
+          "شاشة ذكية باللمس تعرض توزيع الطاقة ودرجة الحرارة لحظيًا.",
+          "تقنية GaN بحجم مدمج مثالي للسفر والمكتب."
+        ],
+        en: [
+          "Up to 100W fast charging output for laptops, tablets, and phones.",
+          "Smart touch display shows real-time wattage distribution and protection status.",
+          "Compact GaN engineering designed for travel and desk setups."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/41iA1nTEdcL._AC_SL1000_.jpg",
+      addedAt: "2026-12-30T13:39:12Z",
+      expiresAt: "2027-01-09T20:59:59Z"
+    },
+    {
+      id: "logitech-m170-wireless-mouse",
+      asin: "B0BPP8M5JW",
+      category: "office",
+      featured: false,
+      deal: true,
+      price: 69,
+      originalPrice: 95,
+      rating: 4.5,
+      reviews: 18400,
+      badge: {
+        ar: "خصم 27%",
+        en: "27% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "ماوس لوجيتك M170 اللاسلكي المدمج بتوصيل USB فوري وبطارية 12 شهرًا",
+        en: "Logitech M170 Compact Wireless Mouse with USB Receiver"
+      },
+      description: {
+        ar: "ماوس عملي وخفيف للاستخدام اليومي مع مدى اتصال 2.4GHz مستقر وتوافق كامل مع ويندوز وماك.",
+        en: "Compact ambidextrous wireless mouse offering plug-and-play 2.4GHz USB reliability and up to 12-month battery life."
+      },
+      highlights: {
+        ar: [
+          "توصيل وتشغيل فوري خلال ثوانٍ عبر مستقبل USB صغير.",
+          "عمر بطارية يصل إلى 12 شهرًا ببطارية AA واحدة.",
+          "تصميم مريح يناسب اليد اليمنى واليسرى وسهل الحمل في حقيبة اللابتوب."
+        ],
+        en: [
+          "Instant plug-and-play setup via compact 2.4GHz USB nano receiver.",
+          "Up to 12 months of battery life from a single AA cell.",
+          "Ambidextrous pocket-ready shape ideal for Windows, macOS, and ChromeOS."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/21Tgq6XzViL._AC_SL1000_.jpg",
+      addedAt: "2026-12-30T13:39:13Z",
+      expiresAt: "2027-01-10T20:59:59Z"
+    },
     {
       id: "jbl-go-5-bluetooth-speaker",
       asin: "B0GPQ9J35S",
@@ -2447,7 +2525,7 @@ window.SOUQMIX_APP_DATA = {
       dealsSavedTag: (amt) => `توفير ${amt}`,
 
       exploreTitle: "كتالوج سوق ميكس",
-      exploreSub: "64 منتجًا وعرضًا منقّحًا ومرتبطًا مباشرة بصفحات Amazon.sa.",
+      exploreSub: "66 منتجًا وعرضًا منقّحًا ومرتبطًا مباشرة بصفحات Amazon.sa.",
       searchPlaceholder: "ابحث بالاسم أو الفئة أو الاستخدام...",
       sortLabel: "ترتيب المنتجات",
       sortFeatured: "مميز",
@@ -2538,7 +2616,7 @@ window.SOUQMIX_APP_DATA = {
       linkPrivacy: "سياسة الخصوصية",
       linkTerms: "الشروط وإفصاح الروابط التابعة",
       linkAdmin: "لوحة إدارة التطبيق (Admin)",
-      footerCopyright: "© 2026 سوق ميكس · v1.5.0",
+      footerCopyright: "© 2026 سوق ميكس · v1.5.1",
       footerDisclosure: "بصفتنا شريكًا في برنامج أمازون، نحقق عائدًا من عمليات الشراء المؤهلة دون أي تكلفة إضافية عليك.",
 
       sheetHighlightsTitle: "لماذا اخترناه؟",
@@ -2659,7 +2737,7 @@ window.SOUQMIX_APP_DATA = {
       dealsSavedTag: (amt) => `Save ${amt}`,
 
       exploreTitle: "Souq Mix catalog",
-      exploreSub: "64 curated products and deals linked directly to Amazon.sa.",
+      exploreSub: "66 curated products and deals linked directly to Amazon.sa.",
       searchPlaceholder: "Search by name, category, or use...",
       sortLabel: "Sort products",
       sortFeatured: "Featured",
@@ -2750,7 +2828,7 @@ window.SOUQMIX_APP_DATA = {
       linkPrivacy: "Privacy policy",
       linkTerms: "Terms & affiliate disclosure",
       linkAdmin: "App Admin Dashboard",
-      footerCopyright: "© 2026 Souq Mix · v1.5.0",
+      footerCopyright: "© 2026 Souq Mix · v1.5.1",
       footerDisclosure: "As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.",
 
       sheetHighlightsTitle: "Why we picked it",

@@ -1,71 +1,5 @@
 [
   {
-    "id": "anker-100w-3port-gan-smart-charger",
-    "asin": "B0FL2DR4TH",
-    "category": "tech",
-    "featured": true,
-    "deal": true,
-    "price": 218.89,
-    "originalPrice": 279,
-    "rating": 4.8,
-    "reviews": 1680,
-    "badge": { "ar": "خصم 22%", "en": "22% off", "tone": "accent" },
-    "title": {
-      "ar": "شاحن أنكر 100 واط GaN بـ 3 منافذ مع شاشة رقمية ذكية باللمس",
-      "en": "Anker 100W Max 3-Port GaN USB-C Charger with Smart Display"
-    },
-    "description": {
-      "ar": "شاحن جداري فائق الصغر بقوة 100 واط وشاشة لعرض القدرة الحية لشحن اللابتوب والآيفون والآيباد بأمان.",
-      "en": "Ultra-compact 100W 3-port GaN charger featuring a live power display for MacBook, iPad, and iPhone fast charging."
-    },
-    "highlights": {
-      "ar": [
-        "قدرة شحن إجمالية حتى 100 واط تكفي لأجهزة اللابتوب الحديثة.",
-        "شاشة ذكية باللمس تعرض توزيع الطاقة ودرجة الحرارة لحظيًا.",
-        "تقنية GaN بحجم مدمج مثالي للسفر والمكتب."
-      ],
-      "en": [
-        "Up to 100W fast charging output for laptops, tablets, and phones.",
-        "Smart touch display shows real-time wattage distribution and protection status.",
-        "Compact GaN engineering designed for travel and desk setups."
-      ]
-    },
-    "image": "https://m.media-amazon.com/images/I/41iA1nTEdcL._AC_SL1000_.jpg"
-  },
-  {
-    "id": "logitech-m170-wireless-mouse",
-    "asin": "B0BPP8M5JW",
-    "category": "office",
-    "featured": false,
-    "deal": true,
-    "price": 69,
-    "originalPrice": 95,
-    "rating": 4.5,
-    "reviews": 18400,
-    "badge": { "ar": "خصم 27%", "en": "27% off", "tone": "accent" },
-    "title": {
-      "ar": "ماوس لوجيتك M170 اللاسلكي المدمج بتوصيل USB فوري وبطارية 12 شهرًا",
-      "en": "Logitech M170 Compact Wireless Mouse with USB Receiver"
-    },
-    "description": {
-      "ar": "ماوس عملي وخفيف للاستخدام اليومي مع مدى اتصال 2.4GHz مستقر وتوافق كامل مع ويندوز وماك.",
-      "en": "Compact ambidextrous wireless mouse offering plug-and-play 2.4GHz USB reliability and up to 12-month battery life."
-    },
-    "highlights": {
-      "ar": [
-        "توصيل وتشغيل فوري خلال ثوانٍ عبر مستقبل USB صغير.",
-        "عمر بطارية يصل إلى 12 شهرًا ببطارية AA واحدة.",
-        "تصميم مريح يناسب اليد اليمنى واليسرى وسهل الحمل في حقيبة اللابتوب."
-      ],
-      "en": [
-        "Instant plug-and-play setup via compact 2.4GHz USB nano receiver.",
-        "Up to 12 months of battery life from a single AA cell.",
-        "Ambidextrous pocket-ready shape ideal for Windows, macOS, and ChromeOS."
-      ]
-    },
-    "image": "https://m.media-amazon.com/images/I/21Tgq6XzViL._AC_SL1000_.jpg"
-  },
-  {
     "id": "xiaomi-smart-band-7-amoled",
     "asin": "B0B2DK5YCP",
     "category": "fitness",
@@ -75,7 +9,11 @@
     "originalPrice": 219,
     "rating": 4.6,
     "reviews": 9820,
-    "badge": { "ar": "خصم 27%", "en": "27% off", "tone": "accent" },
+    "badge": {
+      "ar": "خصم 27%",
+      "en": "27% off",
+      "tone": "accent"
+    },
     "title": {
       "ar": "سوار شاومي الذكي Smart Band 7 بشاشة AMOLED ومقاومة ماء 5ATM",
       "en": "Xiaomi Smart Band 7 AMOLED Fitness Tracker 5ATM Waterproof"
@@ -108,7 +46,11 @@
     "originalPrice": 319,
     "rating": 4.6,
     "reviews": 7540,
-    "badge": { "ar": "خصم 22%", "en": "22% off", "tone": "accent" },
+    "badge": {
+      "ar": "خصم 22%",
+      "en": "22% off",
+      "tone": "accent"
+    },
     "title": {
       "ar": "ماكينة تشذيب اللحية والشعر فيليبس Series 5500 اللاسلكية القابلة للغسل",
       "en": "Philips Norelco Series 5500 Cordless Beard & Hair Trimmer"
@@ -141,7 +83,11 @@
     "originalPrice": 219,
     "rating": 4.5,
     "reviews": 5190,
-    "badge": { "ar": "خصم 23%", "en": "23% off", "tone": "accent" },
+    "badge": {
+      "ar": "خصم 23%",
+      "en": "23% off",
+      "tone": "accent"
+    },
     "title": {
       "ar": "ساعة كاسيو الكلاسيكية بعقارب وحركة كوارتز يابانية مقاومة للماء",
       "en": "Casio Collection Classic Analogue Quartz Water-Resistant Watch"
@@ -174,7 +120,11 @@
     "originalPrice": 799,
     "rating": 4.7,
     "reviews": 4380,
-    "badge": { "ar": "خصم 21%", "en": "21% off", "tone": "accent" },
+    "badge": {
+      "ar": "خصم 21%",
+      "en": "21% off",
+      "tone": "accent"
+    },
     "title": {
       "ar": "قلاية هوائية وفرن تيفال Easy Fry XXL بقوة 2000 واط سعة عائلية",
       "en": "Tefal Easy Fry & Grill Oven 9-in-1 2000W Family Capacity"
@@ -207,7 +157,11 @@
     "originalPrice": 445,
     "rating": 4.6,
     "reviews": 1240,
-    "badge": { "ar": "خصم 21%", "en": "21% off", "tone": "accent" },
+    "badge": {
+      "ar": "خصم 21%",
+      "en": "21% off",
+      "tone": "accent"
+    },
     "title": {
       "ar": "سماعة JBL Wind 3 المحمولة ببلوتوث وراديو FM وتثبيت للرحلات والدراجات",
       "en": "JBL Wind 3 Portable Bluetooth & FM Radio Handlebar Speaker"
@@ -240,7 +194,11 @@
     "originalPrice": 245,
     "rating": 4.7,
     "reviews": 14600,
-    "badge": { "ar": "خصم 20%", "en": "20% off", "tone": "accent" },
+    "badge": {
+      "ar": "خصم 20%",
+      "en": "20% off",
+      "tone": "accent"
+    },
     "title": {
       "ar": "واقي شمس نيتروجينا Ultra Sheer Dry-Touch بمعامل SPF 70 (عبوة 3 قطع)",
       "en": "Neutrogena Ultra Sheer Dry-Touch Sunscreen SPF 70 (3-Pack)"
@@ -273,7 +231,11 @@
     "originalPrice": 410,
     "rating": 4.6,
     "reviews": 5920,
-    "badge": { "ar": "خصم 22%", "en": "22% off", "tone": "accent" },
+    "badge": {
+      "ar": "خصم 22%",
+      "en": "22% off",
+      "tone": "accent"
+    },
     "title": {
       "ar": "كاميرا ويب لوجيتك C930e بدقة Full HD 1080p وزاوية عريضة 90° للاجتماعات",
       "en": "Logitech C930e 1080p Full HD Wide-Angle Business Webcam"
@@ -306,7 +268,11 @@
     "originalPrice": 429,
     "rating": 4.6,
     "reviews": 1390,
-    "badge": { "ar": "خصم 21%", "en": "21% off", "tone": "accent" },
+    "badge": {
+      "ar": "خصم 21%",
+      "en": "21% off",
+      "tone": "accent"
+    },
     "title": {
       "ar": "حذاء تدريب أندر آرمر Project Rock BSR 5 للنادي والتمارين المكثفة",
       "en": "Under Armour Project Rock BSR 5 Training Gym Shoes"
@@ -339,7 +305,11 @@
     "originalPrice": 479,
     "rating": 4.7,
     "reviews": 6840,
-    "badge": { "ar": "خصم 17%", "en": "17% off", "tone": "accent" },
+    "badge": {
+      "ar": "خصم 17%",
+      "en": "17% off",
+      "tone": "accent"
+    },
     "title": {
       "ar": "باور بانك أنكر 347 بسعة ضخمة 40,000mAh وشحن سريع USB-C للرحلات",
       "en": "Anker 347 PowerCore 40,000mAh High-Capacity USB-C Power Bank"
@@ -372,7 +342,11 @@
     "originalPrice": 299,
     "rating": 4.6,
     "reviews": 840,
-    "badge": { "ar": "خصم 20%", "en": "20% off", "tone": "accent" },
+    "badge": {
+      "ar": "خصم 20%",
+      "en": "20% off",
+      "tone": "accent"
+    },
     "title": {
       "ar": "ساعة كاسيو رجالية أنيقة بميناء أزرق وسوار معدني متين",
       "en": "Casio Gents Blue Dial Classic Quartz Wrist Watch"
@@ -405,7 +379,11 @@
     "originalPrice": 631,
     "rating": 4.8,
     "reviews": 2160,
-    "badge": { "ar": "خصم 16%", "en": "16% off", "tone": "accent" },
+    "badge": {
+      "ar": "خصم 16%",
+      "en": "16% off",
+      "tone": "accent"
+    },
     "title": {
       "ar": "ماوس لوجيتك G PRO 2 Lightspeed اللاسلكي الاحترافي أبيض متماثل",
       "en": "Logitech G PRO 2 Lightspeed Symmetrical Wireless Mouse"
@@ -438,7 +416,11 @@
     "originalPrice": 1249,
     "rating": 4.7,
     "reviews": 1120,
-    "badge": { "ar": "خصم 16%", "en": "16% off", "tone": "accent" },
+    "badge": {
+      "ar": "خصم 16%",
+      "en": "16% off",
+      "tone": "accent"
+    },
     "title": {
       "ar": "حقيبة سفر سامسونايت Paradiver Light كابين 55 سم بعجلات ووضعية ظهر 51 لتر",
       "en": "Samsonite Paradiver Light 55cm Wheeled Cabin Duffle Backpack 51L"
@@ -471,7 +453,11 @@
     "originalPrice": 1899,
     "rating": 4.7,
     "reviews": 8450,
-    "badge": { "ar": "خصم 18%", "en": "18% off", "tone": "accent" },
+    "badge": {
+      "ar": "خصم 18%",
+      "en": "18% off",
+      "tone": "accent"
+    },
     "title": {
       "ar": "نظارة الواقع المختلط ميتا كويست Meta Quest 3S سعة 128 جيجابايت",
       "en": "Meta Quest 3S 128GB All-in-One Mixed Reality Headset"
@@ -504,7 +490,11 @@
     "originalPrice": 2899,
     "rating": 4.8,
     "reviews": 740,
-    "badge": { "ar": "خصم 13%", "en": "13% off", "tone": "accent" },
+    "badge": {
+      "ar": "خصم 13%",
+      "en": "13% off",
+      "tone": "accent"
+    },
     "title": {
       "ar": "ساعة قارمن الرياضية Garmin Venu 4 مقاس 45 مم بشاشة AMOLED وبطارية 12 يومًا",
       "en": "Garmin Venu 4 45mm AMOLED GPS Smartwatch with 12-Day Battery"
