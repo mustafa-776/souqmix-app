@@ -4,7 +4,7 @@
    Skips /api/* requests and /downloads/*.apk binary downloads.
    ========================================================================== */
 
-const CACHE_NAME = "souqmix-app-v7";
+const CACHE_NAME = "souqmix-app-v8";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -55,7 +55,15 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
-  if (url.pathname.includes("/api/") || url.pathname.includes("/downloads/") || url.pathname.endsWith(".apk")) {
+  if (
+    url.pathname.includes("/api/") ||
+    url.pathname.includes("/downloads/") ||
+    url.pathname.endsWith(".apk") ||
+    url.pathname.endsWith(".aab") ||
+    url.pathname.endsWith(".zip") ||
+    url.pathname.endsWith(".xml") ||
+    url.pathname.endsWith(".txt")
+  ) {
     return;
   }
 

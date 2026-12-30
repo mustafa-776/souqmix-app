@@ -9,17 +9,27 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="سوق ميكس" />
+  <link rel="canonical" href="https://mustafa-776.github.io/souqmix-app/" />
+  <link rel="alternate" type="application/rss+xml" title="سوق ميكس — أحدث العروض" href="https://mustafa-776.github.io/souqmix-app/feed.xml" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_SA" />
+  <meta property="og:site_name" content="سوق ميكس | Souq Mix" />
+  <meta property="og:url" content="https://mustafa-776.github.io/souqmix-app/" />
   <meta property="og:title" content="تطبيق سوق ميكس | اختيارات وعروض Amazon.sa" />
-  <meta property="og:description" content="اختيارات عملية ومقارنة واضحة لأفضل منتجات Amazon.sa بالريال السعودي." />
-  <meta property="og:image" content="assets/img/og-banner.jpg" />
+  <meta property="og:description" content="اختيارات عملية ومقارنة واضحة لأفضل 64 منتجًا وعرضًا من Amazon.sa بالريال السعودي." />
+  <meta property="og:image" content="https://mustafa-776.github.io/souqmix-app/assets/img/og-banner.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="assets/img/og-banner.jpg" />
+  <meta name="twitter:title" content="تطبيق سوق ميكس | اختيارات وعروض Amazon.sa" />
+  <meta name="twitter:description" content="اختيارات عملية ومقارنة واضحة لأفضل 64 منتجًا وعرضًا من Amazon.sa بالريال السعودي." />
+  <meta name="twitter:image" content="https://mustafa-776.github.io/souqmix-app/assets/img/og-banner.jpg" />
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"سوق ميكس | Souq Mix","url":"https://mustafa-776.github.io/souqmix-app/","inLanguage":["ar","en"],"potentialAction":{"@type":"SearchAction","target":"https://mustafa-776.github.io/souqmix-app/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"سوق ميكس | Souq Mix","operatingSystem":"Android, iOS, Web (PWA)","applicationCategory":"ShoppingApplication","softwareVersion":"1.5.0","offers":{"@type":"Offer","price":"0","priceCurrency":"SAR"},"downloadUrl":"https://mustafa-776.github.io/souqmix-app/downloads/souqmix-android.apk","url":"https://mustafa-776.github.io/souqmix-app/"}</script>
 
   <!-- Preload local images so initial HTML document declares every local visual asset -->
   <link rel="preload" as="image" href="assets/icons/icon-192.png" />
@@ -175,9 +185,12 @@
 
     <!-- ==================== VIEW 2: DEALS ==================== -->
     <section class="app-view" id="view-deals" data-view="deals">
-      <div class="view-header">
-        <h2 class="view-title" data-i18n="dealsTitle">أبرز العروض والتخفيضات</h2>
-        <p class="view-sub" data-i18n="dealsSub">مقارنة شفافة بين السعر الحالي والسابق بالريال السعودي.</p>
+      <div class="view-header" style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;">
+        <div>
+          <h2 class="view-title" data-i18n="dealsTitle">أبرز العروض والتخفيضات</h2>
+          <p class="view-sub" data-i18n="dealsSub">مقارنة شفافة بين السعر الحالي والسابق بالريال السعودي.</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="shareDealsBtn">مشاركة العروض ↗</button>
       </div>
 
       <div class="deals-banner">
@@ -198,7 +211,7 @@
     <section class="app-view" id="view-explore" data-view="explore">
       <div class="view-header">
         <h2 class="view-title" data-i18n="exploreTitle">كتالوج سوق ميكس</h2>
-        <p class="view-sub" data-i18n="exploreSub">32 منتجًا وعرضًا منقّحًا ومرتبطًا مباشرة بصفحات Amazon.sa.</p>
+        <p class="view-sub" data-i18n="exploreSub">64 منتجًا وعرضًا منقّحًا ومرتبطًا مباشرة بصفحات Amazon.sa.</p>
       </div>
 
       <div class="chip-strip" id="exploreCategoryStrip" style="margin-bottom:14px;"></div>
@@ -359,16 +372,38 @@
               <span data-i18n="linkTerms">الشروط وإفصاح الروابط التابعة</span>
               <span aria-hidden="true">↗</span>
             </button>
+            <a class="legal-list-btn" href="download.html">
+              <span>صفحة تحميل التطبيق (APK &amp; PWA)</span>
+              <span aria-hidden="true">↗</span>
+            </a>
             <a class="legal-list-btn" href="admin.html">
               <span data-i18n="linkAdmin">لوحة إدارة التطبيق (Admin)</span>
               <span aria-hidden="true">↗</span>
             </a>
           </div>
         </article>
+
+        <!-- Viral Share App Card -->
+        <article class="hub-card hub-card--full" id="shareAppCard">
+          <h3>شارك تطبيق سوق ميكس مع أصدقائك</h3>
+          <p>ساعد أصدقاءك وعائلتك في اكتشاف أفضل عروض Amazon.sa بالريال السعودي ومقارنتها بسهولة.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+            <a class="btn btn-accent btn-sm" id="shareAppWhatsAppBtn" href="https://api.whatsapp.com/send/?text=" target="_blank" rel="noopener noreferrer">مشاركة واتساب</a>
+            <a class="btn btn-secondary btn-sm" id="shareAppTelegramBtn" href="https://t.me/share/url" target="_blank" rel="noopener noreferrer">تيليجرام</a>
+            <a class="btn btn-secondary btn-sm" id="shareAppXBtn" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer">𝕏 إكس</a>
+            <button type="button" class="btn btn-primary btn-sm" id="copyAppLinkBtn">نسخ رابط التطبيق</button>
+          </div>
+        </article>
       </div>
 
       <footer class="app-footer-note">
-        <span data-i18n="footerCopyright">© 2026 سوق ميكس · v1.4.0</span>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:6px;font-weight:700;">
+          <a href="deals.html" style="color:var(--accent);text-decoration:underline;">كل العروض</a>
+          <a href="download.html" style="color:var(--accent);text-decoration:underline;">تحميل التطبيق</a>
+          <a href="feed.xml" style="color:var(--accent);text-decoration:underline;">RSS</a>
+          <a href="sitemap.xml" style="color:var(--accent);text-decoration:underline;">خريطة الموقع</a>
+        </div>
+        <span data-i18n="footerCopyright">© 2026 سوق ميكس · v1.5.0</span>
         <span data-i18n="footerDisclosure">بصفتنا شريكًا في برنامج أمازون، نحقق عائدًا من عمليات الشراء المؤهلة دون أي تكلفة إضافية عليك.</span>
       </footer>
     </section>

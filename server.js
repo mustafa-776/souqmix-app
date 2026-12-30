@@ -15,6 +15,7 @@ const vm = require("node:vm");
 const PORT = Number(process.env.PORT) || 8080;
 const HOST = "0.0.0.0";
 const PUBLIC_DIR = path.resolve(__dirname, "public");
+const DIST_DIR = path.resolve(__dirname, "dist");
 const DATA_STORE_DIR = process.env.SOUQMIX_DATA_DIR || "/tmp/souqmix-app-data";
 
 const MIME_TYPES = {
@@ -22,6 +23,8 @@ const MIME_TYPES = {
   ".css": "text/css; charset=utf-8",
   ".js": "application/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
   ".webmanifest": "application/manifest+json; charset=utf-8",
   ".svg": "image/svg+xml",
   ".png": "image/png",
@@ -32,7 +35,7 @@ const MIME_TYPES = {
   ".apk": "application/vnd.android.package-archive"
 };
 
-const COMPRESSIBLE = new Set([".html", ".css", ".js", ".json", ".webmanifest", ".svg"]);
+const COMPRESSIBLE = new Set([".html", ".css", ".js", ".json", ".xml", ".txt", ".webmanifest", ".svg"]);
 
 function loadCatalogData() {
   const catalogPath = path.join(PUBLIC_DIR, "data", "catalog.js");
@@ -431,7 +434,7 @@ const server = http.createServer((req, res) => {
   let relPath = decodeURIComponent(url.pathname);
   if (relPath === "/") relPath = "/index.html";
 
-  // Strictly block path traversal
+  // Strictly block path traversal in PUBLIC_DIR
   const resolved = path.resolve(PUBLIC_DIR, "." + relPath);
   if (!resolved.startsWith(PUBLIC_DIR + path.sep) && resolved !== path.join(PUBLIC_DIR, "index.html")) {
     return sendJson(res, 403, { ok: false, error: "Forbidden" });
@@ -439,6 +442,12 @@ const server = http.createServer((req, res) => {
 
   if (fs.existsSync(resolved) && fs.statSync(resolved).isFile()) {
     return serveFile(req, res, resolved);
+  }
+
+  // Fallback to built dist/ for generated SEO pages, sitemap, RSS, JSON feeds
+  const resolvedDist = path.resolve(DIST_DIR, "." + relPath);
+  if (resolvedDist.startsWith(DIST_DIR + path.sep) && fs.existsSync(resolvedDist) && fs.statSync(resolvedDist).isFile()) {
+    return serveFile(req, res, resolvedDist);
   }
 
   // Missing explicit assets / downloads return real 404

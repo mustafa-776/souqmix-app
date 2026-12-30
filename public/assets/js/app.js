@@ -120,6 +120,11 @@
   const initialLangParam = urlParams.get("lang");
   const initialTabParam = urlParams.get("tab");
   const sharedListParam = urlParams.get("list");
+  const initialProductParam = urlParams.get("product");
+  const initialCatParam = urlParams.get("cat");
+  const initialQueryParam = urlParams.get("q");
+  const initialInstallParam = urlParams.get("install");
+  let pendingDeepProductId = initialProductParam ? initialProductParam.trim() : null;
 
   const storedFavs = readStore(KEYS.favorites, []).filter((id) => PRODUCTS.some((p) => p.id === id));
   const favSet = new Set(storedFavs);
@@ -137,6 +142,11 @@
     }
   }
 
+  const validCatParam =
+    initialCatParam && (initialCatParam === "all" || initialCatParam === "favorites" || CATEGORIES.some((c) => c.id === initialCatParam))
+      ? initialCatParam
+      : null;
+
   const state = {
     lang: initialLangParam === "en" || initialLangParam === "ar"
       ? initialLangParam
@@ -144,14 +154,16 @@
         ? "en"
         : "ar",
     theme: readStore(KEYS.theme, "light") === "dark" ? "dark" : "light",
-    tab: sharedListImported
+    tab: sharedListImported || initialInstallParam === "1"
       ? "saved"
-      : VALID_TABS.has(initialTabParam)
-        ? initialTabParam
-        : "home",
+      : validCatParam || initialQueryParam
+        ? "explore"
+        : VALID_TABS.has(initialTabParam)
+          ? initialTabParam
+          : "home",
     dealFilter: "all", // all | pct35 | under100
-    category: "all",   // all | favorites | categoryId
-    search: "",
+    category: validCatParam || "all",   // all | favorites | categoryId
+    search: initialQueryParam ? initialQueryParam.trim() : "",
     sort: "featured",
     minRating: 0,
     maxPrice: maxPriceCeiling,
@@ -873,6 +885,12 @@
     const isComp = state.compare.includes(item.id);
     const saved = item.originalPrice && item.originalPrice > item.price ? item.originalPrice - item.price : 0;
     const url = amazonUrl(item.asin);
+    const publicBase = window.location.origin.includes("github.io")
+      ? "https://mustafa-776.github.io/souqmix-app"
+      : window.location.href.split("?")[0].split("#")[0].replace(/\/index\.html$/, "").replace(/\/$/, "");
+    const productPageUrl = `${publicBase}/p/${encodeURIComponent(item.id)}.html`;
+    const shareText = `${item.title[state.lang]} — ${formatMoney(item.price)}`;
+    const waProductHref = `https://api.whatsapp.com/send/?text=${encodeURIComponent(`${shareText}\n${productPageUrl}`)}`;
 
     if (bodyEl) {
       bodyEl.innerHTML = `
@@ -902,17 +920,37 @@
           <button type="button" class="btn btn-secondary btn-sm" data-compare-toggle="${esc(item.id)}" aria-pressed="${isComp ? "true" : "false"}">${esc(isComp ? t("sheetInCompare") : t("sheetAddCompare"))}</button>
           <button type="button" class="btn btn-secondary btn-sm" id="sheetShareProductBtn">${esc(t("sheetShare"))}</button>
         </div>
+        <div style="display:flex;gap:8px;margin-bottom:8px;">
+          <a class="btn btn-secondary btn-sm" style="flex:1;" href="${esc(waProductHref)}" target="_blank" rel="noopener noreferrer" id="sheetWhatsAppShareBtn">${esc(t("whatsAppText"))}</a>
+          <a class="btn btn-secondary btn-sm" style="flex:1;" href="p/${encodeURIComponent(item.id)}.html">${state.lang === "ar" ? "رابط الصفحة ↗" : "Product page ↗"}</a>
+        </div>
         <a class="btn btn-accent btn-block" href="${url}" target="_blank" rel="noopener noreferrer sponsored" data-amazon-product="${esc(item.id)}">${esc(t("sheetBuyAmazon"))}</a>
       `;
       attachFallbackHandlers(bodyEl);
-      document.getElementById("sheetShareProductBtn")?.addEventListener("click", () => {
+      document.getElementById("sheetWhatsAppShareBtn")?.addEventListener("click", () => {
         window.__souqmixTrack?.("share", {
           productId: item.id,
           asin: item.asin,
+          channel: "whatsapp",
           title: item.title?.ar || item.title?.en || item.id,
           category: item.category
         });
-        copyText(`${item.title[state.lang]} — ${formatMoney(item.price)}\n${url}`);
+      });
+      document.getElementById("sheetShareProductBtn")?.addEventListener("click", async () => {
+        window.__souqmixTrack?.("share", {
+          productId: item.id,
+          asin: item.asin,
+          channel: "native_or_copy",
+          title: item.title?.ar || item.title?.en || item.id,
+          category: item.category
+        });
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: item.title[state.lang], text: shareText, url: productPageUrl });
+            return;
+          } catch {}
+        }
+        copyText(`${shareText}\n${productPageUrl}`);
       });
     }
 
@@ -1151,7 +1189,11 @@
 
     applyLocale();
     renderActiveView();
-    if (state.openSheetId === "productSheet" && state.activeProductId) {
+    if (pendingDeepProductId && PRODUCTS.some((p) => p.id === pendingDeepProductId)) {
+      const targetId = pendingDeepProductId;
+      pendingDeepProductId = null;
+      openProductSheet(targetId);
+    } else if (state.openSheetId === "productSheet" && state.activeProductId) {
       if (PRODUCTS.some((p) => p.id === state.activeProductId)) {
         openProductSheet(state.activeProductId);
       } else {
@@ -1408,6 +1450,55 @@
       );
       e.target.reset();
     });
+    // Viral share links (deals hub + share app card)
+    const publicBaseUrl = window.location.origin.includes("github.io")
+      ? "https://mustafa-776.github.io/souqmix-app"
+      : window.location.href.split("?")[0].split("#")[0].replace(/\/index\.html$/, "").replace(/\/$/, "");
+    const updateShareLinks = () => {
+      const dealsUrl = `${publicBaseUrl}/deals.html`;
+      const appUrl = `${publicBaseUrl}/download.html`;
+      const appShareMsg =
+        state.lang === "ar"
+          ? `تطبيق سوق ميكس — أفضل ${PRODUCTS.length} منتج وعرض من Amazon.sa بالريال السعودي مع مقارنة ذكية:`
+          : `Souq Mix App — ${PRODUCTS.length} curated Amazon.sa picks & deals in SAR:`;
+      const waBtn = document.getElementById("shareAppWhatsAppBtn");
+      const tgBtn = document.getElementById("shareAppTelegramBtn");
+      const xBtn = document.getElementById("shareAppXBtn");
+      if (waBtn) waBtn.href = `https://api.whatsapp.com/send/?text=${encodeURIComponent(`${appShareMsg}\n${appUrl}`)}`;
+      if (tgBtn) tgBtn.href = `https://t.me/share/url?url=${encodeURIComponent(appUrl)}&text=${encodeURIComponent(appShareMsg)}`;
+      if (xBtn) xBtn.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(appShareMsg)}&url=${encodeURIComponent(appUrl)}`;
+      return { dealsUrl, appUrl, appShareMsg };
+    };
+    updateShareLinks();
+    document.getElementById("shareDealsBtn")?.addEventListener("click", async () => {
+      const { dealsUrl } = updateShareLinks();
+      const text =
+        state.lang === "ar"
+          ? "تصفح أحدث عروض وتخفيضات Amazon.sa بالريال السعودي على سوق ميكس"
+          : "Browse the latest curated Amazon.sa deals in SAR on Souq Mix";
+      window.__souqmixTrack?.("share", { channel: "deals_hub" });
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "سوق ميكس | العروض", text, url: dealsUrl });
+          return;
+        } catch {}
+      }
+      copyText(`${text}\n${dealsUrl}`);
+    });
+    document.getElementById("shareAppWhatsAppBtn")?.addEventListener("click", () => {
+      window.__souqmixTrack?.("share", { channel: "app_whatsapp" });
+    });
+    document.getElementById("shareAppTelegramBtn")?.addEventListener("click", () => {
+      window.__souqmixTrack?.("share", { channel: "app_telegram" });
+    });
+    document.getElementById("shareAppXBtn")?.addEventListener("click", () => {
+      window.__souqmixTrack?.("share", { channel: "app_x" });
+    });
+    document.getElementById("copyAppLinkBtn")?.addEventListener("click", () => {
+      const { appUrl } = updateShareLinks();
+      window.__souqmixTrack?.("share", { channel: "app_copy" });
+      copyText(appUrl);
+    });
   }
 
   function registerServiceWorker() {
@@ -1418,9 +1509,21 @@
 
   function init() {
     applyLocale();
-    switchTab(state.tab, { preserveScroll: true });
+    if (state.search) {
+      const exploreInp = document.getElementById("exploreSearch");
+      if (exploreInp) exploreInp.value = state.search;
+    }
+    switchTab(state.tab, {
+      preserveScroll: true,
+      scrollToInstall: initialInstallParam === "1"
+    });
     bindEvents();
     registerServiceWorker();
+    if (pendingDeepProductId && PRODUCTS.some((p) => p.id === pendingDeepProductId)) {
+      const targetId = pendingDeepProductId;
+      pendingDeepProductId = null;
+      openProductSheet(targetId);
+    }
     setTimeout(() => {
       window.__souqmixTrack?.("visit", { tab: state.tab });
     }, 120);

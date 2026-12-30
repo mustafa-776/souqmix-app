@@ -1,0 +1,530 @@
+[
+  {
+    "id": "anker-100w-3port-gan-smart-charger",
+    "asin": "B0FL2DR4TH",
+    "category": "tech",
+    "featured": true,
+    "deal": true,
+    "price": 218.89,
+    "originalPrice": 279,
+    "rating": 4.8,
+    "reviews": 1680,
+    "badge": { "ar": "خصم 22%", "en": "22% off", "tone": "accent" },
+    "title": {
+      "ar": "شاحن أنكر 100 واط GaN بـ 3 منافذ مع شاشة رقمية ذكية باللمس",
+      "en": "Anker 100W Max 3-Port GaN USB-C Charger with Smart Display"
+    },
+    "description": {
+      "ar": "شاحن جداري فائق الصغر بقوة 100 واط وشاشة لعرض القدرة الحية لشحن اللابتوب والآيفون والآيباد بأمان.",
+      "en": "Ultra-compact 100W 3-port GaN charger featuring a live power display for MacBook, iPad, and iPhone fast charging."
+    },
+    "highlights": {
+      "ar": [
+        "قدرة شحن إجمالية حتى 100 واط تكفي لأجهزة اللابتوب الحديثة.",
+        "شاشة ذكية باللمس تعرض توزيع الطاقة ودرجة الحرارة لحظيًا.",
+        "تقنية GaN بحجم مدمج مثالي للسفر والمكتب."
+      ],
+      "en": [
+        "Up to 100W fast charging output for laptops, tablets, and phones.",
+        "Smart touch display shows real-time wattage distribution and protection status.",
+        "Compact GaN engineering designed for travel and desk setups."
+      ]
+    },
+    "image": "https://m.media-amazon.com/images/I/41iA1nTEdcL._AC_SL1000_.jpg"
+  },
+  {
+    "id": "logitech-m170-wireless-mouse",
+    "asin": "B0BPP8M5JW",
+    "category": "office",
+    "featured": false,
+    "deal": true,
+    "price": 69,
+    "originalPrice": 95,
+    "rating": 4.5,
+    "reviews": 18400,
+    "badge": { "ar": "خصم 27%", "en": "27% off", "tone": "accent" },
+    "title": {
+      "ar": "ماوس لوجيتك M170 اللاسلكي المدمج بتوصيل USB فوري وبطارية 12 شهرًا",
+      "en": "Logitech M170 Compact Wireless Mouse with USB Receiver"
+    },
+    "description": {
+      "ar": "ماوس عملي وخفيف للاستخدام اليومي مع مدى اتصال 2.4GHz مستقر وتوافق كامل مع ويندوز وماك.",
+      "en": "Compact ambidextrous wireless mouse offering plug-and-play 2.4GHz USB reliability and up to 12-month battery life."
+    },
+    "highlights": {
+      "ar": [
+        "توصيل وتشغيل فوري خلال ثوانٍ عبر مستقبل USB صغير.",
+        "عمر بطارية يصل إلى 12 شهرًا ببطارية AA واحدة.",
+        "تصميم مريح يناسب اليد اليمنى واليسرى وسهل الحمل في حقيبة اللابتوب."
+      ],
+      "en": [
+        "Instant plug-and-play setup via compact 2.4GHz USB nano receiver.",
+        "Up to 12 months of battery life from a single AA cell.",
+        "Ambidextrous pocket-ready shape ideal for Windows, macOS, and ChromeOS."
+      ]
+    },
+    "image": "https://m.media-amazon.com/images/I/21Tgq6XzViL._AC_SL1000_.jpg"
+  },
+  {
+    "id": "xiaomi-smart-band-7-amoled",
+    "asin": "B0B2DK5YCP",
+    "category": "fitness",
+    "featured": true,
+    "deal": true,
+    "price": 159,
+    "originalPrice": 219,
+    "rating": 4.6,
+    "reviews": 9820,
+    "badge": { "ar": "خصم 27%", "en": "27% off", "tone": "accent" },
+    "title": {
+      "ar": "سوار شاومي الذكي Smart Band 7 بشاشة AMOLED ومقاومة ماء 5ATM",
+      "en": "Xiaomi Smart Band 7 AMOLED Fitness Tracker 5ATM Waterproof"
+    },
+    "description": {
+      "ar": "متتبع لياقة خفيف بشاشة AMOLED قياس 1.62 بوصة وأكثر من 100 وضع رياضي مع تتبع النوم والنبض.",
+      "en": "Slim fitness band with a 1.62-inch AMOLED screen, 100+ workout modes, SpO2 monitoring, and 5ATM water resistance."
+    },
+    "highlights": {
+      "ar": [
+        "شاشة AMOLED واضحة قياس 1.62 بوصة مع دعم Always-On Display.",
+        "أكثر من 100 وضع رياضي ومقاومة ماء حتى عمق 50 مترًا (5ATM).",
+        "بطارية طويلة العمر مع شحن مغناطيسي سريع وتوافق iOS وAndroid."
+      ],
+      "en": [
+        "Crisp 1.62-inch AMOLED display with Always-On Display support.",
+        "100+ sports modes paired with 5ATM water resistance for swimming.",
+        "Long battery life, magnetic snap charging, and iOS/Android sync."
+      ]
+    },
+    "image": "https://m.media-amazon.com/images/I/31RFKga9aAL._AC_SL1000_.jpg"
+  },
+  {
+    "id": "philips-norelco-5500-beard-trimmer",
+    "asin": "B07L4JWWTM",
+    "category": "beauty",
+    "featured": true,
+    "deal": true,
+    "price": 249,
+    "originalPrice": 319,
+    "rating": 4.6,
+    "reviews": 7540,
+    "badge": { "ar": "خصم 22%", "en": "22% off", "tone": "accent" },
+    "title": {
+      "ar": "ماكينة تشذيب اللحية والشعر فيليبس Series 5500 اللاسلكية القابلة للغسل",
+      "en": "Philips Norelco Series 5500 Cordless Beard & Hair Trimmer"
+    },
+    "description": {
+      "ar": "ماكينة دقيقة بشفرات ذاتية الشحذ قابلة للغسل بالكامل دون الحاجة لتزييت مع تحكم متعدد الأطوال.",
+      "en": "Washable cordless trimmer with dual-sharpened steel blades, adjustable precision lengths, and zero oil maintenance."
+    },
+    "highlights": {
+      "ar": [
+        "تقنية DualCut لقص متساوٍ وسريع من تمريرة واحدة.",
+        "قابلة للغسل تحت الماء بالكامل بدون حاجة لزيت شفرات.",
+        "تشغيل لاسلكي عملي مع أمشاط تشذيب متعددة الأطوال."
+      ],
+      "en": [
+        "Dual-sided precision blades lift and cut hairs evenly in one pass.",
+        "Fully washable head for quick rinsing — no blade oil needed.",
+        "Cordless battery convenience with multi-length beard and hair guards."
+      ]
+    },
+    "image": "https://m.media-amazon.com/images/I/41-P2jngPVL._AC_SL1000_.jpg"
+  },
+  {
+    "id": "casio-classic-stainless-quartz-watch",
+    "asin": "B00GP05BVW",
+    "category": "fashion",
+    "featured": false,
+    "deal": true,
+    "price": 169,
+    "originalPrice": 219,
+    "rating": 4.5,
+    "reviews": 5190,
+    "badge": { "ar": "خصم 23%", "en": "23% off", "tone": "accent" },
+    "title": {
+      "ar": "ساعة كاسيو الكلاسيكية بعقارب وحركة كوارتز يابانية مقاومة للماء",
+      "en": "Casio Collection Classic Analogue Quartz Water-Resistant Watch"
+    },
+    "description": {
+      "ar": "تصميم أنيق وخالد يناسب الدوام والمناسبات اليومية بدقة حركة كوارتز يابانية موثوقة.",
+      "en": "Timeless everyday analogue watch powered by reliable Japanese quartz movement with water-resistant construction."
+    },
+    "highlights": {
+      "ar": [
+        "حركة كوارتز يابانية عالية الدقة وسهلة القراءة.",
+        "مقاومة للاستخدام اليومي ورذاذ الماء.",
+        "مظهر كلاسيكي عملي يسهل تنسيقه مع الملابس الرسمية والكاجوال."
+      ],
+      "en": [
+        "Accurate Japanese quartz analogue movement with clean dial.",
+        "Water-resistant build suited for reliable daily wear.",
+        "Versatile classic styling for office and casual outfits."
+      ]
+    },
+    "image": "https://m.media-amazon.com/images/I/41iR8ITO+KL._AC_SL1000_.jpg"
+  },
+  {
+    "id": "tefal-easy-fry-grill-xxl-2000w",
+    "asin": "B09CQBF1TQ",
+    "category": "home",
+    "featured": true,
+    "deal": true,
+    "price": 629,
+    "originalPrice": 799,
+    "rating": 4.7,
+    "reviews": 4380,
+    "badge": { "ar": "خصم 21%", "en": "21% off", "tone": "accent" },
+    "title": {
+      "ar": "قلاية هوائية وفرن تيفال Easy Fry XXL بقوة 2000 واط سعة عائلية",
+      "en": "Tefal Easy Fry & Grill Oven 9-in-1 2000W Family Capacity"
+    },
+    "description": {
+      "ar": "جهاز متعدد الاستخدامات يجمع القلي الهوائي والشواء والتحميص لوجبات عائلية مقرمشة بأقل زيت.",
+      "en": "High-power 2000W multi-function air fryer oven combining crisping, grilling, roasting, and baking for families."
+    },
+    "highlights": {
+      "ar": [
+        "قدرة عالية 2000 واط لطهي سريع وتوزيع حرارة متساوٍ.",
+        "سعة عائلية كبيرة تناسب تحضير عدة أطباق دفعة واحدة.",
+        "برامج طهي جاهزة تقلل الحاجة إلى الزيت وتحفظ القرمشة."
+      ],
+      "en": [
+        "Powerful 2000W heating delivers crisp golden results quickly.",
+        "Generous family capacity handles multi-tray meals effortlessly.",
+        "Preset cooking programs let you air fry, grill, bake, and roast."
+      ]
+    },
+    "image": "https://m.media-amazon.com/images/I/41wTMU3Aq6L._AC_SL1000_.jpg"
+  },
+  {
+    "id": "jbl-wind-3-fm-bluetooth-speaker",
+    "asin": "B0C37SMRQF",
+    "category": "tech",
+    "featured": false,
+    "deal": true,
+    "price": 352.33,
+    "originalPrice": 445,
+    "rating": 4.6,
+    "reviews": 1240,
+    "badge": { "ar": "خصم 21%", "en": "21% off", "tone": "accent" },
+    "title": {
+      "ar": "سماعة JBL Wind 3 المحمولة ببلوتوث وراديو FM وتثبيت للرحلات والدراجات",
+      "en": "JBL Wind 3 Portable Bluetooth & FM Radio Handlebar Speaker"
+    },
+    "description": {
+      "ar": "مكبر صوت مخصص للخارج والدراجات والرحلات مع شاشة LED ومشابك تثبيت ومقاومة الماء IP67.",
+      "en": "Outdoor-ready portable speaker featuring Bluetooth, built-in FM radio, LED display, handlebar mount, and IP67 rating."
+    },
+    "highlights": {
+      "ar": [
+        "مقاومة ماء وغبار IP67 مثالية للاستخدام الخارجي والرحلات.",
+        "تدعم بلوتوث وراديو FM وتشغيل مباشر مع مشبك تثبيت مدمج.",
+        "أوضاع صوت مختلفة تناسب الداخل والهواء الطلق."
+      ],
+      "en": [
+        "IP67 waterproof and dustproof enclosure built for outdoor rides.",
+        "Supports Bluetooth streaming, FM radio, and secure handlebar mounting.",
+        "Switchable EQ modes tailored for sport and bass playback."
+      ]
+    },
+    "image": "https://m.media-amazon.com/images/I/41mNXU39tBL._AC_SL1000_.jpg"
+  },
+  {
+    "id": "neutrogena-ultra-sheer-spf70-3pack",
+    "asin": "B01LTI056K",
+    "category": "beauty",
+    "featured": true,
+    "deal": true,
+    "price": 195.25,
+    "originalPrice": 245,
+    "rating": 4.7,
+    "reviews": 14600,
+    "badge": { "ar": "خصم 20%", "en": "20% off", "tone": "accent" },
+    "title": {
+      "ar": "واقي شمس نيتروجينا Ultra Sheer Dry-Touch بمعامل SPF 70 (عبوة 3 قطع)",
+      "en": "Neutrogena Ultra Sheer Dry-Touch Sunscreen SPF 70 (3-Pack)"
+    },
+    "description": {
+      "ar": "حماية عالية واسعة الطيف ضد أشعة الشمس بلمسة جافة غير دهنية ومقاومة للماء، عبوة اقتصادية من 3 قطع.",
+      "en": "Lightweight broad-spectrum SPF 70 sunscreen with non-greasy Dry-Touch finish and water resistance in a value 3-pack."
+    },
+    "highlights": {
+      "ar": [
+        "تركيبة Dry-Touch سريعة الامتصاص بدون لمعان دهني أو ثقل.",
+        "حماية واسعة الطيف UVA/UVB مثالية لأجواء المملكة المشمسة.",
+        "عبوة اقتصادية 3 قطع مناسبة للعائلة والسفر."
+      ],
+      "en": [
+        "Fast-absorbing Dry-Touch finish leaves no greasy shine.",
+        "Broad-spectrum UVA/UVB SPF 70 shield ideal for sunny climates.",
+        "Value 3-pack travel-ready tubes for family daily protection."
+      ]
+    },
+    "image": "https://m.media-amazon.com/images/I/41IA5dtTPsL._AC_SL1000_.jpg"
+  },
+  {
+    "id": "logitech-c930e-hd-business-webcam",
+    "asin": "B07NDZ5PZH",
+    "category": "office",
+    "featured": true,
+    "deal": true,
+    "price": 319,
+    "originalPrice": 410,
+    "rating": 4.6,
+    "reviews": 5920,
+    "badge": { "ar": "خصم 22%", "en": "22% off", "tone": "accent" },
+    "title": {
+      "ar": "كاميرا ويب لوجيتك C930e بدقة Full HD 1080p وزاوية عريضة 90° للاجتماعات",
+      "en": "Logitech C930e 1080p Full HD Wide-Angle Business Webcam"
+    },
+    "description": {
+      "ar": "كاميرا اجتماعات احترافية بعدسة زجاجية وزاوية رؤية 90 درجة وتصحيح تلقائي للإضاءة ومايكروفون مزدوج.",
+      "en": "Pro-grade 1080p webcam with 90-degree wide field of view, RightLight 2 auto adjustment, and dual stereo mics."
+    },
+    "highlights": {
+      "ar": [
+        "فيديو Full HD 1080p حاد مع زاوية رؤية عريضة 90 درجة.",
+        "تقنية تصحيح إضاءة ذكية وميكروفونان مدمجان لعزل الضوضاء.",
+        "توافق فوري مع Zoom وMicrosoft Teams وGoogle Meet."
+      ],
+      "en": [
+        "Sharp 1080p Full HD glass lens with 90-degree wide framing.",
+        "RightLight 2 auto-balance and dual omnidirectional microphones.",
+        "Plug-and-play compatibility across Zoom, Teams, and Google Meet."
+      ]
+    },
+    "image": "https://m.media-amazon.com/images/I/41ZPerxzMAL._AC_SL1000_.jpg"
+  },
+  {
+    "id": "under-armour-project-rock-bsr5",
+    "asin": "B0D2JHKPCQ",
+    "category": "fitness",
+    "featured": false,
+    "deal": true,
+    "price": 337.61,
+    "originalPrice": 429,
+    "rating": 4.6,
+    "reviews": 1390,
+    "badge": { "ar": "خصم 21%", "en": "21% off", "tone": "accent" },
+    "title": {
+      "ar": "حذاء تدريب أندر آرمر Project Rock BSR 5 للنادي والتمارين المكثفة",
+      "en": "Under Armour Project Rock BSR 5 Training Gym Shoes"
+    },
+    "description": {
+      "ar": "حذاء تمارين عالية الشدة بقاعدة ثابتة لرفع الأثقال وتوسيد مريح للجري السريع داخل النادي.",
+      "en": "Versatile gym trainer combining UA TriBase stability for lifting with responsive cushioning for HIIT sessions."
+    },
+    "highlights": {
+      "ar": [
+        "ثبات عالٍ أثناء تمارين القوة ورفع الأثقال بفضل نعل TriBase.",
+        "توسيد متوازن يمتص الصدمات في التمارين المتفجرة والجري القصير.",
+        "جزء علوي شبكي متين يسمح بالتهوية طوال التمرين."
+      ],
+      "en": [
+        "TriBase outsole maximizes ground contact and stability on heavy lifts.",
+        "Charged Cushioning midsole absorbs shock during agile drills.",
+        "Breathable durable upper built to withstand intense gym sessions."
+      ]
+    },
+    "image": "https://m.media-amazon.com/images/I/310puck2CjL._AC_SL1000_.jpg"
+  },
+  {
+    "id": "anker-347-powercore-40k-usbc",
+    "asin": "B09VP9QJSS",
+    "category": "tech",
+    "featured": true,
+    "deal": true,
+    "price": 399,
+    "originalPrice": 479,
+    "rating": 4.7,
+    "reviews": 6840,
+    "badge": { "ar": "خصم 17%", "en": "17% off", "tone": "accent" },
+    "title": {
+      "ar": "باور بانك أنكر 347 بسعة ضخمة 40,000mAh وشحن سريع USB-C للرحلات",
+      "en": "Anker 347 PowerCore 40,000mAh High-Capacity USB-C Power Bank"
+    },
+    "description": {
+      "ar": "بطارية متنقلة ضخمة تشحن هاتفك عدة أيام متواصلة مع 4 منافذ USB-C وUSB-A ونظام حماية MultiProtect.",
+      "en": "Ultra-high-capacity 40,000mAh battery pack with 30W USB-C charging, 4 output ports, and ActiveShield safety."
+    },
+    "highlights": {
+      "ar": [
+        "سعة عملاقة 40,000mAh تكفي لشحن الهواتف حتى 8 مرات تقريبًا.",
+        "4 منافذ (2 USB-C و2 USB-A) لشحن عدة أجهزة في نفس الوقت.",
+        "مثالية للرحلات البرية والسفر الطويل مع حماية كاملة للحرارة."
+      ],
+      "en": [
+        "Massive 40,000mAh capacity keeps devices powered for multi-day trips.",
+        "Four ports (2 USB-C, 2 USB-A) charge multiple devices concurrently.",
+        "ActiveShield temperature monitoring ensures safe fast charging."
+      ]
+    },
+    "image": "https://m.media-amazon.com/images/I/313rmYe+cuL._AC_SL1000_.jpg"
+  },
+  {
+    "id": "casio-blue-sunburst-gents-watch",
+    "asin": "B0F37R5LPJ",
+    "category": "fashion",
+    "featured": false,
+    "deal": true,
+    "price": 239,
+    "originalPrice": 299,
+    "rating": 4.6,
+    "reviews": 840,
+    "badge": { "ar": "خصم 20%", "en": "20% off", "tone": "accent" },
+    "title": {
+      "ar": "ساعة كاسيو رجالية أنيقة بميناء أزرق وسوار معدني متين",
+      "en": "Casio Gents Blue Dial Classic Quartz Wrist Watch"
+    },
+    "description": {
+      "ar": "ساعة رجالية عصرية بميناء أزرق جذاب وحركة كوارتز دقيقة مثالية للإطلالات اليومية والهدايا.",
+      "en": "Sharp men's quartz wristwatch featuring a striking blue dial and classic everyday durability."
+    },
+    "highlights": {
+      "ar": [
+        "ميناء أزرق بارز يضفي لمسة عصرية وأنيقة.",
+        "حركة كوارتز يابانية دقيقة بعمر بطارية طويل.",
+        "خيار مثالي كهدية عملية للعمل والمناسبات."
+      ],
+      "en": [
+        "Refined blue dial pairs effortlessly with smart or casual wear.",
+        "Reliable Japanese quartz movement with long battery endurance.",
+        "Durable finish makes it a dependable daily watch or gift."
+      ]
+    },
+    "image": "https://m.media-amazon.com/images/I/41f6b8XBB+L._AC_SL1000_.jpg"
+  },
+  {
+    "id": "logitech-g-pro-2-lightspeed-mouse",
+    "asin": "B0CJ4QM7R7",
+    "category": "office",
+    "featured": true,
+    "deal": true,
+    "price": 529,
+    "originalPrice": 631,
+    "rating": 4.8,
+    "reviews": 2160,
+    "badge": { "ar": "خصم 16%", "en": "16% off", "tone": "accent" },
+    "title": {
+      "ar": "ماوس لوجيتك G PRO 2 Lightspeed اللاسلكي الاحترافي أبيض متماثل",
+      "en": "Logitech G PRO 2 Lightspeed Symmetrical Wireless Mouse"
+    },
+    "description": {
+      "ar": "ماوس لاسلكي خفيف الوزن بمستشعر HERO 2 عالي الدقة وزمن استجابة فائق للأعمال الإبداعية والألعاب.",
+      "en": "Lightweight symmetrical wireless mouse with Lightspeed connectivity, HERO 2 sensor precision, and crisp switches."
+    },
+    "highlights": {
+      "ar": [
+        "اتصال لاسلكي Lightspeed بدون أي تأخير واستجابة احترافية.",
+        "تصميم متماثل يناسب كلتا اليدين مع أزرار جانبية مغناطيسية.",
+        "مستشعر فائق الدقة يمنح تحكمًا مثاليًا في التصميم واللعب."
+      ],
+      "en": [
+        "Lag-free Lightspeed wireless tuned for pro-level responsiveness.",
+        "Ambidextrous symmetrical shell with customizable magnetic side buttons.",
+        "Flagship precision optical tracking for design work and gaming."
+      ]
+    },
+    "image": "https://m.media-amazon.com/images/I/21fDNI7dh7L._AC_SL1000_.jpg"
+  },
+  {
+    "id": "samsonite-paradiver-light-55cm",
+    "asin": "B0GGC98HFT",
+    "category": "fashion",
+    "featured": true,
+    "deal": true,
+    "price": 1043.51,
+    "originalPrice": 1249,
+    "rating": 4.7,
+    "reviews": 1120,
+    "badge": { "ar": "خصم 16%", "en": "16% off", "tone": "accent" },
+    "title": {
+      "ar": "حقيبة سفر سامسونايت Paradiver Light كابين 55 سم بعجلات ووضعية ظهر 51 لتر",
+      "en": "Samsonite Paradiver Light 55cm Wheeled Cabin Duffle Backpack 51L"
+    },
+    "description": {
+      "ar": "حقيبة كابين فاخرة مقاومة للماء وخفيفة الوزن تجمع بين سهولة العجلات وإمكانية حملها كحقيبة ظهر.",
+      "en": "Water-repellent 51L cabin carry-on combining smooth rolling wheels with stowable backpack straps."
+    },
+    "highlights": {
+      "ar": [
+        "مقاس كابين 55 سم بسعة 51 لتر مناسبة لمعظم شركات الطيران.",
+        "استخدام مزدوج: سحب بالعجلات أو حمل مريح على الظهر.",
+        "قماش متين مقاوم للماء والاهتراء بلمسة سامسونايت الفاخرة."
+      ],
+      "en": [
+        "55cm cabin-ready size offering a roomy 51L travel capacity.",
+        "Convertible wheeled duffle and padded backpack design.",
+        "Tough water-repellent coated fabric built for frequent flyers."
+      ]
+    },
+    "image": "https://m.media-amazon.com/images/I/413K-qukZSL._AC_SL1000_.jpg"
+  },
+  {
+    "id": "meta-quest-3s-128gb-vr-headset",
+    "asin": "B0F2GYMC8H",
+    "category": "tech",
+    "featured": true,
+    "deal": true,
+    "price": 1550,
+    "originalPrice": 1899,
+    "rating": 4.7,
+    "reviews": 8450,
+    "badge": { "ar": "خصم 18%", "en": "18% off", "tone": "accent" },
+    "title": {
+      "ar": "نظارة الواقع المختلط ميتا كويست Meta Quest 3S سعة 128 جيجابايت",
+      "en": "Meta Quest 3S 128GB All-in-One Mixed Reality Headset"
+    },
+    "description": {
+      "ar": "تجربة واقع افتراضي ومختلط متكاملة بدون أسلاك للألعاب والترفيه والتمارين الرياضية والتطبيقات.",
+      "en": "Standalone wireless mixed-reality headset for immersive gaming, cinema screens, fitness apps, and virtual workspaces."
+    },
+    "highlights": {
+      "ar": [
+        "تعمل لاسلكيًا بالكامل بدون كمبيوتر أو أجهزة خارجية.",
+        "دعم الواقع المختلط الملون لرؤية محيطك ودمجه مع الشاشات.",
+        "تشمل أذرع تحكم Touch Plus وسعة تخزين 128 جيجابايت."
+      ],
+      "en": [
+        "All-in-one wireless VR/MR experience with no PC or cables required.",
+        "Full-color passthrough lets you blend digital screens into your room.",
+        "Includes responsive Touch Plus controllers and 128GB storage."
+      ]
+    },
+    "image": "https://m.media-amazon.com/images/I/31Qvzpk+CPL._AC_SL1000_.jpg"
+  },
+  {
+    "id": "garmin-venu-4-45mm-amoled-gps",
+    "asin": "B0FRG6L4M6",
+    "category": "fitness",
+    "featured": true,
+    "deal": true,
+    "price": 2529,
+    "originalPrice": 2899,
+    "rating": 4.8,
+    "reviews": 740,
+    "badge": { "ar": "خصم 13%", "en": "13% off", "tone": "accent" },
+    "title": {
+      "ar": "ساعة قارمن الرياضية Garmin Venu 4 مقاس 45 مم بشاشة AMOLED وبطارية 12 يومًا",
+      "en": "Garmin Venu 4 45mm AMOLED GPS Smartwatch with 12-Day Battery"
+    },
+    "description": {
+      "ar": "ساعة رياضية وصحية متطورة بإطار معدني خفيف وشاشة AMOLED مقاس 1.4 بوصة وتتبع GPS دقيق.",
+      "en": "Advanced wellness and GPS smartwatch featuring a bright 1.4-inch AMOLED screen, metal bezel, and up to 12-day battery."
+    },
+    "highlights": {
+      "ar": [
+        "بطارية مذهلة تدوم حتى 12 يومًا بشحنة واحدة.",
+        "شاشة AMOLED زاهية مقاس 1.4 بوصة بإطار معدني خفيف وأنيق.",
+        "تحليلات متقدمة للنوم واللياقة ومستوى الاستشفاء والـ GPS."
+      ],
+      "en": [
+        "Up to 12 days of battery life in smartwatch mode.",
+        "Vivid 1.4-inch AMOLED display framed by a lightweight metal bezel.",
+        "Comprehensive GPS, sleep coaching, recovery, and wellness tracking."
+      ]
+    },
+    "image": "https://m.media-amazon.com/images/I/41N1W80WRkL._AC_SL1000_.jpg"
+  }
+]

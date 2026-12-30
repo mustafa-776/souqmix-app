@@ -7,8 +7,8 @@
 window.SOUQMIX_APP_DATA = {
   config: {
     affiliateTag: "souqmix-21",
-    appVersion: "1.4.0",
-    catalogVersion: "1.4.0",
+    appVersion: "1.5.0",
+    catalogVersion: "1.5.0",
     autoDeleteExpiredDeals: true,
     defaultDealDays: 7,
     contactEmail: "hello@souqmix.example",
@@ -29,6 +29,630 @@ window.SOUQMIX_APP_DATA = {
   ],
 
   products: [
+    {
+      id: "jbl-go-5-bluetooth-speaker",
+      asin: "B0GPQ9J35S",
+      category: "tech",
+      featured: true,
+      deal: true,
+      price: 169,
+      originalPrice: 219,
+      rating: 4.7,
+      reviews: 1840,
+      badge: {
+        ar: "خصم 23%",
+        en: "23% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "مكبر صوت جيه بي إل Go 5 اللاسلكي المحمول المقاوم للماء والغبار",
+        en: "JBL Go 5 Portable Waterproof Bluetooth Speaker"
+      },
+      description: {
+        ar: "سماعة بلوتوث صغيرة الحجم بصوت JBL Pro القوي ومقاومة عالية للماء والغبار للرحلات والشاطئ.",
+        en: "Pocket-sized portable Bluetooth speaker delivering punchy JBL Pro Sound with rugged waterproof and dustproof protection."
+      },
+      highlights: {
+        ar: [
+          "صوت JBL Pro نقي مع بيس واضح رغم الحجم المدمج.",
+          "مقاومة ممتازة للماء والغبار مناسبة للرحلات والاستخدام الخارجي.",
+          "اتصال بلوتوث سريع مع حلقة حمل مدمجة وعمر بطارية ليوم كامل."
+        ],
+        en: [
+          "Crisp JBL Pro Sound with rich bass from an ultra-compact body.",
+          "Waterproof and dustproof build ready for beach, pool, and travel.",
+          "Fast Bluetooth pairing with integrated carry loop for grab-and-go audio."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/41dTOKHzx6L._AC_SL1000_.jpg",
+      addedAt: "2026-12-30T04:55:00Z",
+      expiresAt: "2027-01-16T20:59:59Z"
+    },
+    {
+      id: "anker-zolo-70w-4port-gan-charger",
+      asin: "B0H98GHV2X",
+      category: "tech",
+      featured: true,
+      deal: true,
+      price: 149,
+      originalPrice: 189,
+      rating: 4.7,
+      reviews: 1420,
+      badge: {
+        ar: "خصم 21%",
+        en: "21% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "شاحن أنكر Zolo بقدرة 70 واط وتقنية GaN مع 4 منافذ سريعة",
+        en: "Anker Zolo 70W 4-Port GaN Fast Wall Charger"
+      },
+      description: {
+        ar: "شاحن جداري أنيق بقدرة 70 واط لشحن اللابتوب والجوال والسماعة في آن واحد بأمان حراري عالٍ.",
+        en: "Sleek 70W 4-port GaN wall charger powering laptops, phones, and accessories simultaneously with ActiveShield thermal safety."
+      },
+      highlights: {
+        ar: [
+          "شحن سريع حتى 70 واط يكفي لأجهزة ماك بوك وأندرويد وآيفون.",
+          "4 منافذ (USB-C وUSB-A) تغنيك عن حمل عدة شواحن أثناء السفر.",
+          "نظام ActiveShield لمراقبة الحرارة وحماية البطارية على مدار الساعة."
+        ],
+        en: [
+          "Up to 70W single-port output handles laptops, tablets, and flagship phones.",
+          "4 versatile USB-C and USB-A ports replace multiple travel bricks.",
+          "ActiveShield protection monitors temperature to safeguard connected devices."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/31czqzrcL5L._AC_SL1000_.jpg",
+      addedAt: "2026-12-30T04:54:00Z",
+      expiresAt: "2027-01-16T20:59:59Z"
+    },
+    {
+      id: "anker-prime-20000-200w-powerbank",
+      asin: "B0C812422R",
+      category: "tech",
+      featured: true,
+      deal: true,
+      price: 475,
+      originalPrice: 579,
+      rating: 4.8,
+      reviews: 3120,
+      badge: {
+        ar: "خصم 18%",
+        en: "18% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "باور بانك أنكر Prime سعة 20000mAh بقدرة 200 واط مع شاشة رقمية",
+        en: "Anker Prime 20,000mAh 200W Power Bank with Smart Digital Display"
+      },
+      description: {
+        ar: "بطارية متنقلة فائقة القدرة تشحن جهازي لابتوب في وقت واحد بفضل خرج 200 واط وشاشة عرض دقيقة.",
+        en: "High-output portable battery capable of charging two laptops at once with 200W total power and a real-time digital readout."
+      },
+      highlights: {
+        ar: [
+          "سعة 20,000mAh مع خرج إجمالي 200 واط لشحن اللابتوب بسرعة فائقة.",
+          "شاشة ذكية تعرض نسبة الشحن والقدرة الداخلة والخارجة لحظيًا.",
+          "إعادة شحن سريعة بقدرة 100 واط لتكون جاهزة خلال وقت قياسي."
+        ],
+        en: [
+          "20,000mAh capacity with 200W combined output powers laptops effortlessly.",
+          "Smart LCD screen displays live wattage, battery health, and remaining runtime.",
+          "Supports rapid 100W input recharging to stay ready for every trip."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/31vtNhgEOUL._AC_SL1000_.jpg",
+      addedAt: "2026-12-30T04:53:00Z",
+      expiresAt: "2027-01-15T20:59:59Z"
+    },
+    {
+      id: "tefal-lightmix-portable-blender",
+      asin: "B0FK3T3T51",
+      category: "home",
+      featured: true,
+      deal: true,
+      price: 198.45,
+      originalPrice: 259,
+      rating: 4.6,
+      reviews: 960,
+      badge: {
+        ar: "خصم 23%",
+        en: "23% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "خلاط تيفال Lightmix المحمول القابل للشحن لتحضير العصائر والسموذي",
+        en: "Tefal Lightmix Rechargeable Portable Smoothie Blender"
+      },
+      description: {
+        ar: "خلاط شخصي خفيف ومقاوم للتسرب يحضّر عصائر طازجة في المكتب أو النادي الرياضي بلمسة زر.",
+        en: "Lightweight leak-proof cordless personal blender built for fresh smoothies and protein shakes anywhere in seconds."
+      },
+      highlights: {
+        ar: [
+          "تصميم لاسلكي قابل للشحن يكفي لعدة خلطات في الشحنة الواحدة.",
+          "كوب عملي مانع للتسرب سهل الغسل والحمل في حقيبة النادي.",
+          "شفرات ستانلس ستيل قوية لخلط الفواكه والثلج الخفيف بسرعة."
+        ],
+        en: [
+          "Cordless rechargeable motor prepares multiple shakes on a single charge.",
+          "Leak-proof lightweight bottle doubles as a grab-and-go tumbler.",
+          "Durable stainless-steel blades blend fruits, yogurt, and soft ice smoothly."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/41AAnaVVP-L._AC_SL1000_.jpg",
+      addedAt: "2026-12-30T04:52:00Z",
+      expiresAt: "2027-01-15T20:59:59Z"
+    },
+    {
+      id: "delonghi-dolce-gusto-piccolo-xs",
+      asin: "B07VTMQLY1",
+      category: "home",
+      featured: true,
+      deal: true,
+      price: 340.57,
+      originalPrice: 449,
+      rating: 4.6,
+      reviews: 6450,
+      badge: {
+        ar: "خصم 24%",
+        en: "24% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "ماكينة قهوة ديلونجي دولتشي غوستو Piccolo XS بضغط 15 بار",
+        en: "De'Longhi Nescafe Dolce Gusto Piccolo XS 15-Bar Pod Coffee Machine"
+      },
+      description: {
+        ar: "ماكينة كبسولات مدمجة وأنيقة للمطبخ أو المكتب تحضر الإسبريسو واللاتيه والقهوة الباردة بسهولة.",
+        en: "Compact pod coffee machine delivering café-style crema at 15-bar pressure for hot or cold specialty drinks."
+      },
+      highlights: {
+        ar: [
+          "ضغط احترافي 15 بار لاستخلاص كريمي غني في كل كوب.",
+          "حجم فائق الصغر يناسب ركن القهوة أو المكتب دون ازدحام.",
+          "تحضير المشروبات الساخنة والباردة مع وضع توفير الطاقة التلقائي."
+        ],
+        en: [
+          "15-bar high-pressure pump extracts dense, velvety café crema.",
+          "Ultra-compact footprint fits cleanly on small counters or desks.",
+          "Brew both hot and cold pods with automatic eco shut-off mode."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/31RP1fgynfL._AC_SL1000_.jpg",
+      addedAt: "2026-12-30T04:51:00Z",
+      expiresAt: "2027-01-14T20:59:59Z"
+    },
+    {
+      id: "black-decker-dustbuster-pivot-vacuum",
+      asin: "B07D2C3SYK",
+      category: "home",
+      featured: false,
+      deal: true,
+      price: 410,
+      originalPrice: 499,
+      rating: 4.5,
+      reviews: 3890,
+      badge: {
+        ar: "خصم 18%",
+        en: "18% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "مكنسة يدوية لاسلكية بلاك آند ديكر Dustbuster برأس محوري مرن",
+        en: "BLACK+DECKER Dustbuster Pivot Cordless Handheld Vacuum"
+      },
+      description: {
+        ar: "مكنسة محمولة قوية بفوهة قابلة للدوران للوصول إلى الزوايا الصعبة داخل السيارة والأرائك والرفوف.",
+        en: "Powerful cordless handheld vacuum with a pivoting nozzle engineered to reach high shelves, sofas, and car crevices."
+      },
+      highlights: {
+        ar: [
+          "فوهة محورية دوّارة تسهل تنظيف الأماكن الضيقة والعالية.",
+          "شفط قوي يعمل ببطارية ليثيوم مع وعاء غبار سهل التفريغ والغسل.",
+          "مثالية لتنظيف السيارة والفتات اليومي حول طاولة الطعام والمكتب."
+        ],
+        en: [
+          "Pivoting slim nozzle maneuvers effortlessly into tight corners and under seats.",
+          "Strong lithium-ion suction with a quick-empty, washable dirt bowl.",
+          "Great companion for car interiors, crumbs, and pet hair touch-ups."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/31i9lGRJAmL._AC_SL1000_.jpg",
+      addedAt: "2026-12-30T04:50:00Z",
+      expiresAt: "2027-01-14T20:59:59Z"
+    },
+    {
+      id: "oral-b-pro-100-electric-toothbrush",
+      asin: "B0B6KKXWQV",
+      category: "beauty",
+      featured: true,
+      deal: true,
+      price: 186.91,
+      originalPrice: 239,
+      rating: 4.6,
+      reviews: 4120,
+      badge: {
+        ar: "خصم 22%",
+        en: "22% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "فرشاة أسنان كهربائية أورال-بي Pro 100 القابلة للشحن بحركة دائرية 3D",
+        en: "Oral-B Pro 100 Rechargeable Electric Toothbrush with 3D Clean"
+      },
+      description: {
+        ar: "فرشاة أسنان كهربائية تزيل البلاك بفعالية أعلى من اليدوية مع مؤقت دقيقتين موصى به طبيًا.",
+        en: "Dentist-inspired oscillating electric toothbrush with 3D cleaning motion and a built-in 2-minute quadrant timer."
+      },
+      highlights: {
+        ar: [
+          "حركة دائرية متذبذبة ونابضة لإزالة البلاك بعمق ولطف على اللثة.",
+          "مؤقت مدمج ينبّهك كل 30 ثانية لضمان تنظيف متوازن لجميع الفكوك.",
+          "بطارية قابلة للشحن متوافقة مع رؤوس Oral-B البديلة المتنوعة."
+        ],
+        en: [
+          "Oscillating, rotating, and pulsating head lifts up to 100% more plaque.",
+          "Built-in 2-minute timer pulses every 30 seconds for balanced brushing.",
+          "Rechargeable handle compatible with Oral-B replacement brush heads."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/41AXuUUgBuL._AC_SL1000_.jpg",
+      addedAt: "2026-12-30T04:49:00Z",
+      expiresAt: "2027-01-13T20:59:59Z"
+    },
+    {
+      id: "nivea-creme-moisturizing-jar-480g",
+      asin: "B0B5FGR554",
+      category: "beauty",
+      featured: false,
+      deal: true,
+      price: 120.78,
+      originalPrice: 149,
+      rating: 4.8,
+      reviews: 8940,
+      badge: {
+        ar: "خصم 19%",
+        en: "19% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "كريم نيفيا المرطب الكلاسيكي للعناية بالبشرة الجافة حجم عائلي 480 جم",
+        en: "NIVEA Creme Rich All-Purpose Moisturizing Jar (480g Family Size)"
+      },
+      description: {
+        ar: "تركيبة نيفيا الأصلية الغنية لترطيب الوجه واليدين والجسم بعمق وحماية البشرة طوال اليوم.",
+        en: "Iconic intensive moisturizing cream enriched with Eucerit to nourish and protect dry face, hands, and body skin."
+      },
+      highlights: {
+        ar: [
+          "ترطيب كثيف ومستمر للبشرة الجافة والخشنة طوال الفصول.",
+          "مناسب للوجه واليدين والجسم ولكافة أفراد العائلة.",
+          "عبوة اقتصادية كبيرة 480 جم تدوم طويلًا دون مواد حافظة قاسية."
+        ],
+        en: [
+          "Rich Eucerit-powered formula delivers deep, lasting hydration for dry skin.",
+          "Gentle all-purpose care suitable for face, hands, elbows, and body.",
+          "Generous 480g family jar offers long-lasting daily value."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/41Xw5nz4bGL._AC_SL1000_.jpg",
+      addedAt: "2026-12-30T04:48:00Z",
+      expiresAt: "2027-01-13T20:59:59Z"
+    },
+    {
+      id: "logitech-mx-master-3s-wireless-mouse",
+      asin: "B0FHHSHJ5L",
+      category: "office",
+      featured: true,
+      deal: true,
+      price: 339,
+      originalPrice: 449,
+      rating: 4.8,
+      reviews: 12400,
+      badge: {
+        ar: "خصم 24%",
+        en: "24% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "ماوس لوجيتك MX Master 3S الاحترافي اللاسلكي بدقة 8000 DPI",
+        en: "Logitech MX Master 3S Performance Wireless Mouse (8000 DPI)"
+      },
+      description: {
+        ar: "ماوس الإنتاجية الأول للمصممين والمبرمجين بنقرات هادئة وعجلة تمرير مغناطيسية MagSpeed فائقة السرعة.",
+        en: "Flagship ergonomic productivity mouse with quiet clicks, 8000 DPI glass tracking, and ultra-fast MagSpeed electromagnetic scrolling."
+      },
+      highlights: {
+        ar: [
+          "عجلة MagSpeed المغناطيسية لتمرير 1000 سطر في الثانية بدقة تامة.",
+          "نقرات صامتة وحساس 8000 DPI يعمل حتى على الأسطح الزجاجية.",
+          "ربط سلس مع 3 أجهزة وشحن سريع عبر USB-C يدوم حتى 70 يومًا."
+        ],
+        en: [
+          "MagSpeed wheel scrolls up to 1,000 lines per second with pinpoint stops.",
+          "Quiet-click buttons paired with an 8000 DPI sensor that tracks on glass.",
+          "Connect up to 3 devices with USB-C quick charging lasting up to 70 days."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/31AFIt7bG+L._AC_SL1000_.jpg",
+      addedAt: "2026-12-30T04:47:00Z",
+      expiresAt: "2027-01-13T20:59:59Z"
+    },
+    {
+      id: "amazon-basics-electronic-safe-33l",
+      asin: "B01BGY6GPG",
+      category: "office",
+      featured: false,
+      deal: true,
+      price: 219,
+      originalPrice: 319,
+      rating: 4.5,
+      reviews: 9750,
+      badge: {
+        ar: "خصم 31%",
+        en: "31% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "خزنة فولاذية إلكترونية أمازون بيسكس سعة 33 لترًا بلوحة مفاتيح رقمية",
+        en: "Amazon Basics Steel Electronic Home & Office Safe (33L)"
+      },
+      description: {
+        ar: "خزنة معدنية آمنة لحفظ المستندات والجوازات والأجهزة الصغيرة مع رقم سري ومفاتيح طوارئ.",
+        en: "Reinforced steel security safe featuring a programmable digital keypad, dual live-door bolts, and backup emergency keys."
+      },
+      highlights: {
+        ar: [
+          "هيكل فولاذي متين مع مزلاجي قفل ومفصلات داخلية مخفية.",
+          "قفل إلكتروني سهل البرمجة مع مفتاحين احتياطيين للطوارئ.",
+          "سعة داخلية 33 لترًا وبطانة ناعمة لحماية الوثائق والمقتنيات."
+        ],
+        en: [
+          "Heavy-duty steel construction with two live-door bolts and concealed hinges.",
+          "Programmable electronic keypad plus two emergency override keys.",
+          "Spacious 33L carpeted interior protects passports, cash, and electronics."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/41d3JRDpV4L._AC_SL1000_.jpg",
+      addedAt: "2026-12-30T04:46:00Z",
+      expiresAt: "2027-01-12T20:59:59Z"
+    },
+    {
+      id: "hikvision-c6s-4k-gps-dashcam",
+      asin: "B0BJTQT3G6",
+      category: "automotive",
+      featured: true,
+      deal: true,
+      price: 399,
+      originalPrice: 472,
+      rating: 4.5,
+      reviews: 1580,
+      badge: {
+        ar: "خصم 15%",
+        en: "15% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "داش كام هيكفيجن C6S بدقة 4K مع واي فاي وGPS وتصوير ليلي واضح",
+        en: "Hikvision C6S 4K UHD Dash Cam with Built-In Wi-Fi & GPS"
+      },
+      description: {
+        ar: "كاميرا سيارة بدقة 4K حقيقية توثق الطريق ولوحات المركبات ليلًا ونهارًا مع ربط مباشر بتطبيق الجوال.",
+        en: "4K UHD car dash camera delivering sharp license-plate clarity day and night, paired with GPS logging and mobile app preview."
+      },
+      highlights: {
+        ar: [
+          "تسجيل فائق الوضوح بدقة 4K مع عدسة واسعة الزاوية لتغطية الطريق.",
+          "نظام GPS مدمج لتوثيق السرعة ومسار الرحلة بدقة.",
+          "واي فاي مدمج وحساس صدمات G-Sensor لحفظ لقطات الطوارئ تلقائيًا."
+        ],
+        en: [
+          "Crisp 4K UHD recording with wide-angle optics for clear plate capture.",
+          "Built-in GPS logs speed and route coordinates alongside every clip.",
+          "App Wi-Fi transfer and G-Sensor auto-lock safeguard incident footage."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/4141spCvwqL._AC_SL1000_.jpg",
+      addedAt: "2026-12-30T04:45:00Z",
+      expiresAt: "2027-01-12T20:59:59Z"
+    },
+    {
+      id: "fowawu-22800mah-2500a-jump-starter",
+      asin: "B09P8HHL13",
+      category: "automotive",
+      featured: true,
+      deal: true,
+      price: 279.99,
+      originalPrice: 369.99,
+      rating: 4.5,
+      reviews: 2340,
+      badge: {
+        ar: "خصم 24%",
+        en: "24% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "جهاز اشتراك سيارة Fowawu سعة 22800mAh وتيار 2500A مع منفاخ إطارات",
+        en: "Fowawu 22,800mAh 2500A Car Jump Starter & Air Compressor"
+      },
+      description: {
+        ar: "حقيبة طوارئ متكاملة للسيارة تجمع بين تشغيل البطارية الفارغة ومنفاخ هواء رقمي وباور بانك وكشاف LED.",
+        en: "All-in-one roadside emergency kit combining a 2500A jump starter, digital tire inflator, portable power bank, and LED light."
+      },
+      highlights: {
+        ar: [
+          "تيار تشغيل قوي 2500A مناسب لمعظم سيارات البنزين والديزل.",
+          "منفاخ إطارات مدمج بشاشة ضغط رقمية لإيقاف النفخ تلقائيًا.",
+          "منافذ USB لشحن الجوالات ومصباح LED للطوارئ الليلية."
+        ],
+        en: [
+          "2500A peak current safely jump-starts dead 12V passenger and SUV batteries.",
+          "Integrated digital air compressor with preset PSI auto shut-off.",
+          "Doubles as a USB emergency power bank and bright multi-mode LED torch."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/41fJ3qnWMGL._AC_SL1000_.jpg",
+      addedAt: "2026-12-30T04:44:00Z",
+      expiresAt: "2027-01-12T20:59:59Z"
+    },
+    {
+      id: "songmics-2in1-adjustable-dumbbells-20kg",
+      asin: "B07W6NHZXW",
+      category: "fitness",
+      featured: true,
+      deal: true,
+      price: 205.19,
+      originalPrice: 270,
+      rating: 4.6,
+      reviews: 5610,
+      badge: {
+        ar: "خصم 24%",
+        en: "24% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "طقم دمبل وبار قابل للتعديل 2 في 1 من Songmics بوزن إجمالي 20 كجم",
+        en: "SONGMICS 2-in-1 Adjustable Dumbbells & Barbell Set (20kg Total)"
+      },
+      description: {
+        ar: "مجموعة أوزان منزلية مرنة تتحول بسهولة من دمبل إلى بار تمرين كامل مع قبضات مانعة للانزلاق.",
+        en: "Versatile home strength set that converts between dumbbells and a connected barbell with non-slip textured grips."
+      },
+      highlights: {
+        ar: [
+          "تحويل سريع بين الدمبل والبار باستخدام وصلة الأمان المرفقة.",
+          "مقابض مريحة مضادة للانزلاق مع حلقات تثبيت محكمة للأقراص.",
+          "وزن إجمالي 20 كجم يناسب تمارين المقاومة المنزلية وتوفير المساحة."
+        ],
+        en: [
+          "Convert seamlessly from dual dumbbells to a full barbell with connector bar.",
+          "Non-slip ergonomic handles and spin-lock collars keep plates secure.",
+          "Compact 20kg total weight set saves space in any home workout corner."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/41W6XgPbRZL._AC_SL1000_.jpg",
+      addedAt: "2026-12-30T04:43:00Z",
+      expiresAt: "2027-01-11T20:59:59Z"
+    },
+    {
+      id: "under-armour-charged-speed-swift",
+      asin: "B0C8JTT95J",
+      category: "fitness",
+      featured: false,
+      deal: true,
+      price: 259,
+      originalPrice: 329,
+      rating: 4.6,
+      reviews: 2890,
+      badge: {
+        ar: "خصم 21%",
+        en: "21% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "حذاء جري أندر آرمر Charged Speed Swift بوسادة خفيفة وتهوية عالية",
+        en: "Under Armour Charged Speed Swift Lightweight Running Shoes"
+      },
+      description: {
+        ar: "حذاء جري وتدريب مرن بجزء علوي شبكي مسامي ونعل Charged Cushioning لامتصاص الصدمات.",
+        en: "Breathable running shoes featuring a lightweight mesh upper and responsive Charged Cushioning midsole for brisk daily runs."
+      },
+      highlights: {
+        ar: [
+          "بطانة Charged Cushioning تحوّل الصدمات إلى ارتداد مرن في كل خطوة.",
+          "نسيج شبكي خفيف يعزز التهوية ويحافظ على برودة القدم.",
+          "نعل خارجي مطاطي متين يمنح ثباتًا ممتازًا على المسارات والأسفلت."
+        ],
+        en: [
+          "Responsive Charged Cushioning midsole absorbs impact and energizes strides.",
+          "Translucent lightweight mesh upper keeps feet cool during workouts.",
+          "Durable rubber outsole delivers reliable traction on track and pavement."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/41-pejEQYPL._AC_SL1000_.jpg",
+      addedAt: "2026-12-30T04:42:00Z",
+      expiresAt: "2027-01-11T20:59:59Z"
+    },
+    {
+      id: "casio-gshock-resin-sports-watch",
+      asin: "B01LEEEUP6",
+      category: "fashion",
+      featured: true,
+      deal: true,
+      price: 480.87,
+      originalPrice: 579,
+      rating: 4.7,
+      reviews: 6320,
+      badge: {
+        ar: "خصم 17%",
+        en: "17% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "ساعة كاسيو جي-شوك الرياضية المقاومة للصدمات والماء بسوار ريزن",
+        en: "Casio G-Shock Shock-Resistant Digital-Analog Sports Watch"
+      },
+      description: {
+        ar: "ساعة رياضية أيقونية شديدة التحمل مقاومة للصدمات والماء حتى 200 متر مناسبة للمغامرات اليومية.",
+        en: "Iconic rugged G-Shock timepiece built for shock resistance and 200m water protection with crisp dual time readability."
+      },
+      highlights: {
+        ar: [
+          "هيكل مقاوم للصدمات والماء حتى عمق 200 متر للاستخدام الشاق.",
+          "سوار ريزن مرن ومريح مع إضاءة خلفية واضحة للقراءة الليلية.",
+          "وظائف عملية تشمل المنبه وساعة الإيقاف والتقويم التلقائي."
+        ],
+        en: [
+          "Shock-resistant housing with 200m water resistance for active wear.",
+          "Comfortable durable resin strap paired with high-visibility LED backlight.",
+          "Packed with stopwatch, countdown timer, world time, and auto calendar."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/41Dl9VE3PPL._AC_SL1000_.jpg",
+      addedAt: "2026-12-30T04:41:00Z",
+      expiresAt: "2027-01-11T20:59:59Z"
+    },
+    {
+      id: "american-tourister-flashline-78cm",
+      asin: "B0CNXRGS63",
+      category: "fashion",
+      featured: true,
+      deal: true,
+      price: 550,
+      originalPrice: 689,
+      rating: 4.6,
+      reviews: 1940,
+      badge: {
+        ar: "خصم 20%",
+        en: "20% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "حقيبة سفر أمريكان توريستر Flashline صلبة مقاس 78 سم بـ 4 عجلات دوّارة",
+        en: "American Tourister Flashline 78cm Hardside Spinner Suitcase"
+      },
+      description: {
+        ar: "حقيبة سفر كبيرة وخفيفة بهيكل صلب مقاوم للخدش وقفل TSA وأربع عجلات مزدوجة سلسة الحركة.",
+        en: "Spacious large check-in hardside spinner suitcase featuring scratch-resistant shell, TSA lock, and smooth double wheels."
+      },
+      highlights: {
+        ar: [
+          "مقاس عائلي كبير 78 سم مثالي للرحلات الطويلة والسفر الدولي.",
+          "4 عجلات مزدوجة دوّارة 360 درجة لحركة انسيابية في المطارات.",
+          "هيكل صلب متين مزود بقفل أمان TSA ومقسمات داخلية منظمة."
+        ],
+        en: [
+          "Generous 78cm check-in capacity tailored for extended trips and families.",
+          "Four smooth 360-degree dual spinner wheels glide effortlessly through terminals.",
+          "Scratch-resistant hard shell with integrated TSA lock and interior tie-downs."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/31anY6AwRiL._AC_SL1000_.jpg",
+      addedAt: "2026-12-30T04:40:00Z",
+      expiresAt: "2027-01-11T20:59:59Z"
+    },
     {
       id: "skechers-summits-colsin-slipins",
       asin: "B0BY47B326",
@@ -1823,7 +2447,7 @@ window.SOUQMIX_APP_DATA = {
       dealsSavedTag: (amt) => `توفير ${amt}`,
 
       exploreTitle: "كتالوج سوق ميكس",
-      exploreSub: "32 منتجًا وعرضًا منقّحًا ومرتبطًا مباشرة بصفحات Amazon.sa.",
+      exploreSub: "64 منتجًا وعرضًا منقّحًا ومرتبطًا مباشرة بصفحات Amazon.sa.",
       searchPlaceholder: "ابحث بالاسم أو الفئة أو الاستخدام...",
       sortLabel: "ترتيب المنتجات",
       sortFeatured: "مميز",
@@ -1914,7 +2538,7 @@ window.SOUQMIX_APP_DATA = {
       linkPrivacy: "سياسة الخصوصية",
       linkTerms: "الشروط وإفصاح الروابط التابعة",
       linkAdmin: "لوحة إدارة التطبيق (Admin)",
-      footerCopyright: "© 2026 سوق ميكس · v1.4.0",
+      footerCopyright: "© 2026 سوق ميكس · v1.5.0",
       footerDisclosure: "بصفتنا شريكًا في برنامج أمازون، نحقق عائدًا من عمليات الشراء المؤهلة دون أي تكلفة إضافية عليك.",
 
       sheetHighlightsTitle: "لماذا اخترناه؟",
@@ -2035,7 +2659,7 @@ window.SOUQMIX_APP_DATA = {
       dealsSavedTag: (amt) => `Save ${amt}`,
 
       exploreTitle: "Souq Mix catalog",
-      exploreSub: "32 curated products and deals linked directly to Amazon.sa.",
+      exploreSub: "64 curated products and deals linked directly to Amazon.sa.",
       searchPlaceholder: "Search by name, category, or use...",
       sortLabel: "Sort products",
       sortFeatured: "Featured",
@@ -2126,7 +2750,7 @@ window.SOUQMIX_APP_DATA = {
       linkPrivacy: "Privacy policy",
       linkTerms: "Terms & affiliate disclosure",
       linkAdmin: "App Admin Dashboard",
-      footerCopyright: "© 2026 Souq Mix · v1.4.0",
+      footerCopyright: "© 2026 Souq Mix · v1.5.0",
       footerDisclosure: "As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.",
 
       sheetHighlightsTitle: "Why we picked it",

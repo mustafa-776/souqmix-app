@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 jobs:
-  audit-and-purge:
+  audit-drip-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -24,18 +24,21 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Audit affiliate links & purge expired deals
-        run: node scripts/maintain-catalog.js --write
+      - name: Audit links, check images, purge expired & auto-drip new deals
+        run: node scripts/maintain-catalog.js --write --auto-add --max-add=2 --check-images
 
-      - name: Rebuild & deploy if catalog changed
+      - name: Rebuild SEO bundle & deploy
         run: |
-          if [ -n "$(git status --porcelain public/data/catalog.js)" ]; then
+          CHANGED="$(git status --porcelain public/data/catalog.js scripts/discovery-pool.json public/data/health-status.json)"
+          if [ -n "$CHANGED" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             node scripts/build-static.js
-            git config user.name "souqmix-bot"
-            git config user.email "bot@souqmix.github.io"
-            git add public/data/catalog.js
-            git commit -m "chore(catalog): auto-purge expired deals and verify affiliate tags"
-            git push origin main
+            if [ -n "$CHANGED" ]; then
+              git config user.name "souqmix-bot"
+              git config user.email "bot@souqmix.github.io"
+              git add public/data/catalog.js scripts/discovery-pool.json public/data/health-status.json
+              git commit -m "chore(catalog): auto-maintain deals, image health & drip queue [skip ci]"
+              git push origin main
+            fi
 
             TMP_GH=$(mktemp -d)
             cp -a dist/. "$TMP_GH/"
@@ -44,9 +47,11 @@ jobs:
             git -C "$TMP_GH" config user.name "souqmix-bot"
             git -C "$TMP_GH" config user.email "bot@souqmix.github.io"
             git -C "$TMP_GH" add -A
-            git -C "$TMP_GH" commit -m "chore(pages): auto-deploy cleaned catalog"
+            git -C "$TMP_GH" commit -m "chore(pages): auto-deploy updated catalog & SEO pages"
             git -C "$TMP_GH" push --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
             rm -rf "$TMP_GH"
+
+            node scripts/ping-search-engines.js
           else
-            echo "Catalog is clean — no expired deals to remove."
+            echo "Catalog is clean and unchanged."
           fi

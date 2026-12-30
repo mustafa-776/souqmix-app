@@ -1293,9 +1293,161 @@
       .join("");
   }
 
+  let healthStatusData = null;
+
+  async function fetchHealthStatus() {
+    try {
+      const res = await fetch("data/health-status.json", { cache: "no-store" });
+      if (!res.ok) return;
+      const json = await res.json();
+      if (json && typeof json === "object") {
+        healthStatusData = json;
+        renderGrowthHub();
+      }
+    } catch {
+      // Non-blocking fallback when offline or file not present
+    }
+  }
+
+  function updateCampaignPreview() {
+    const modeSel = document.getElementById("campaignModeSelect");
+    const prodSel = document.getElementById("campaignProductSelect");
+    const previewEl = document.getElementById("campaignPostPreview");
+    const waBtn = document.getElementById("campaignWhatsAppBtn");
+    const tgBtn = document.getElementById("campaignTelegramBtn");
+    const xBtn = document.getElementById("campaignXBtn");
+    if (!previewEl || !modeSel) return;
+
+    const baseUrl = "https://mustafa-776.github.io/souqmix-app";
+    const tag = String(state.config.affiliateTag || "souqmix-21").trim() || "souqmix-21";
+    const mode = modeSel.value || "topDeal";
+    if (prodSel) prodSel.disabled = mode !== "topDeal";
+
+    const deals = [...state.products]
+      .filter((p) => isDealProduct(p))
+      .sort((a, b) => {
+        const da = a.originalPrice ? (a.originalPrice - a.price) / a.originalPrice : 0;
+        const db = b.originalPrice ? (b.originalPrice - b.price) / b.originalPrice : 0;
+        return db - da;
+      });
+
+    let text = "";
+    let shareUrl = `${baseUrl}/deals.html`;
+
+    if (mode === "topDeal") {
+      const chosenId = prodSel?.value;
+      const target =
+        state.products.find((p) => p.id === chosenId) || deals[0] || state.products[0];
+      if (target) {
+        const disc =
+          target.originalPrice && target.originalPrice > target.price
+            ? Math.round(((target.originalPrice - target.price) / target.originalPrice) * 100)
+            : 0;
+        shareUrl = `${baseUrl}/p/${encodeURIComponent(target.id)}.html`;
+        const amz = `https://www.amazon.sa/-/ar/dp/${encodeURIComponent(target.asin)}?tag=${encodeURIComponent(tag)}`;
+        text =
+          `🔥 عرض مميز على سوق ميكس (Amazon.sa):\n` +
+          `${target.title?.ar || target.title?.en || target.id}\n` +
+          `💰 السعر الحالي: ${formatMoney(target.price)}` +
+          (disc > 0 ? ` (خصم ${disc}% بدلاً من ${formatMoney(target.originalPrice)})` : "") +
+          `\n⭐ التقييم: ${Number(target.rating || 4.5).toFixed(1)}/5\n\n` +
+          `📄 التفاصيل والمقارنة: ${shareUrl}\n` +
+          `🛒 الشراء المباشر: ${amz}\n` +
+          `#عروض_أمازون #تخفيضات #سوق_ميكس`;
+      }
+    } else if (mode === "latest3") {
+      const latest = [...state.products]
+        .sort((a, b) => (Date.parse(b.addedAt || 0) || 0) - (Date.parse(a.addedAt || 0) || 0))
+        .slice(0, 3);
+      shareUrl = `${baseUrl}/deals.html`;
+      text =
+        `✨ أحدث 3 عروض أُضيفت على تطبيق سوق ميكس (Amazon.sa):\n\n` +
+        latest
+          .map((p, i) => {
+            const disc =
+              p.originalPrice && p.originalPrice > p.price
+                ? Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100)
+                : 0;
+            return `${i + 1}) ${p.title?.ar || p.id}\n💰 ${formatMoney(p.price)}${disc > 0 ? ` (خصم ${disc}%)` : ""} — ${baseUrl}/p/${encodeURIComponent(p.id)}.html`;
+          })
+          .join("\n\n") +
+        `\n\n🔥 تصفح كل العروض: ${shareUrl}\n#عروض_اليوم #أمازون_السعودية #سوق_ميكس`;
+    } else {
+      shareUrl = `${baseUrl}/download.html`;
+      text =
+        `📲 جرّب تطبيق سوق ميكس لمتابعة أفضل عروض Amazon.sa بالريال السعودي!\n` +
+        `✅ ${state.products.length} منتجاً وعرضاً محدثة تلقائياً كل 6 ساعات\n` +
+        `✅ مقارنة ذكية وحاسبة إجمالي وحفظ للمفضلة\n` +
+        `✅ متوفر لـ Android (APK) وiPhone (PWA) مجاناً\n\n` +
+        `حمّل التطبيق الآن: ${shareUrl}\n#سوق_ميكس #تطبيقات #عروض_السعودية`;
+    }
+
+    previewEl.value = text;
+    if (waBtn) waBtn.href = `https://api.whatsapp.com/send/?text=${encodeURIComponent(text)}`;
+    if (tgBtn) tgBtn.href = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(text)}`;
+    if (xBtn) xBtn.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text.slice(0, 240))}&url=${encodeURIComponent(shareUrl)}`;
+  }
+
+  function renderGrowthHub() {
+    const badge = document.getElementById("autoBotStatusBadge");
+    const metaEl = document.getElementById("growthHubMeta");
+    const statsEl = document.getElementById("growthStatsRow");
+    const prodSel = document.getElementById("campaignProductSelect");
+    if (!badge || !statsEl) return;
+
+    const h = healthStatusData;
+    const totalProd = state.products.length;
+    const seoPages = totalProd + CATEGORIES.length + 3; // home + deals + download + categories + products
+    const broken = h && typeof h.brokenImages === "number" ? h.brokenImages : 0;
+    const poolRem = h && typeof h.autoPoolRemaining === "number" ? h.autoPoolRemaining : 16;
+    const okState = !h || h.status === "healthy";
+
+    badge.className = okState ? "status-pill status-pill--ok" : "status-pill expiry-pill--warn";
+    badge.textContent = okState
+      ? state.lang === "ar"
+        ? `🟢 البوت التلقائي نشط · ${broken === 0 ? "0 صور معطلة" : `${broken} صورة تحتاج مراجعة`}`
+        : `🟢 Auto-bot healthy · ${broken} broken imgs`
+      : state.lang === "ar"
+        ? `⚠️ تنبيه فحص · ${broken} صورة معطلة`
+        : `⚠️ Warning · ${broken} broken imgs`;
+
+    if (metaEl && h?.lastCheckedAt) {
+      metaEl.textContent =
+        state.lang === "ar"
+          ? `آخر فحص تلقائي: ${formatDate(h.lastCheckedAt)} · الجدول: كل 6 ساعات (${h.scheduleCron || "0 */6 * * *"}) · الإصدار: v${h.version || BASE_DATA.config.catalogVersion}`
+          : `Last check: ${formatDate(h.lastCheckedAt)} · Schedule: every 6h · Version: v${h.version || BASE_DATA.config.catalogVersion}`;
+    }
+
+    statsEl.innerHTML = `
+      <div class="growth-stat"><span>المنتجات الحية</span><strong>${totalProd}</strong></div>
+      <div class="growth-stat"><span>طابور الإضافة التلقائية</span><strong>${poolRem}</strong></div>
+      <div class="growth-stat"><span>صفحات SEO المفهرسة</span><strong>${seoPages}+</strong></div>
+      <div class="growth-stat"><span>حالة الصور</span><strong>${broken === 0 ? "100% سليمة" : `${broken} معطلة`}</strong></div>
+    `;
+
+    if (prodSel) {
+      const prevVal = prodSel.value;
+      const sorted = [...state.products].sort((a, b) => {
+        const da = a.originalPrice ? (a.originalPrice - a.price) / a.originalPrice : 0;
+        const db = b.originalPrice ? (b.originalPrice - b.price) / b.originalPrice : 0;
+        return db - da;
+      });
+      prodSel.innerHTML = sorted
+        .slice(0, 30)
+        .map((p) => `<option value="${esc(p.id)}">${esc((p.title?.[state.lang] || p.title?.ar || p.id).slice(0, 52))} (${formatMoney(p.price)})</option>`)
+        .join("");
+      if (prevVal && sorted.some((p) => p.id === prevVal)) {
+        prodSel.value = prevVal;
+      }
+    }
+
+    updateCampaignPreview();
+  }
+
   function renderAnalytics() {
     renderPurgeBanner();
     renderRecentAdded();
+    renderGrowthHub();
     const events = filterEventsByRange(state.events);
     let visits = 0;
     let clicks = 0;
@@ -2272,7 +2424,16 @@
     });
 
     // Workspace Controls
-    document.getElementById("refreshAnalyticsBtn")?.addEventListener("click", loadAllData);
+    document.getElementById("refreshAnalyticsBtn")?.addEventListener("click", () => {
+      fetchHealthStatus();
+      loadAllData();
+    });
+    document.getElementById("campaignModeSelect")?.addEventListener("change", updateCampaignPreview);
+    document.getElementById("campaignProductSelect")?.addEventListener("change", updateCampaignPreview);
+    document.getElementById("campaignCopyBtn")?.addEventListener("click", () => {
+      const txt = document.getElementById("campaignPostPreview")?.value || "";
+      if (txt) copyText(txt);
+    });
     document.getElementById("syncCatalogNowBtn")?.addEventListener("click", () => persistCatalog(true));
     document.getElementById("addProductBtn")?.addEventListener("click", () => openEditor(null));
     document.getElementById("recentQuickAddBtn")?.addEventListener("click", () => openEditor(null));
@@ -2349,6 +2510,7 @@
   async function init() {
     applyLocale();
     bindEvents();
+    fetchHealthStatus();
 
     setInterval(async () => {
       const ws = document.getElementById("adminWorkspace");

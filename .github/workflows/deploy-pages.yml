@@ -6,40 +6,44 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
-  group: "pages"
+  group: "pages-branch"
   cancel-in-progress: false
 
 jobs:
   build-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
-      - name: Setup Node.js
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: "22"
 
-      - name: Build static dist
+      - name: Audit catalog & write health status
+        run: node scripts/maintain-catalog.js --check-images --write-health
+
+      - name: Build static dist & SEO pages
         run: node scripts/build-static.js
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
+      - name: Deploy dist to gh-pages branch
+        run: |
+          TMP_GH=$(mktemp -d)
+          cp -a dist/. "$TMP_GH/"
+          touch "$TMP_GH/.nojekyll"
+          git -C "$TMP_GH" init -b gh-pages
+          git -C "$TMP_GH" config user.name "souqmix-bot"
+          git -C "$TMP_GH" config user.email "bot@souqmix.github.io"
+          git -C "$TMP_GH" add -A
+          git -C "$TMP_GH" commit -m "chore(pages): deploy Souq Mix from ${GITHUB_SHA::7}"
+          git -C "$TMP_GH" push --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
+          rm -rf "$TMP_GH"
 
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./dist
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Ping IndexNow search engines
+        run: node scripts/ping-search-engines.js
