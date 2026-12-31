@@ -7,8 +7,8 @@
 window.SOUQMIX_APP_DATA = {
   config: {
     affiliateTag: "souqmix-21",
-    appVersion: "1.5.3",
-    catalogVersion: "1.5.3",
+    appVersion: "1.5.4",
+    catalogVersion: "1.5.4",
     autoDeleteExpiredDeals: true,
     defaultDealDays: 7,
     contactEmail: "hello@souqmix.example",
@@ -29,6 +29,162 @@ window.SOUQMIX_APP_DATA = {
   ],
 
   products: [
+    {
+      id: "logitech-g-pro-2-lightspeed-mouse",
+      asin: "B0CJ4QM7R7",
+      category: "office",
+      featured: true,
+      deal: true,
+      price: 529,
+      originalPrice: 631,
+      rating: 4.8,
+      reviews: 2160,
+      badge: {
+        ar: "خصم 16%",
+        en: "16% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "ماوس لوجيتك G PRO 2 Lightspeed اللاسلكي الاحترافي أبيض متماثل",
+        en: "Logitech G PRO 2 Lightspeed Symmetrical Wireless Mouse"
+      },
+      description: {
+        ar: "ماوس لاسلكي خفيف الوزن بمستشعر HERO 2 عالي الدقة وزمن استجابة فائق للأعمال الإبداعية والألعاب.",
+        en: "Lightweight symmetrical wireless mouse with Lightspeed connectivity, HERO 2 sensor precision, and crisp switches."
+      },
+      highlights: {
+        ar: [
+          "اتصال لاسلكي Lightspeed بدون أي تأخير واستجابة احترافية.",
+          "تصميم متماثل يناسب كلتا اليدين مع أزرار جانبية مغناطيسية.",
+          "مستشعر فائق الدقة يمنح تحكمًا مثاليًا في التصميم واللعب."
+        ],
+        en: [
+          "Lag-free Lightspeed wireless tuned for pro-level responsiveness.",
+          "Ambidextrous symmetrical shell with customizable magnetic side buttons.",
+          "Flagship precision optical tracking for design work and gaming."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/21fDNI7dh7L._AC_SL1000_.jpg",
+      addedAt: "2026-12-31T13:59:40Z",
+      expiresAt: "2027-01-10T20:59:59Z"
+    },
+    {
+      id: "samsonite-paradiver-light-55cm",
+      asin: "B0GGC98HFT",
+      category: "fashion",
+      featured: true,
+      deal: true,
+      price: 1043.51,
+      originalPrice: 1249,
+      rating: 4.7,
+      reviews: 1120,
+      badge: {
+        ar: "خصم 16%",
+        en: "16% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "حقيبة سفر سامسونايت Paradiver Light كابين 55 سم بعجلات ووضعية ظهر 51 لتر",
+        en: "Samsonite Paradiver Light 55cm Wheeled Cabin Duffle Backpack 51L"
+      },
+      description: {
+        ar: "حقيبة كابين فاخرة مقاومة للماء وخفيفة الوزن تجمع بين سهولة العجلات وإمكانية حملها كحقيبة ظهر.",
+        en: "Water-repellent 51L cabin carry-on combining smooth rolling wheels with stowable backpack straps."
+      },
+      highlights: {
+        ar: [
+          "مقاس كابين 55 سم بسعة 51 لتر مناسبة لمعظم شركات الطيران.",
+          "استخدام مزدوج: سحب بالعجلات أو حمل مريح على الظهر.",
+          "قماش متين مقاوم للماء والاهتراء بلمسة سامسونايت الفاخرة."
+        ],
+        en: [
+          "55cm cabin-ready size offering a roomy 51L travel capacity.",
+          "Convertible wheeled duffle and padded backpack design.",
+          "Tough water-repellent coated fabric built for frequent flyers."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/413K-qukZSL._AC_SL1000_.jpg",
+      addedAt: "2026-12-31T13:59:41Z",
+      expiresAt: "2027-01-11T20:59:59Z"
+    },
+    {
+      id: "meta-quest-3s-128gb-vr-headset",
+      asin: "B0F2GYMC8H",
+      category: "tech",
+      featured: true,
+      deal: true,
+      price: 1550,
+      originalPrice: 1899,
+      rating: 4.7,
+      reviews: 8450,
+      badge: {
+        ar: "خصم 18%",
+        en: "18% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "نظارة الواقع المختلط ميتا كويست Meta Quest 3S سعة 128 جيجابايت",
+        en: "Meta Quest 3S 128GB All-in-One Mixed Reality Headset"
+      },
+      description: {
+        ar: "تجربة واقع افتراضي ومختلط متكاملة بدون أسلاك للألعاب والترفيه والتمارين الرياضية والتطبيقات.",
+        en: "Standalone wireless mixed-reality headset for immersive gaming, cinema screens, fitness apps, and virtual workspaces."
+      },
+      highlights: {
+        ar: [
+          "تعمل لاسلكيًا بالكامل بدون كمبيوتر أو أجهزة خارجية.",
+          "دعم الواقع المختلط الملون لرؤية محيطك ودمجه مع الشاشات.",
+          "تشمل أذرع تحكم Touch Plus وسعة تخزين 128 جيجابايت."
+        ],
+        en: [
+          "All-in-one wireless VR/MR experience with no PC or cables required.",
+          "Full-color passthrough lets you blend digital screens into your room.",
+          "Includes responsive Touch Plus controllers and 128GB storage."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/31Qvzpk+CPL._AC_SL1000_.jpg",
+      addedAt: "2026-12-31T13:59:42Z",
+      expiresAt: "2027-01-12T20:59:59Z"
+    },
+    {
+      id: "garmin-venu-4-45mm-amoled-gps",
+      asin: "B0FRG6L4M6",
+      category: "fitness",
+      featured: true,
+      deal: true,
+      price: 2529,
+      originalPrice: 2899,
+      rating: 4.8,
+      reviews: 740,
+      badge: {
+        ar: "خصم 13%",
+        en: "13% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "ساعة قارمن الرياضية Garmin Venu 4 مقاس 45 مم بشاشة AMOLED وبطارية 12 يومًا",
+        en: "Garmin Venu 4 45mm AMOLED GPS Smartwatch with 12-Day Battery"
+      },
+      description: {
+        ar: "ساعة رياضية وصحية متطورة بإطار معدني خفيف وشاشة AMOLED مقاس 1.4 بوصة وتتبع GPS دقيق.",
+        en: "Advanced wellness and GPS smartwatch featuring a bright 1.4-inch AMOLED screen, metal bezel, and up to 12-day battery."
+      },
+      highlights: {
+        ar: [
+          "بطارية مذهلة تدوم حتى 12 يومًا بشحنة واحدة.",
+          "شاشة AMOLED زاهية مقاس 1.4 بوصة بإطار معدني خفيف وأنيق.",
+          "تحليلات متقدمة للنوم واللياقة ومستوى الاستشفاء والـ GPS."
+        ],
+        en: [
+          "Up to 12 days of battery life in smartwatch mode.",
+          "Vivid 1.4-inch AMOLED display framed by a lightweight metal bezel.",
+          "Comprehensive GPS, sleep coaching, recovery, and wellness tracking."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/41N1W80WRkL._AC_SL1000_.jpg",
+      addedAt: "2026-12-31T13:59:43Z",
+      expiresAt: "2027-01-13T20:59:59Z"
+    },
     {
       id: "jbl-wind-3-fm-bluetooth-speaker",
       asin: "B0C37SMRQF",
@@ -2915,7 +3071,7 @@ window.SOUQMIX_APP_DATA = {
       dealsSavedTag: (amt) => `توفير ${amt}`,
 
       exploreTitle: "كتالوج سوق ميكس",
-      exploreSub: "76 منتجًا وعرضًا منقّحًا ومرتبطًا مباشرة بصفحات Amazon.sa.",
+      exploreSub: "80 منتجًا وعرضًا منقّحًا ومرتبطًا مباشرة بصفحات Amazon.sa.",
       searchPlaceholder: "ابحث بالاسم أو الفئة أو الاستخدام...",
       sortLabel: "ترتيب المنتجات",
       sortFeatured: "مميز",
@@ -3006,7 +3162,7 @@ window.SOUQMIX_APP_DATA = {
       linkPrivacy: "سياسة الخصوصية",
       linkTerms: "الشروط وإفصاح الروابط التابعة",
       linkAdmin: "لوحة إدارة التطبيق (Admin)",
-      footerCopyright: "© 2026 سوق ميكس · v1.5.3",
+      footerCopyright: "© 2026 سوق ميكس · v1.5.4",
       footerDisclosure: "بصفتنا شريكًا في برنامج أمازون، نحقق عائدًا من عمليات الشراء المؤهلة دون أي تكلفة إضافية عليك.",
 
       sheetHighlightsTitle: "لماذا اخترناه؟",
@@ -3127,7 +3283,7 @@ window.SOUQMIX_APP_DATA = {
       dealsSavedTag: (amt) => `Save ${amt}`,
 
       exploreTitle: "Souq Mix catalog",
-      exploreSub: "76 curated products and deals linked directly to Amazon.sa.",
+      exploreSub: "80 curated products and deals linked directly to Amazon.sa.",
       searchPlaceholder: "Search by name, category, or use...",
       sortLabel: "Sort products",
       sortFeatured: "Featured",
@@ -3218,7 +3374,7 @@ window.SOUQMIX_APP_DATA = {
       linkPrivacy: "Privacy policy",
       linkTerms: "Terms & affiliate disclosure",
       linkAdmin: "App Admin Dashboard",
-      footerCopyright: "© 2026 Souq Mix · v1.5.3",
+      footerCopyright: "© 2026 Souq Mix · v1.5.4",
       footerDisclosure: "As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.",
 
       sheetHighlightsTitle: "Why we picked it",
