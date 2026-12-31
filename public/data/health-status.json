@@ -1,6 +1,6 @@
 {
   "status": "healthy",
-  "lastCheckedAt": "2026-12-31T13:59:40Z",
+  "lastCheckedAt": "2026-12-31T21:13:56Z",
   "scheduleCron": "0 */3 * * *",
   "version": "1.5.4",
   "affiliateTag": "souqmix-21",
@@ -8,7 +8,7 @@
   "activeDeals": 63,
   "affiliateCoverage": "100%",
   "expiredRemovedLastRun": 0,
-  "autoAddedLastRun": 4,
+  "autoAddedLastRun": 0,
   "autoPoolRemaining": 0,
   "brokenImages": 0,
   "brokenImageItems": []
