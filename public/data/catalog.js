@@ -7,8 +7,8 @@
 window.SOUQMIX_APP_DATA = {
   config: {
     affiliateTag: "souqmix-21",
-    appVersion: "1.5.2",
-    catalogVersion: "1.5.2",
+    appVersion: "1.5.3",
+    catalogVersion: "1.5.3",
     autoDeleteExpiredDeals: true,
     defaultDealDays: 7,
     contactEmail: "hello@souqmix.example",
@@ -29,6 +29,240 @@ window.SOUQMIX_APP_DATA = {
   ],
 
   products: [
+    {
+      id: "jbl-wind-3-fm-bluetooth-speaker",
+      asin: "B0C37SMRQF",
+      category: "tech",
+      featured: false,
+      deal: true,
+      price: 352.33,
+      originalPrice: 445,
+      rating: 4.6,
+      reviews: 1240,
+      badge: {
+        ar: "خصم 21%",
+        en: "21% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "سماعة JBL Wind 3 المحمولة ببلوتوث وراديو FM وتثبيت للرحلات والدراجات",
+        en: "JBL Wind 3 Portable Bluetooth & FM Radio Handlebar Speaker"
+      },
+      description: {
+        ar: "مكبر صوت مخصص للخارج والدراجات والرحلات مع شاشة LED ومشابك تثبيت ومقاومة الماء IP67.",
+        en: "Outdoor-ready portable speaker featuring Bluetooth, built-in FM radio, LED display, handlebar mount, and IP67 rating."
+      },
+      highlights: {
+        ar: [
+          "مقاومة ماء وغبار IP67 مثالية للاستخدام الخارجي والرحلات.",
+          "تدعم بلوتوث وراديو FM وتشغيل مباشر مع مشبك تثبيت مدمج.",
+          "أوضاع صوت مختلفة تناسب الداخل والهواء الطلق."
+        ],
+        en: [
+          "IP67 waterproof and dustproof enclosure built for outdoor rides.",
+          "Supports Bluetooth streaming, FM radio, and secure handlebar mounting.",
+          "Switchable EQ modes tailored for sport and bass playback."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/41mNXU39tBL._AC_SL1000_.jpg",
+      addedAt: "2026-12-31T11:47:50Z",
+      expiresAt: "2027-01-10T20:59:59Z"
+    },
+    {
+      id: "neutrogena-ultra-sheer-spf70-3pack",
+      asin: "B01LTI056K",
+      category: "beauty",
+      featured: true,
+      deal: true,
+      price: 195.25,
+      originalPrice: 245,
+      rating: 4.7,
+      reviews: 14600,
+      badge: {
+        ar: "خصم 20%",
+        en: "20% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "واقي شمس نيتروجينا Ultra Sheer Dry-Touch بمعامل SPF 70 (عبوة 3 قطع)",
+        en: "Neutrogena Ultra Sheer Dry-Touch Sunscreen SPF 70 (3-Pack)"
+      },
+      description: {
+        ar: "حماية عالية واسعة الطيف ضد أشعة الشمس بلمسة جافة غير دهنية ومقاومة للماء، عبوة اقتصادية من 3 قطع.",
+        en: "Lightweight broad-spectrum SPF 70 sunscreen with non-greasy Dry-Touch finish and water resistance in a value 3-pack."
+      },
+      highlights: {
+        ar: [
+          "تركيبة Dry-Touch سريعة الامتصاص بدون لمعان دهني أو ثقل.",
+          "حماية واسعة الطيف UVA/UVB مثالية لأجواء المملكة المشمسة.",
+          "عبوة اقتصادية 3 قطع مناسبة للعائلة والسفر."
+        ],
+        en: [
+          "Fast-absorbing Dry-Touch finish leaves no greasy shine.",
+          "Broad-spectrum UVA/UVB SPF 70 shield ideal for sunny climates.",
+          "Value 3-pack travel-ready tubes for family daily protection."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/41IA5dtTPsL._AC_SL1000_.jpg",
+      addedAt: "2026-12-31T11:47:51Z",
+      expiresAt: "2027-01-11T20:59:59Z"
+    },
+    {
+      id: "logitech-c930e-hd-business-webcam",
+      asin: "B07NDZ5PZH",
+      category: "office",
+      featured: true,
+      deal: true,
+      price: 319,
+      originalPrice: 410,
+      rating: 4.6,
+      reviews: 5920,
+      badge: {
+        ar: "خصم 22%",
+        en: "22% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "كاميرا ويب لوجيتك C930e بدقة Full HD 1080p وزاوية عريضة 90° للاجتماعات",
+        en: "Logitech C930e 1080p Full HD Wide-Angle Business Webcam"
+      },
+      description: {
+        ar: "كاميرا اجتماعات احترافية بعدسة زجاجية وزاوية رؤية 90 درجة وتصحيح تلقائي للإضاءة ومايكروفون مزدوج.",
+        en: "Pro-grade 1080p webcam with 90-degree wide field of view, RightLight 2 auto adjustment, and dual stereo mics."
+      },
+      highlights: {
+        ar: [
+          "فيديو Full HD 1080p حاد مع زاوية رؤية عريضة 90 درجة.",
+          "تقنية تصحيح إضاءة ذكية وميكروفونان مدمجان لعزل الضوضاء.",
+          "توافق فوري مع Zoom وMicrosoft Teams وGoogle Meet."
+        ],
+        en: [
+          "Sharp 1080p Full HD glass lens with 90-degree wide framing.",
+          "RightLight 2 auto-balance and dual omnidirectional microphones.",
+          "Plug-and-play compatibility across Zoom, Teams, and Google Meet."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/41ZPerxzMAL._AC_SL1000_.jpg",
+      addedAt: "2026-12-31T11:47:52Z",
+      expiresAt: "2027-01-12T20:59:59Z"
+    },
+    {
+      id: "under-armour-project-rock-bsr5",
+      asin: "B0D2JHKPCQ",
+      category: "fitness",
+      featured: false,
+      deal: true,
+      price: 337.61,
+      originalPrice: 429,
+      rating: 4.6,
+      reviews: 1390,
+      badge: {
+        ar: "خصم 21%",
+        en: "21% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "حذاء تدريب أندر آرمر Project Rock BSR 5 للنادي والتمارين المكثفة",
+        en: "Under Armour Project Rock BSR 5 Training Gym Shoes"
+      },
+      description: {
+        ar: "حذاء تمارين عالية الشدة بقاعدة ثابتة لرفع الأثقال وتوسيد مريح للجري السريع داخل النادي.",
+        en: "Versatile gym trainer combining UA TriBase stability for lifting with responsive cushioning for HIIT sessions."
+      },
+      highlights: {
+        ar: [
+          "ثبات عالٍ أثناء تمارين القوة ورفع الأثقال بفضل نعل TriBase.",
+          "توسيد متوازن يمتص الصدمات في التمارين المتفجرة والجري القصير.",
+          "جزء علوي شبكي متين يسمح بالتهوية طوال التمرين."
+        ],
+        en: [
+          "TriBase outsole maximizes ground contact and stability on heavy lifts.",
+          "Charged Cushioning midsole absorbs shock during agile drills.",
+          "Breathable durable upper built to withstand intense gym sessions."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/310puck2CjL._AC_SL1000_.jpg",
+      addedAt: "2026-12-31T11:47:53Z",
+      expiresAt: "2027-01-13T20:59:59Z"
+    },
+    {
+      id: "anker-347-powercore-40k-usbc",
+      asin: "B09VP9QJSS",
+      category: "tech",
+      featured: true,
+      deal: true,
+      price: 399,
+      originalPrice: 479,
+      rating: 4.7,
+      reviews: 6840,
+      badge: {
+        ar: "خصم 17%",
+        en: "17% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "باور بانك أنكر 347 بسعة ضخمة 40,000mAh وشحن سريع USB-C للرحلات",
+        en: "Anker 347 PowerCore 40,000mAh High-Capacity USB-C Power Bank"
+      },
+      description: {
+        ar: "بطارية متنقلة ضخمة تشحن هاتفك عدة أيام متواصلة مع 4 منافذ USB-C وUSB-A ونظام حماية MultiProtect.",
+        en: "Ultra-high-capacity 40,000mAh battery pack with 30W USB-C charging, 4 output ports, and ActiveShield safety."
+      },
+      highlights: {
+        ar: [
+          "سعة عملاقة 40,000mAh تكفي لشحن الهواتف حتى 8 مرات تقريبًا.",
+          "4 منافذ (2 USB-C و2 USB-A) لشحن عدة أجهزة في نفس الوقت.",
+          "مثالية للرحلات البرية والسفر الطويل مع حماية كاملة للحرارة."
+        ],
+        en: [
+          "Massive 40,000mAh capacity keeps devices powered for multi-day trips.",
+          "Four ports (2 USB-C, 2 USB-A) charge multiple devices concurrently.",
+          "ActiveShield temperature monitoring ensures safe fast charging."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/313rmYe+cuL._AC_SL1000_.jpg",
+      addedAt: "2026-12-31T11:47:54Z",
+      expiresAt: "2027-01-14T20:59:59Z"
+    },
+    {
+      id: "casio-blue-sunburst-gents-watch",
+      asin: "B0F37R5LPJ",
+      category: "fashion",
+      featured: false,
+      deal: true,
+      price: 239,
+      originalPrice: 299,
+      rating: 4.6,
+      reviews: 840,
+      badge: {
+        ar: "خصم 20%",
+        en: "20% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "ساعة كاسيو رجالية أنيقة بميناء أزرق وسوار معدني متين",
+        en: "Casio Gents Blue Dial Classic Quartz Wrist Watch"
+      },
+      description: {
+        ar: "ساعة رجالية عصرية بميناء أزرق جذاب وحركة كوارتز دقيقة مثالية للإطلالات اليومية والهدايا.",
+        en: "Sharp men's quartz wristwatch featuring a striking blue dial and classic everyday durability."
+      },
+      highlights: {
+        ar: [
+          "ميناء أزرق بارز يضفي لمسة عصرية وأنيقة.",
+          "حركة كوارتز يابانية دقيقة بعمر بطارية طويل.",
+          "خيار مثالي كهدية عملية للعمل والمناسبات."
+        ],
+        en: [
+          "Refined blue dial pairs effortlessly with smart or casual wear.",
+          "Reliable Japanese quartz movement with long battery endurance.",
+          "Durable finish makes it a dependable daily watch or gift."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/41f6b8XBB+L._AC_SL1000_.jpg",
+      addedAt: "2026-12-31T11:47:55Z",
+      expiresAt: "2027-01-15T20:59:59Z"
+    },
     {
       id: "xiaomi-smart-band-7-amoled",
       asin: "B0B2DK5YCP",
@@ -2681,7 +2915,7 @@ window.SOUQMIX_APP_DATA = {
       dealsSavedTag: (amt) => `توفير ${amt}`,
 
       exploreTitle: "كتالوج سوق ميكس",
-      exploreSub: "70 منتجًا وعرضًا منقّحًا ومرتبطًا مباشرة بصفحات Amazon.sa.",
+      exploreSub: "76 منتجًا وعرضًا منقّحًا ومرتبطًا مباشرة بصفحات Amazon.sa.",
       searchPlaceholder: "ابحث بالاسم أو الفئة أو الاستخدام...",
       sortLabel: "ترتيب المنتجات",
       sortFeatured: "مميز",
@@ -2772,7 +3006,7 @@ window.SOUQMIX_APP_DATA = {
       linkPrivacy: "سياسة الخصوصية",
       linkTerms: "الشروط وإفصاح الروابط التابعة",
       linkAdmin: "لوحة إدارة التطبيق (Admin)",
-      footerCopyright: "© 2026 سوق ميكس · v1.5.2",
+      footerCopyright: "© 2026 سوق ميكس · v1.5.3",
       footerDisclosure: "بصفتنا شريكًا في برنامج أمازون، نحقق عائدًا من عمليات الشراء المؤهلة دون أي تكلفة إضافية عليك.",
 
       sheetHighlightsTitle: "لماذا اخترناه؟",
@@ -2893,7 +3127,7 @@ window.SOUQMIX_APP_DATA = {
       dealsSavedTag: (amt) => `Save ${amt}`,
 
       exploreTitle: "Souq Mix catalog",
-      exploreSub: "70 curated products and deals linked directly to Amazon.sa.",
+      exploreSub: "76 curated products and deals linked directly to Amazon.sa.",
       searchPlaceholder: "Search by name, category, or use...",
       sortLabel: "Sort products",
       sortFeatured: "Featured",
@@ -2984,7 +3218,7 @@ window.SOUQMIX_APP_DATA = {
       linkPrivacy: "Privacy policy",
       linkTerms: "Terms & affiliate disclosure",
       linkAdmin: "App Admin Dashboard",
-      footerCopyright: "© 2026 Souq Mix · v1.5.2",
+      footerCopyright: "© 2026 Souq Mix · v1.5.3",
       footerDisclosure: "As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.",
 
       sheetHighlightsTitle: "Why we picked it",
