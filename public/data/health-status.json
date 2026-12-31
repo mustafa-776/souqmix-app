@@ -1,15 +1,15 @@
 {
   "status": "healthy",
-  "lastCheckedAt": "2026-12-30T13:39:12Z",
-  "scheduleCron": "0 */6 * * *",
-  "version": "1.5.1",
+  "lastCheckedAt": "2026-12-31T05:23:29Z",
+  "scheduleCron": "0 */3 * * *",
+  "version": "1.5.2",
   "affiliateTag": "souqmix-21",
-  "totalProducts": 66,
-  "activeDeals": 49,
+  "totalProducts": 70,
+  "activeDeals": 53,
   "affiliateCoverage": "100%",
   "expiredRemovedLastRun": 0,
-  "autoAddedLastRun": 2,
-  "autoPoolRemaining": 14,
+  "autoAddedLastRun": 4,
+  "autoPoolRemaining": 10,
   "brokenImages": 0,
   "brokenImageItems": []
 }

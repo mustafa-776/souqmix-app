@@ -7,8 +7,8 @@
 window.SOUQMIX_APP_DATA = {
   config: {
     affiliateTag: "souqmix-21",
-    appVersion: "1.5.1",
-    catalogVersion: "1.5.1",
+    appVersion: "1.5.2",
+    catalogVersion: "1.5.2",
     autoDeleteExpiredDeals: true,
     defaultDealDays: 7,
     contactEmail: "hello@souqmix.example",
@@ -29,6 +29,162 @@ window.SOUQMIX_APP_DATA = {
   ],
 
   products: [
+    {
+      id: "xiaomi-smart-band-7-amoled",
+      asin: "B0B2DK5YCP",
+      category: "fitness",
+      featured: true,
+      deal: true,
+      price: 159,
+      originalPrice: 219,
+      rating: 4.6,
+      reviews: 9820,
+      badge: {
+        ar: "خصم 27%",
+        en: "27% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "سوار شاومي الذكي Smart Band 7 بشاشة AMOLED ومقاومة ماء 5ATM",
+        en: "Xiaomi Smart Band 7 AMOLED Fitness Tracker 5ATM Waterproof"
+      },
+      description: {
+        ar: "متتبع لياقة خفيف بشاشة AMOLED قياس 1.62 بوصة وأكثر من 100 وضع رياضي مع تتبع النوم والنبض.",
+        en: "Slim fitness band with a 1.62-inch AMOLED screen, 100+ workout modes, SpO2 monitoring, and 5ATM water resistance."
+      },
+      highlights: {
+        ar: [
+          "شاشة AMOLED واضحة قياس 1.62 بوصة مع دعم Always-On Display.",
+          "أكثر من 100 وضع رياضي ومقاومة ماء حتى عمق 50 مترًا (5ATM).",
+          "بطارية طويلة العمر مع شحن مغناطيسي سريع وتوافق iOS وAndroid."
+        ],
+        en: [
+          "Crisp 1.62-inch AMOLED display with Always-On Display support.",
+          "100+ sports modes paired with 5ATM water resistance for swimming.",
+          "Long battery life, magnetic snap charging, and iOS/Android sync."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/31RFKga9aAL._AC_SL1000_.jpg",
+      addedAt: "2026-12-31T05:23:29Z",
+      expiresAt: "2027-01-10T20:59:59Z"
+    },
+    {
+      id: "philips-norelco-5500-beard-trimmer",
+      asin: "B07L4JWWTM",
+      category: "beauty",
+      featured: true,
+      deal: true,
+      price: 249,
+      originalPrice: 319,
+      rating: 4.6,
+      reviews: 7540,
+      badge: {
+        ar: "خصم 22%",
+        en: "22% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "ماكينة تشذيب اللحية والشعر فيليبس Series 5500 اللاسلكية القابلة للغسل",
+        en: "Philips Norelco Series 5500 Cordless Beard & Hair Trimmer"
+      },
+      description: {
+        ar: "ماكينة دقيقة بشفرات ذاتية الشحذ قابلة للغسل بالكامل دون الحاجة لتزييت مع تحكم متعدد الأطوال.",
+        en: "Washable cordless trimmer with dual-sharpened steel blades, adjustable precision lengths, and zero oil maintenance."
+      },
+      highlights: {
+        ar: [
+          "تقنية DualCut لقص متساوٍ وسريع من تمريرة واحدة.",
+          "قابلة للغسل تحت الماء بالكامل بدون حاجة لزيت شفرات.",
+          "تشغيل لاسلكي عملي مع أمشاط تشذيب متعددة الأطوال."
+        ],
+        en: [
+          "Dual-sided precision blades lift and cut hairs evenly in one pass.",
+          "Fully washable head for quick rinsing — no blade oil needed.",
+          "Cordless battery convenience with multi-length beard and hair guards."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/41-P2jngPVL._AC_SL1000_.jpg",
+      addedAt: "2026-12-31T05:23:30Z",
+      expiresAt: "2027-01-11T20:59:59Z"
+    },
+    {
+      id: "casio-classic-stainless-quartz-watch",
+      asin: "B00GP05BVW",
+      category: "fashion",
+      featured: false,
+      deal: true,
+      price: 169,
+      originalPrice: 219,
+      rating: 4.5,
+      reviews: 5190,
+      badge: {
+        ar: "خصم 23%",
+        en: "23% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "ساعة كاسيو الكلاسيكية بعقارب وحركة كوارتز يابانية مقاومة للماء",
+        en: "Casio Collection Classic Analogue Quartz Water-Resistant Watch"
+      },
+      description: {
+        ar: "تصميم أنيق وخالد يناسب الدوام والمناسبات اليومية بدقة حركة كوارتز يابانية موثوقة.",
+        en: "Timeless everyday analogue watch powered by reliable Japanese quartz movement with water-resistant construction."
+      },
+      highlights: {
+        ar: [
+          "حركة كوارتز يابانية عالية الدقة وسهلة القراءة.",
+          "مقاومة للاستخدام اليومي ورذاذ الماء.",
+          "مظهر كلاسيكي عملي يسهل تنسيقه مع الملابس الرسمية والكاجوال."
+        ],
+        en: [
+          "Accurate Japanese quartz analogue movement with clean dial.",
+          "Water-resistant build suited for reliable daily wear.",
+          "Versatile classic styling for office and casual outfits."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/41iR8ITO+KL._AC_SL1000_.jpg",
+      addedAt: "2026-12-31T05:23:31Z",
+      expiresAt: "2027-01-12T20:59:59Z"
+    },
+    {
+      id: "tefal-easy-fry-grill-xxl-2000w",
+      asin: "B09CQBF1TQ",
+      category: "home",
+      featured: true,
+      deal: true,
+      price: 629,
+      originalPrice: 799,
+      rating: 4.7,
+      reviews: 4380,
+      badge: {
+        ar: "خصم 21%",
+        en: "21% off",
+        tone: "accent"
+      },
+      title: {
+        ar: "قلاية هوائية وفرن تيفال Easy Fry XXL بقوة 2000 واط سعة عائلية",
+        en: "Tefal Easy Fry & Grill Oven 9-in-1 2000W Family Capacity"
+      },
+      description: {
+        ar: "جهاز متعدد الاستخدامات يجمع القلي الهوائي والشواء والتحميص لوجبات عائلية مقرمشة بأقل زيت.",
+        en: "High-power 2000W multi-function air fryer oven combining crisping, grilling, roasting, and baking for families."
+      },
+      highlights: {
+        ar: [
+          "قدرة عالية 2000 واط لطهي سريع وتوزيع حرارة متساوٍ.",
+          "سعة عائلية كبيرة تناسب تحضير عدة أطباق دفعة واحدة.",
+          "برامج طهي جاهزة تقلل الحاجة إلى الزيت وتحفظ القرمشة."
+        ],
+        en: [
+          "Powerful 2000W heating delivers crisp golden results quickly.",
+          "Generous family capacity handles multi-tray meals effortlessly.",
+          "Preset cooking programs let you air fry, grill, bake, and roast."
+        ]
+      },
+      image: "https://m.media-amazon.com/images/I/41wTMU3Aq6L._AC_SL1000_.jpg",
+      addedAt: "2026-12-31T05:23:32Z",
+      expiresAt: "2027-01-13T20:59:59Z"
+    },
     {
       id: "anker-100w-3port-gan-smart-charger",
       asin: "B0FL2DR4TH",
@@ -2525,7 +2681,7 @@ window.SOUQMIX_APP_DATA = {
       dealsSavedTag: (amt) => `توفير ${amt}`,
 
       exploreTitle: "كتالوج سوق ميكس",
-      exploreSub: "66 منتجًا وعرضًا منقّحًا ومرتبطًا مباشرة بصفحات Amazon.sa.",
+      exploreSub: "70 منتجًا وعرضًا منقّحًا ومرتبطًا مباشرة بصفحات Amazon.sa.",
       searchPlaceholder: "ابحث بالاسم أو الفئة أو الاستخدام...",
       sortLabel: "ترتيب المنتجات",
       sortFeatured: "مميز",
@@ -2616,7 +2772,7 @@ window.SOUQMIX_APP_DATA = {
       linkPrivacy: "سياسة الخصوصية",
       linkTerms: "الشروط وإفصاح الروابط التابعة",
       linkAdmin: "لوحة إدارة التطبيق (Admin)",
-      footerCopyright: "© 2026 سوق ميكس · v1.5.1",
+      footerCopyright: "© 2026 سوق ميكس · v1.5.2",
       footerDisclosure: "بصفتنا شريكًا في برنامج أمازون، نحقق عائدًا من عمليات الشراء المؤهلة دون أي تكلفة إضافية عليك.",
 
       sheetHighlightsTitle: "لماذا اخترناه؟",
@@ -2737,7 +2893,7 @@ window.SOUQMIX_APP_DATA = {
       dealsSavedTag: (amt) => `Save ${amt}`,
 
       exploreTitle: "Souq Mix catalog",
-      exploreSub: "66 curated products and deals linked directly to Amazon.sa.",
+      exploreSub: "70 curated products and deals linked directly to Amazon.sa.",
       searchPlaceholder: "Search by name, category, or use...",
       sortLabel: "Sort products",
       sortFeatured: "Featured",
@@ -2828,7 +2984,7 @@ window.SOUQMIX_APP_DATA = {
       linkPrivacy: "Privacy policy",
       linkTerms: "Terms & affiliate disclosure",
       linkAdmin: "App Admin Dashboard",
-      footerCopyright: "© 2026 Souq Mix · v1.5.1",
+      footerCopyright: "© 2026 Souq Mix · v1.5.2",
       footerDisclosure: "As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.",
 
       sheetHighlightsTitle: "Why we picked it",
