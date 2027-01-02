@@ -1,0 +1,85 @@
+{
+  "id": "./",
+  "name": "سوق ميكس | Souq Mix",
+  "short_name": "سوق ميكس",
+  "description": "اختيارات وعروض Amazon.sa بالريال السعودي مع مقارنة ذكية وتصفح دون اتصال",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f5f1eb",
+  "theme_color": "#121f27",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": ["shopping", "lifestyle", "utilities"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/img/screens/phone-01-home-ar.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "الصفحة الرئيسية وأبرز اختيارات اليوم في سوق ميكس"
+    },
+    {
+      "src": "assets/img/screens/phone-02-deals-ar.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "أبرز العروض والتخفيضات بالريال السعودي"
+    },
+    {
+      "src": "assets/img/screens/phone-03-product-sheet-ar.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "تفاصيل المنتج والمقارنة والرابط المباشر لأمازون"
+    },
+    {
+      "src": "assets/img/screens/tablet-01-explore-ar.png",
+      "sizes": "1920x1200",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "كتالوج سوق ميكس الكامل على الشاشات العريضة"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "العروض والتخفيضات",
+      "short_name": "العروض",
+      "url": "./?tab=deals",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "كتالوج المنتجات",
+      "short_name": "الكتالوج",
+      "url": "./?tab=explore",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "المنتجات المحفوظة",
+      "short_name": "المفضلة",
+      "url": "./?tab=saved",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

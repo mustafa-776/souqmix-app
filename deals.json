@@ -1,0 +1,640 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "سوق ميكس | Souq Mix Deals",
+  "home_page_url": "https://mustafa-776.github.io/souqmix-app/",
+  "feed_url": "https://mustafa-776.github.io/souqmix-app/deals.json",
+  "description": "Curated Amazon.sa deals priced in SAR.",
+  "language": "ar",
+  "items": [
+    {
+      "id": "garmin-venu-4-45mm-amoled-gps",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/garmin-venu-4-45mm-amoled-gps.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B0FRG6L4M6?tag=souqmix-21",
+      "title": "ساعة قارمن الرياضية Garmin Venu 4 مقاس 45 مم بشاشة AMOLED وبطارية 12 يومًا — 2,529 ر.س",
+      "content_text": "ساعة رياضية وصحية متطورة بإطار معدني خفيف وشاشة AMOLED مقاس 1.4 بوصة وتتبع GPS دقيق.",
+      "image": "https://m.media-amazon.com/images/I/41N1W80WRkL._AC_SL1000_.jpg",
+      "date_published": "2026-12-31T13:59:43Z",
+      "tags": [
+        "fitness",
+        "discount-13"
+      ],
+      "_souqmix": {
+        "asin": "B0FRG6L4M6",
+        "price": 2529,
+        "originalPrice": 2899,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-13T20:59:59Z"
+      }
+    },
+    {
+      "id": "meta-quest-3s-128gb-vr-headset",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/meta-quest-3s-128gb-vr-headset.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B0F2GYMC8H?tag=souqmix-21",
+      "title": "نظارة الواقع المختلط ميتا كويست Meta Quest 3S سعة 128 جيجابايت — 1,550 ر.س",
+      "content_text": "تجربة واقع افتراضي ومختلط متكاملة بدون أسلاك للألعاب والترفيه والتمارين الرياضية والتطبيقات.",
+      "image": "https://m.media-amazon.com/images/I/31Qvzpk+CPL._AC_SL1000_.jpg",
+      "date_published": "2026-12-31T13:59:42Z",
+      "tags": [
+        "tech",
+        "discount-18"
+      ],
+      "_souqmix": {
+        "asin": "B0F2GYMC8H",
+        "price": 1550,
+        "originalPrice": 1899,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-12T20:59:59Z"
+      }
+    },
+    {
+      "id": "samsonite-paradiver-light-55cm",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/samsonite-paradiver-light-55cm.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B0GGC98HFT?tag=souqmix-21",
+      "title": "حقيبة سفر سامسونايت Paradiver Light كابين 55 سم بعجلات ووضعية ظهر 51 لتر — 1,043.51 ر.س",
+      "content_text": "حقيبة كابين فاخرة مقاومة للماء وخفيفة الوزن تجمع بين سهولة العجلات وإمكانية حملها كحقيبة ظهر.",
+      "image": "https://m.media-amazon.com/images/I/413K-qukZSL._AC_SL1000_.jpg",
+      "date_published": "2026-12-31T13:59:41Z",
+      "tags": [
+        "fashion",
+        "discount-16"
+      ],
+      "_souqmix": {
+        "asin": "B0GGC98HFT",
+        "price": 1043.51,
+        "originalPrice": 1249,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-11T20:59:59Z"
+      }
+    },
+    {
+      "id": "logitech-g-pro-2-lightspeed-mouse",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/logitech-g-pro-2-lightspeed-mouse.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B0CJ4QM7R7?tag=souqmix-21",
+      "title": "ماوس لوجيتك G PRO 2 Lightspeed اللاسلكي الاحترافي أبيض متماثل — 529 ر.س",
+      "content_text": "ماوس لاسلكي خفيف الوزن بمستشعر HERO 2 عالي الدقة وزمن استجابة فائق للأعمال الإبداعية والألعاب.",
+      "image": "https://m.media-amazon.com/images/I/21fDNI7dh7L._AC_SL1000_.jpg",
+      "date_published": "2026-12-31T13:59:40Z",
+      "tags": [
+        "office",
+        "discount-16"
+      ],
+      "_souqmix": {
+        "asin": "B0CJ4QM7R7",
+        "price": 529,
+        "originalPrice": 631,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-10T20:59:59Z"
+      }
+    },
+    {
+      "id": "casio-blue-sunburst-gents-watch",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/casio-blue-sunburst-gents-watch.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B0F37R5LPJ?tag=souqmix-21",
+      "title": "ساعة كاسيو رجالية أنيقة بميناء أزرق وسوار معدني متين — 239 ر.س",
+      "content_text": "ساعة رجالية عصرية بميناء أزرق جذاب وحركة كوارتز دقيقة مثالية للإطلالات اليومية والهدايا.",
+      "image": "https://m.media-amazon.com/images/I/41f6b8XBB+L._AC_SL1000_.jpg",
+      "date_published": "2026-12-31T11:47:55Z",
+      "tags": [
+        "fashion",
+        "discount-20"
+      ],
+      "_souqmix": {
+        "asin": "B0F37R5LPJ",
+        "price": 239,
+        "originalPrice": 299,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-15T20:59:59Z"
+      }
+    },
+    {
+      "id": "anker-347-powercore-40k-usbc",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/anker-347-powercore-40k-usbc.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B09VP9QJSS?tag=souqmix-21",
+      "title": "باور بانك أنكر 347 بسعة ضخمة 40,000mAh وشحن سريع USB-C للرحلات — 399 ر.س",
+      "content_text": "بطارية متنقلة ضخمة تشحن هاتفك عدة أيام متواصلة مع 4 منافذ USB-C وUSB-A ونظام حماية MultiProtect.",
+      "image": "https://m.media-amazon.com/images/I/313rmYe+cuL._AC_SL1000_.jpg",
+      "date_published": "2026-12-31T11:47:54Z",
+      "tags": [
+        "tech",
+        "discount-17"
+      ],
+      "_souqmix": {
+        "asin": "B09VP9QJSS",
+        "price": 399,
+        "originalPrice": 479,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-14T20:59:59Z"
+      }
+    },
+    {
+      "id": "under-armour-project-rock-bsr5",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/under-armour-project-rock-bsr5.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B0D2JHKPCQ?tag=souqmix-21",
+      "title": "حذاء تدريب أندر آرمر Project Rock BSR 5 للنادي والتمارين المكثفة — 337.61 ر.س",
+      "content_text": "حذاء تمارين عالية الشدة بقاعدة ثابتة لرفع الأثقال وتوسيد مريح للجري السريع داخل النادي.",
+      "image": "https://m.media-amazon.com/images/I/310puck2CjL._AC_SL1000_.jpg",
+      "date_published": "2026-12-31T11:47:53Z",
+      "tags": [
+        "fitness",
+        "discount-21"
+      ],
+      "_souqmix": {
+        "asin": "B0D2JHKPCQ",
+        "price": 337.61,
+        "originalPrice": 429,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-13T20:59:59Z"
+      }
+    },
+    {
+      "id": "logitech-c930e-hd-business-webcam",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/logitech-c930e-hd-business-webcam.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B07NDZ5PZH?tag=souqmix-21",
+      "title": "كاميرا ويب لوجيتك C930e بدقة Full HD 1080p وزاوية عريضة 90° للاجتماعات — 319 ر.س",
+      "content_text": "كاميرا اجتماعات احترافية بعدسة زجاجية وزاوية رؤية 90 درجة وتصحيح تلقائي للإضاءة ومايكروفون مزدوج.",
+      "image": "https://m.media-amazon.com/images/I/41ZPerxzMAL._AC_SL1000_.jpg",
+      "date_published": "2026-12-31T11:47:52Z",
+      "tags": [
+        "office",
+        "discount-22"
+      ],
+      "_souqmix": {
+        "asin": "B07NDZ5PZH",
+        "price": 319,
+        "originalPrice": 410,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-12T20:59:59Z"
+      }
+    },
+    {
+      "id": "neutrogena-ultra-sheer-spf70-3pack",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/neutrogena-ultra-sheer-spf70-3pack.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B01LTI056K?tag=souqmix-21",
+      "title": "واقي شمس نيتروجينا Ultra Sheer Dry-Touch بمعامل SPF 70 (عبوة 3 قطع) — 195.25 ر.س",
+      "content_text": "حماية عالية واسعة الطيف ضد أشعة الشمس بلمسة جافة غير دهنية ومقاومة للماء، عبوة اقتصادية من 3 قطع.",
+      "image": "https://m.media-amazon.com/images/I/41IA5dtTPsL._AC_SL1000_.jpg",
+      "date_published": "2026-12-31T11:47:51Z",
+      "tags": [
+        "beauty",
+        "discount-20"
+      ],
+      "_souqmix": {
+        "asin": "B01LTI056K",
+        "price": 195.25,
+        "originalPrice": 245,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-11T20:59:59Z"
+      }
+    },
+    {
+      "id": "jbl-wind-3-fm-bluetooth-speaker",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/jbl-wind-3-fm-bluetooth-speaker.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B0C37SMRQF?tag=souqmix-21",
+      "title": "سماعة JBL Wind 3 المحمولة ببلوتوث وراديو FM وتثبيت للرحلات والدراجات — 352.33 ر.س",
+      "content_text": "مكبر صوت مخصص للخارج والدراجات والرحلات مع شاشة LED ومشابك تثبيت ومقاومة الماء IP67.",
+      "image": "https://m.media-amazon.com/images/I/41mNXU39tBL._AC_SL1000_.jpg",
+      "date_published": "2026-12-31T11:47:50Z",
+      "tags": [
+        "tech",
+        "discount-21"
+      ],
+      "_souqmix": {
+        "asin": "B0C37SMRQF",
+        "price": 352.33,
+        "originalPrice": 445,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-10T20:59:59Z"
+      }
+    },
+    {
+      "id": "tefal-easy-fry-grill-xxl-2000w",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/tefal-easy-fry-grill-xxl-2000w.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B09CQBF1TQ?tag=souqmix-21",
+      "title": "قلاية هوائية وفرن تيفال Easy Fry XXL بقوة 2000 واط سعة عائلية — 629 ر.س",
+      "content_text": "جهاز متعدد الاستخدامات يجمع القلي الهوائي والشواء والتحميص لوجبات عائلية مقرمشة بأقل زيت.",
+      "image": "https://m.media-amazon.com/images/I/41wTMU3Aq6L._AC_SL1000_.jpg",
+      "date_published": "2026-12-31T05:23:32Z",
+      "tags": [
+        "home",
+        "discount-21"
+      ],
+      "_souqmix": {
+        "asin": "B09CQBF1TQ",
+        "price": 629,
+        "originalPrice": 799,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-13T20:59:59Z"
+      }
+    },
+    {
+      "id": "casio-classic-stainless-quartz-watch",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/casio-classic-stainless-quartz-watch.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B00GP05BVW?tag=souqmix-21",
+      "title": "ساعة كاسيو الكلاسيكية بعقارب وحركة كوارتز يابانية مقاومة للماء — 169 ر.س",
+      "content_text": "تصميم أنيق وخالد يناسب الدوام والمناسبات اليومية بدقة حركة كوارتز يابانية موثوقة.",
+      "image": "https://m.media-amazon.com/images/I/41iR8ITO+KL._AC_SL1000_.jpg",
+      "date_published": "2026-12-31T05:23:31Z",
+      "tags": [
+        "fashion",
+        "discount-23"
+      ],
+      "_souqmix": {
+        "asin": "B00GP05BVW",
+        "price": 169,
+        "originalPrice": 219,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-12T20:59:59Z"
+      }
+    },
+    {
+      "id": "philips-norelco-5500-beard-trimmer",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/philips-norelco-5500-beard-trimmer.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B07L4JWWTM?tag=souqmix-21",
+      "title": "ماكينة تشذيب اللحية والشعر فيليبس Series 5500 اللاسلكية القابلة للغسل — 249 ر.س",
+      "content_text": "ماكينة دقيقة بشفرات ذاتية الشحذ قابلة للغسل بالكامل دون الحاجة لتزييت مع تحكم متعدد الأطوال.",
+      "image": "https://m.media-amazon.com/images/I/41-P2jngPVL._AC_SL1000_.jpg",
+      "date_published": "2026-12-31T05:23:30Z",
+      "tags": [
+        "beauty",
+        "discount-22"
+      ],
+      "_souqmix": {
+        "asin": "B07L4JWWTM",
+        "price": 249,
+        "originalPrice": 319,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-11T20:59:59Z"
+      }
+    },
+    {
+      "id": "xiaomi-smart-band-7-amoled",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/xiaomi-smart-band-7-amoled.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B0B2DK5YCP?tag=souqmix-21",
+      "title": "سوار شاومي الذكي Smart Band 7 بشاشة AMOLED ومقاومة ماء 5ATM — 159 ر.س",
+      "content_text": "متتبع لياقة خفيف بشاشة AMOLED قياس 1.62 بوصة وأكثر من 100 وضع رياضي مع تتبع النوم والنبض.",
+      "image": "https://m.media-amazon.com/images/I/31RFKga9aAL._AC_SL1000_.jpg",
+      "date_published": "2026-12-31T05:23:29Z",
+      "tags": [
+        "fitness",
+        "discount-27"
+      ],
+      "_souqmix": {
+        "asin": "B0B2DK5YCP",
+        "price": 159,
+        "originalPrice": 219,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-10T20:59:59Z"
+      }
+    },
+    {
+      "id": "logitech-m170-wireless-mouse",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/logitech-m170-wireless-mouse.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B0BPP8M5JW?tag=souqmix-21",
+      "title": "ماوس لوجيتك M170 اللاسلكي المدمج بتوصيل USB فوري وبطارية 12 شهرًا — 69 ر.س",
+      "content_text": "ماوس عملي وخفيف للاستخدام اليومي مع مدى اتصال 2.4GHz مستقر وتوافق كامل مع ويندوز وماك.",
+      "image": "https://m.media-amazon.com/images/I/21Tgq6XzViL._AC_SL1000_.jpg",
+      "date_published": "2026-12-30T13:39:13Z",
+      "tags": [
+        "office",
+        "discount-27"
+      ],
+      "_souqmix": {
+        "asin": "B0BPP8M5JW",
+        "price": 69,
+        "originalPrice": 95,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-10T20:59:59Z"
+      }
+    },
+    {
+      "id": "anker-100w-3port-gan-smart-charger",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/anker-100w-3port-gan-smart-charger.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B0FL2DR4TH?tag=souqmix-21",
+      "title": "شاحن أنكر 100 واط GaN بـ 3 منافذ مع شاشة رقمية ذكية باللمس — 218.89 ر.س",
+      "content_text": "شاحن جداري فائق الصغر بقوة 100 واط وشاشة لعرض القدرة الحية لشحن اللابتوب والآيفون والآيباد بأمان.",
+      "image": "https://m.media-amazon.com/images/I/41iA1nTEdcL._AC_SL1000_.jpg",
+      "date_published": "2026-12-30T13:39:12Z",
+      "tags": [
+        "tech",
+        "discount-22"
+      ],
+      "_souqmix": {
+        "asin": "B0FL2DR4TH",
+        "price": 218.89,
+        "originalPrice": 279,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-09T20:59:59Z"
+      }
+    },
+    {
+      "id": "jbl-go-5-bluetooth-speaker",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/jbl-go-5-bluetooth-speaker.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B0GPQ9J35S?tag=souqmix-21",
+      "title": "مكبر صوت جيه بي إل Go 5 اللاسلكي المحمول المقاوم للماء والغبار — 169 ر.س",
+      "content_text": "سماعة بلوتوث صغيرة الحجم بصوت JBL Pro القوي ومقاومة عالية للماء والغبار للرحلات والشاطئ.",
+      "image": "https://m.media-amazon.com/images/I/41dTOKHzx6L._AC_SL1000_.jpg",
+      "date_published": "2026-12-30T04:55:00Z",
+      "tags": [
+        "tech",
+        "discount-23"
+      ],
+      "_souqmix": {
+        "asin": "B0GPQ9J35S",
+        "price": 169,
+        "originalPrice": 219,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-16T20:59:59Z"
+      }
+    },
+    {
+      "id": "anker-zolo-70w-4port-gan-charger",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/anker-zolo-70w-4port-gan-charger.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B0H98GHV2X?tag=souqmix-21",
+      "title": "شاحن أنكر Zolo بقدرة 70 واط وتقنية GaN مع 4 منافذ سريعة — 149 ر.س",
+      "content_text": "شاحن جداري أنيق بقدرة 70 واط لشحن اللابتوب والجوال والسماعة في آن واحد بأمان حراري عالٍ.",
+      "image": "https://m.media-amazon.com/images/I/31czqzrcL5L._AC_SL1000_.jpg",
+      "date_published": "2026-12-30T04:54:00Z",
+      "tags": [
+        "tech",
+        "discount-21"
+      ],
+      "_souqmix": {
+        "asin": "B0H98GHV2X",
+        "price": 149,
+        "originalPrice": 189,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-16T20:59:59Z"
+      }
+    },
+    {
+      "id": "anker-prime-20000-200w-powerbank",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/anker-prime-20000-200w-powerbank.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B0C812422R?tag=souqmix-21",
+      "title": "باور بانك أنكر Prime سعة 20000mAh بقدرة 200 واط مع شاشة رقمية — 475 ر.س",
+      "content_text": "بطارية متنقلة فائقة القدرة تشحن جهازي لابتوب في وقت واحد بفضل خرج 200 واط وشاشة عرض دقيقة.",
+      "image": "https://m.media-amazon.com/images/I/31vtNhgEOUL._AC_SL1000_.jpg",
+      "date_published": "2026-12-30T04:53:00Z",
+      "tags": [
+        "tech",
+        "discount-18"
+      ],
+      "_souqmix": {
+        "asin": "B0C812422R",
+        "price": 475,
+        "originalPrice": 579,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-15T20:59:59Z"
+      }
+    },
+    {
+      "id": "tefal-lightmix-portable-blender",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/tefal-lightmix-portable-blender.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B0FK3T3T51?tag=souqmix-21",
+      "title": "خلاط تيفال Lightmix المحمول القابل للشحن لتحضير العصائر والسموذي — 198.45 ر.س",
+      "content_text": "خلاط شخصي خفيف ومقاوم للتسرب يحضّر عصائر طازجة في المكتب أو النادي الرياضي بلمسة زر.",
+      "image": "https://m.media-amazon.com/images/I/41AAnaVVP-L._AC_SL1000_.jpg",
+      "date_published": "2026-12-30T04:52:00Z",
+      "tags": [
+        "home",
+        "discount-23"
+      ],
+      "_souqmix": {
+        "asin": "B0FK3T3T51",
+        "price": 198.45,
+        "originalPrice": 259,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-15T20:59:59Z"
+      }
+    },
+    {
+      "id": "delonghi-dolce-gusto-piccolo-xs",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/delonghi-dolce-gusto-piccolo-xs.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B07VTMQLY1?tag=souqmix-21",
+      "title": "ماكينة قهوة ديلونجي دولتشي غوستو Piccolo XS بضغط 15 بار — 340.57 ر.س",
+      "content_text": "ماكينة كبسولات مدمجة وأنيقة للمطبخ أو المكتب تحضر الإسبريسو واللاتيه والقهوة الباردة بسهولة.",
+      "image": "https://m.media-amazon.com/images/I/31RP1fgynfL._AC_SL1000_.jpg",
+      "date_published": "2026-12-30T04:51:00Z",
+      "tags": [
+        "home",
+        "discount-24"
+      ],
+      "_souqmix": {
+        "asin": "B07VTMQLY1",
+        "price": 340.57,
+        "originalPrice": 449,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-14T20:59:59Z"
+      }
+    },
+    {
+      "id": "black-decker-dustbuster-pivot-vacuum",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/black-decker-dustbuster-pivot-vacuum.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B07D2C3SYK?tag=souqmix-21",
+      "title": "مكنسة يدوية لاسلكية بلاك آند ديكر Dustbuster برأس محوري مرن — 410 ر.س",
+      "content_text": "مكنسة محمولة قوية بفوهة قابلة للدوران للوصول إلى الزوايا الصعبة داخل السيارة والأرائك والرفوف.",
+      "image": "https://m.media-amazon.com/images/I/31i9lGRJAmL._AC_SL1000_.jpg",
+      "date_published": "2026-12-30T04:50:00Z",
+      "tags": [
+        "home",
+        "discount-18"
+      ],
+      "_souqmix": {
+        "asin": "B07D2C3SYK",
+        "price": 410,
+        "originalPrice": 499,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-14T20:59:59Z"
+      }
+    },
+    {
+      "id": "oral-b-pro-100-electric-toothbrush",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/oral-b-pro-100-electric-toothbrush.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B0B6KKXWQV?tag=souqmix-21",
+      "title": "فرشاة أسنان كهربائية أورال-بي Pro 100 القابلة للشحن بحركة دائرية 3D — 186.91 ر.س",
+      "content_text": "فرشاة أسنان كهربائية تزيل البلاك بفعالية أعلى من اليدوية مع مؤقت دقيقتين موصى به طبيًا.",
+      "image": "https://m.media-amazon.com/images/I/41AXuUUgBuL._AC_SL1000_.jpg",
+      "date_published": "2026-12-30T04:49:00Z",
+      "tags": [
+        "beauty",
+        "discount-22"
+      ],
+      "_souqmix": {
+        "asin": "B0B6KKXWQV",
+        "price": 186.91,
+        "originalPrice": 239,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-13T20:59:59Z"
+      }
+    },
+    {
+      "id": "nivea-creme-moisturizing-jar-480g",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/nivea-creme-moisturizing-jar-480g.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B0B5FGR554?tag=souqmix-21",
+      "title": "كريم نيفيا المرطب الكلاسيكي للعناية بالبشرة الجافة حجم عائلي 480 جم — 120.78 ر.س",
+      "content_text": "تركيبة نيفيا الأصلية الغنية لترطيب الوجه واليدين والجسم بعمق وحماية البشرة طوال اليوم.",
+      "image": "https://m.media-amazon.com/images/I/41Xw5nz4bGL._AC_SL1000_.jpg",
+      "date_published": "2026-12-30T04:48:00Z",
+      "tags": [
+        "beauty",
+        "discount-19"
+      ],
+      "_souqmix": {
+        "asin": "B0B5FGR554",
+        "price": 120.78,
+        "originalPrice": 149,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-13T20:59:59Z"
+      }
+    },
+    {
+      "id": "logitech-mx-master-3s-wireless-mouse",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/logitech-mx-master-3s-wireless-mouse.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B0FHHSHJ5L?tag=souqmix-21",
+      "title": "ماوس لوجيتك MX Master 3S الاحترافي اللاسلكي بدقة 8000 DPI — 339 ر.س",
+      "content_text": "ماوس الإنتاجية الأول للمصممين والمبرمجين بنقرات هادئة وعجلة تمرير مغناطيسية MagSpeed فائقة السرعة.",
+      "image": "https://m.media-amazon.com/images/I/31AFIt7bG+L._AC_SL1000_.jpg",
+      "date_published": "2026-12-30T04:47:00Z",
+      "tags": [
+        "office",
+        "discount-24"
+      ],
+      "_souqmix": {
+        "asin": "B0FHHSHJ5L",
+        "price": 339,
+        "originalPrice": 449,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-13T20:59:59Z"
+      }
+    },
+    {
+      "id": "amazon-basics-electronic-safe-33l",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/amazon-basics-electronic-safe-33l.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B01BGY6GPG?tag=souqmix-21",
+      "title": "خزنة فولاذية إلكترونية أمازون بيسكس سعة 33 لترًا بلوحة مفاتيح رقمية — 219 ر.س",
+      "content_text": "خزنة معدنية آمنة لحفظ المستندات والجوازات والأجهزة الصغيرة مع رقم سري ومفاتيح طوارئ.",
+      "image": "https://m.media-amazon.com/images/I/41d3JRDpV4L._AC_SL1000_.jpg",
+      "date_published": "2026-12-30T04:46:00Z",
+      "tags": [
+        "office",
+        "discount-31"
+      ],
+      "_souqmix": {
+        "asin": "B01BGY6GPG",
+        "price": 219,
+        "originalPrice": 319,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-12T20:59:59Z"
+      }
+    },
+    {
+      "id": "hikvision-c6s-4k-gps-dashcam",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/hikvision-c6s-4k-gps-dashcam.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B0BJTQT3G6?tag=souqmix-21",
+      "title": "داش كام هيكفيجن C6S بدقة 4K مع واي فاي وGPS وتصوير ليلي واضح — 399 ر.س",
+      "content_text": "كاميرا سيارة بدقة 4K حقيقية توثق الطريق ولوحات المركبات ليلًا ونهارًا مع ربط مباشر بتطبيق الجوال.",
+      "image": "https://m.media-amazon.com/images/I/4141spCvwqL._AC_SL1000_.jpg",
+      "date_published": "2026-12-30T04:45:00Z",
+      "tags": [
+        "automotive",
+        "discount-15"
+      ],
+      "_souqmix": {
+        "asin": "B0BJTQT3G6",
+        "price": 399,
+        "originalPrice": 472,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-12T20:59:59Z"
+      }
+    },
+    {
+      "id": "fowawu-22800mah-2500a-jump-starter",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/fowawu-22800mah-2500a-jump-starter.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B09P8HHL13?tag=souqmix-21",
+      "title": "جهاز اشتراك سيارة Fowawu سعة 22800mAh وتيار 2500A مع منفاخ إطارات — 279.99 ر.س",
+      "content_text": "حقيبة طوارئ متكاملة للسيارة تجمع بين تشغيل البطارية الفارغة ومنفاخ هواء رقمي وباور بانك وكشاف LED.",
+      "image": "https://m.media-amazon.com/images/I/41fJ3qnWMGL._AC_SL1000_.jpg",
+      "date_published": "2026-12-30T04:44:00Z",
+      "tags": [
+        "automotive",
+        "discount-24"
+      ],
+      "_souqmix": {
+        "asin": "B09P8HHL13",
+        "price": 279.99,
+        "originalPrice": 369.99,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-12T20:59:59Z"
+      }
+    },
+    {
+      "id": "songmics-2in1-adjustable-dumbbells-20kg",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/songmics-2in1-adjustable-dumbbells-20kg.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B07W6NHZXW?tag=souqmix-21",
+      "title": "طقم دمبل وبار قابل للتعديل 2 في 1 من Songmics بوزن إجمالي 20 كجم — 205.19 ر.س",
+      "content_text": "مجموعة أوزان منزلية مرنة تتحول بسهولة من دمبل إلى بار تمرين كامل مع قبضات مانعة للانزلاق.",
+      "image": "https://m.media-amazon.com/images/I/41W6XgPbRZL._AC_SL1000_.jpg",
+      "date_published": "2026-12-30T04:43:00Z",
+      "tags": [
+        "fitness",
+        "discount-24"
+      ],
+      "_souqmix": {
+        "asin": "B07W6NHZXW",
+        "price": 205.19,
+        "originalPrice": 270,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-11T20:59:59Z"
+      }
+    },
+    {
+      "id": "under-armour-charged-speed-swift",
+      "url": "https://mustafa-776.github.io/souqmix-app/p/under-armour-charged-speed-swift.html",
+      "external_url": "https://www.amazon.sa/-/ar/dp/B0C8JTT95J?tag=souqmix-21",
+      "title": "حذاء جري أندر آرمر Charged Speed Swift بوسادة خفيفة وتهوية عالية — 259 ر.س",
+      "content_text": "حذاء جري وتدريب مرن بجزء علوي شبكي مسامي ونعل Charged Cushioning لامتصاص الصدمات.",
+      "image": "https://m.media-amazon.com/images/I/41-pejEQYPL._AC_SL1000_.jpg",
+      "date_published": "2026-12-30T04:42:00Z",
+      "tags": [
+        "fitness",
+        "discount-21"
+      ],
+      "_souqmix": {
+        "asin": "B0C8JTT95J",
+        "price": 259,
+        "originalPrice": 329,
+        "currency": "SAR",
+        "affiliateTag": "souqmix-21",
+        "expiresAt": "2027-01-11T20:59:59Z"
+      }
+    }
+  ]
+}

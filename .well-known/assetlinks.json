@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.souqmix.app",
+      "sha256_cert_fingerprints": [
+        "AB:80:9D:54:16:0C:D2:D2:DF:F5:06:5D:03:4C:78:FC:3D:47:C6:14:BC:52:8C:AB:57:67:C5:83:62:F3:7C:8F"
+      ]
+    }
+  }
+]

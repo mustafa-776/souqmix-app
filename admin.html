@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.googletagmanager.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.firebaseio.com wss://*.firebaseio.com https://www.gstatic.com; frame-src https://*.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>لوحة الإدارة والتحليلات | سوق ميكس Admin</title>
+  <meta name="description" content="لوحة إدارة تطبيق سوق ميكس السحابية عبر Google Firebase: التحليلات، إدارة المنتجات والعروض، اقتراحات الزوار، والمشتركون." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#121f27" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/app.css" />
+  <link rel="stylesheet" href="assets/css/admin.css" />
+</head>
+<body class="admin-body">
+  <!-- Mode Status Ribbon (shown inside Dashboard when in Preview / Local Node mode) -->
+  <div class="admin-mode-banner" id="adminModeBanner" hidden></div>
+
+  <!-- Sticky Admin Top Header -->
+  <header class="app-header admin-header" id="adminHeader">
+    <div class="container app-header-inner">
+      <a class="brand-btn" href="index.html" style="text-decoration:none;">
+        <img class="brand-icon-img" src="assets/icons/icon-192.png" alt="" width="36" height="36" />
+        <span class="brand-text-wrap">
+          <span class="brand-name" data-ai18n="brandTitle">سوق ميكس</span>
+          <span class="brand-sub" id="adminStatusSubtitle" data-ai18n="brandSub">لوحة الإدارة والتحليلات</span>
+        </span>
+      </a>
+
+      <!-- Desktop 5-Tab Nav (hidden while logged out) -->
+      <nav class="desktop-tabs" id="adminDesktopTabs" aria-label="Admin navigation" hidden>
+        <button type="button" class="desktop-tab-btn is-active" data-admin-tab="analytics" data-ai18n="tabAnalytics">التحليلات</button>
+        <button type="button" class="desktop-tab-btn" data-admin-tab="products">
+          <span data-ai18n="tabProducts">المنتجات</span>
+          <span class="tab-badge" id="navProductsCount">0</span>
+        </button>
+        <button type="button" class="desktop-tab-btn" data-admin-tab="suggestions">
+          <span data-ai18n="tabSuggestions">الاقتراحات</span>
+          <span class="tab-badge is-zero" id="navSuggestionsCount">0</span>
+        </button>
+        <button type="button" class="desktop-tab-btn" data-admin-tab="subscribers">
+          <span data-ai18n="tabSubscribers">المشتركون</span>
+          <span class="tab-badge is-zero" id="navSubscribersCount">0</span>
+        </button>
+        <button type="button" class="desktop-tab-btn" data-admin-tab="settings" data-ai18n="tabSettings">الإعدادات</button>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-btn" href="index.html" data-ai18n-title="openStoreTitle" title="فتح التطبيق" aria-label="فتح التطبيق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            <polyline points="15 3 21 3 21 9" />
+            <line x1="10" y1="14" x2="21" y2="3" />
+          </svg>
+        </a>
+        <button type="button" class="icon-btn" id="adminThemeBtn" aria-label="تبديل المظهر">
+          <svg id="adminMoonIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg id="adminSunIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41" />
+          </svg>
+        </button>
+        <button type="button" class="pill-btn" id="adminLangBtn">English</button>
+        <button type="button" class="mini-btn" id="adminLogoutBtn" data-ai18n="logoutBtn" hidden>خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <!-- ==================== GATE 1: FIREBASE SETUP WIZARD ==================== -->
+    <section id="gateSetup" class="admin-gate" hidden>
+      <div class="gate-hero">
+        <span class="eyebrow" data-ai18n="setupEyebrow">الخيار الثاني · Google Firebase</span>
+        <h1 class="hero-heading" style="font-size:clamp(1.6rem,4vw,2.2rem);" data-ai18n="setupTitle">ربط لوحة الإدارة السحابية بـ Google Firebase</h1>
+        <p class="hero-sub" data-ai18n="setupSub">خطوة واحدة فقط لمدة 3 دقائق تمنحك تسجيل دخول آمن بالبريد وكلمة المرور، تحديثاً فورياً للمنتجات لجميع الزوار، وتحليلات حقيقية مباشرة على جوالك — مجاناً.</p>
+      </div>
+
+      <div class="setup-grid">
+        <!-- Steps Instructions Card -->
+        <article class="admin-card">
+          <h2 class="admin-card-title" data-ai18n="setupStepsTitle">خطوات الربط السريع (مجاناً)</h2>
+          <ol class="setup-steps">
+            <li>
+              <strong data-ai18n="step1Title">إنشاء مشروع في Firebase</strong>
+              <p data-ai18n="step1Desc">افتح <a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer">console.firebase.google.com</a> بحسابك، اضغط <strong>Add project</strong>، ثم أضف تطبيق ويب <code>&lt;/&gt;</code> وانسخ كود <code>firebaseConfig</code>.</p>
+            </li>
+            <li>
+              <strong data-ai18n="step2Title">تفعيل تسجيل الدخول (Email/Password)</strong>
+              <p data-ai18n="step2Desc">من القائمة الجانبية اختر <strong>Authentication → Get started → Sign-in method</strong> وفعّل خيار <strong>Email/Password</strong>.</p>
+            </li>
+            <li>
+              <strong data-ai18n="step3Title">إنشاء قاعدة البيانات Firestore ولصق الحماية</strong>
+              <p data-ai18n="step3Desc">اختر <strong>Firestore Database → Create database</strong>، ثم من تبويب <strong>Rules</strong> الصق قواعد الحماية الجاهزة بالأسفل واضغط <strong>Publish</strong>.</p>
+            </li>
+          </ol>
+
+          <div class="form-group">
+            <label for="setupAdminEmail" class="form-label" data-ai18n="adminEmailLabel">بريد الأدمن المصرّح له (Admin Email)</label>
+            <input type="email" id="setupAdminEmail" class="text-input" value="mohammad776@gmail.com" placeholder="you@gmail.com" dir="ltr" />
+          </div>
+
+          <div class="rules-preview-box">
+            <div class="rules-head">
+              <span data-ai18n="rulesPreviewLabel">قواعد حماية Firestore المشددة (تمنع التعديل لغير الأدمن)</span>
+              <button type="button" class="mini-btn mini-btn--accent" id="copyRulesBtn" data-ai18n="copyRulesBtn">نسخ القواعد</button>
+            </div>
+            <pre id="firestoreRulesPreview" dir="ltr"></pre>
+          </div>
+        </article>
+
+        <!-- Paste Config & Preview Card -->
+        <article class="admin-card">
+          <h2 class="admin-card-title" data-ai18n="pasteConfigTitle">الصق كود firebaseConfig هنا</h2>
+          <p class="admin-card-sub" data-ai18n="pasteConfigSub">يقبل الكود كما تنسخه مباشرة من Firebase Console (سواء JSON أو const firebaseConfig = ...).</p>
+
+          <div class="form-group">
+            <label for="firebaseConfigInput" class="sr-only">firebaseConfig</label>
+            <textarea id="firebaseConfigInput" class="text-input admin-textarea" rows="8" dir="ltr" placeholder='const firebaseConfig = {
+  apiKey: "AIza...",
+  authDomain: "souqmix-app.firebaseapp.com",
+  projectId: "souqmix-app",
+  storageBucket: "souqmix-app.firebasestorage.app",
+  messagingSenderId: "1234567890",
+  appId: "1:1234567890:web:abcdef"
+};'></textarea>
+          </div>
+
+          <div class="form-msg" id="setupMsg" role="status" aria-live="polite"></div>
+
+          <div class="stack-btns">
+            <button type="button" class="btn btn-primary btn-block" id="saveFirebaseConfigBtn" data-ai18n="saveConfigBtn">حفظ وتفعيل الربط السحابي</button>
+            <button type="button" class="btn btn-secondary btn-block" id="copyConfigSnippetBtn" data-ai18n="copyConfigFileBtn" hidden>نسخ ملف firebase-config.js الجاهز لإرساله لي</button>
+          </div>
+
+          <hr class="admin-divider" />
+
+          <div class="preview-box">
+            <h3 data-ai18n="previewTitle">تريد تجربة اللوحة الآن قبل إنشاء مشروع Firebase؟</h3>
+            <p id="previewModeDesc" data-ai18n="previewDesc">يمكنك الدخول فوراً بوضع المعاينة لاستعراض التحليلات وتجربة إضافة المنتجات واستخراج ASIN من روابط أمازون.</p>
+            <button type="button" class="btn btn-accent btn-block" id="enterPreviewBtn" data-ai18n="enterPreviewBtn">دخول وضع المعاينة والتجربة الفورية</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== GATE 2: FIREBASE AUTH LOGIN ==================== -->
+    <section id="gateAuth" class="admin-gate admin-gate--narrow" hidden>
+      <div class="admin-card auth-card">
+        <span class="eyebrow" data-ai18n="authEyebrow">تسجيل دخول الأدمن · Firebase Auth</span>
+        <h1 class="view-title" id="authHeading" data-ai18n="loginHeading">الدخول إلى لوحة الإدارة</h1>
+        <p class="view-sub" id="authSub" style="margin-bottom:16px;" data-ai18n="loginSub">مرتبط بمشروع Firebase: <strong id="authProjectBadge" dir="ltr"></strong></p>
+
+        <form id="authForm" class="stack-form" novalidate>
+          <div class="form-group">
+            <label for="authEmail" class="form-label" data-ai18n="authEmailLabel">البريد الإلكتروني</label>
+            <input type="email" id="authEmail" class="text-input" dir="ltr" autocomplete="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="authPassword" class="form-label" data-ai18n="authPasswordLabel">كلمة المرور</label>
+            <div class="password-wrap">
+              <input type="password" id="authPassword" class="text-input" dir="ltr" autocomplete="current-password" minlength="6" required />
+              <button type="button" class="icon-btn password-toggle" id="togglePasswordBtn" aria-label="إظهار كلمة المرور">
+                <svg id="eyeShowIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg id="eyeHideIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                  <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                  <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                  <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                  <line x1="2" y1="2" x2="22" y2="22" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-msg" id="authMsg" role="status" aria-live="polite"></div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="authSubmitBtn" data-ai18n="loginBtn">تسجيل الدخول</button>
+        </form>
+
+        <div class="auth-links">
+          <button type="button" class="link-btn" id="toggleAuthModeBtn" data-ai18n="switchToRegister">إنشاء حساب الأدمن لأول مرة</button>
+          <button type="button" class="link-btn" id="resetPasswordBtn" data-ai18n="forgotPasswordBtn">استعادة كلمة المرور</button>
+          <button type="button" class="link-btn" id="reconfigureFirebaseBtn" data-ai18n="editFirebaseConfigBtn">تعديل إعدادات Firebase</button>
+          <button type="button" class="link-btn" id="authEnterPreviewBtn" data-ai18n="enterPreviewBtn">دخول وضع المعاينة والتجربة الفورية</button>
+        </div>
+
+        <div class="preview-box" style="margin-top:16px;">
+          <h3 style="margin-bottom:8px;">تفعيل Firebase لأول مرة (مشروع souqmix-21)</h3>
+          <div class="stack-btns" style="margin-top:0;">
+            <a class="btn btn-secondary btn-sm btn-block" href="https://console.firebase.google.com/project/souqmix-21/authentication/providers" target="_blank" rel="noopener noreferrer">1. تفعيل Email/Password ↗</a>
+            <a class="btn btn-secondary btn-sm btn-block" href="https://console.firebase.google.com/project/souqmix-21/firestore" target="_blank" rel="noopener noreferrer">2. إنشاء Firestore ولصق القواعد ↗</a>
+            <button type="button" class="btn btn-accent btn-sm btn-block" id="authCopyRulesBtn" data-ai18n="copyRulesBtn">نسخ قواعد حماية Firestore</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== AUTHENTICATED WORKSPACE ==================== -->
+    <div id="adminWorkspace" hidden>
+      <!-- TAB 1: ANALYTICS -->
+      <section class="admin-view is-active" id="aview-analytics" data-aview="analytics">
+        <div class="admin-section-head">
+          <div>
+            <h1 class="view-title" data-ai18n="analyticsTitle">لوحة التحليلات المباشرة</h1>
+            <p class="view-sub" data-ai18n="analyticsSub">تتابع الزيارات، نقرات التحويل نحو أمازون، وأكثر الكلمات بحثاً في التطبيق.</p>
+          </div>
+          <div class="head-actions">
+            <div class="range-pills" id="rangePills">
+              <button type="button" class="chip-btn is-active" data-range="14" data-ai18n="range14">آخر 14 يوماً</button>
+              <button type="button" class="chip-btn" data-range="1" data-ai18n="range1">اليوم</button>
+              <button type="button" class="chip-btn" data-range="30" data-ai18n="range30">30 يوماً</button>
+              <button type="button" class="chip-btn" data-range="all" data-ai18n="rangeAll">الكل</button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="refreshAnalyticsBtn" data-ai18n="refreshBtn">تحديث</button>
+          </div>
+        </div>
+
+        <!-- Auto-Purge Status Banner (shown when expired deals were automatically removed) -->
+        <div id="autoPurgeBanner" class="purge-banner" role="status" aria-live="polite" hidden></div>
+
+        <!-- Prominent Recently Added Products Feed (visible immediately upon login) -->
+        <article class="admin-card recent-added-card" id="recentAddedCard">
+          <div class="recent-added-head">
+            <div style="min-width:0;">
+              <div class="recent-title-row">
+                <h2 class="admin-card-title" style="margin:0;" data-ai18n="recentAddedTitle">آخر المنتجات والعروض المضافة</h2>
+                <span class="status-pill status-pill--ok" id="autoExpiryStatusBadge"></span>
+                <span class="status-pill status-pill--accent" id="affiliateAuditBadge"></span>
+              </div>
+              <p class="admin-card-sub" style="margin:4px 0 0;" data-ai18n="recentAddedSub">تظهر فور دخولك مرتّبة بالأحدث مع زمن الإضافة الدقيق بتوقيت السعودية وحالة انتهاء العروض.</p>
+            </div>
+            <div class="head-actions">
+              <button type="button" class="btn btn-accent btn-sm" id="recentQuickAddBtn" data-ai18n="addProductBtn">+ إضافة منتج جديد</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="recentViewAllBtn" data-admin-tab="products" data-ai18n="recentViewAllBtn">إدارة الكل</button>
+            </div>
+          </div>
+          <div id="recentAddedList" class="recent-added-list"></div>
+        </article>
+
+        <!-- Growth Hub, Autonomous Monitoring & Social Post Generator (v1.5.0) -->
+        <article class="admin-card growth-hub-card" id="growthHubCard">
+          <div class="recent-added-head">
+            <div style="min-width:0;">
+              <div class="recent-title-row">
+                <h2 class="admin-card-title" style="margin:0;">🚀 مركز النمو والنشر والمتابعة التلقائية</h2>
+                <span class="status-pill status-pill--ok" id="autoBotStatusBadge">جاري الفحص...</span>
+              </div>
+              <p class="admin-card-sub" style="margin:4px 0 0;" id="growthHubMeta">يراقب الكتالوج كل 6 ساعات تلقائياً، يضيف عروضاً جديدة، يحذف المنتهية، ويحدّث صفحات SEO وIndexNow.</p>
+            </div>
+          </div>
+
+          <div class="growth-stats-row" id="growthStatsRow"></div>
+
+          <div class="growth-links-row">
+            <a class="mini-btn" href="download.html" target="_blank" rel="noopener noreferrer">صفحة التحميل ↗</a>
+            <a class="mini-btn" href="deals.html" target="_blank" rel="noopener noreferrer">مركز العروض ↗</a>
+            <a class="mini-btn" href="feed.xml" target="_blank" rel="noopener noreferrer">RSS Feed ↗</a>
+            <a class="mini-btn" href="sitemap.xml" target="_blank" rel="noopener noreferrer">خريطة الموقع ↗</a>
+            <a class="mini-btn" href="https://github.com/mustafa-776/souqmix-app/releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a>
+          </div>
+
+          <div class="campaign-box">
+            <div class="campaign-head">
+              <strong>📣 مولّد منشورات تسويقية بنقرة واحدة (مع رابط الإحالة)</strong>
+            </div>
+            <div class="form-two-col" style="margin-top:8px;">
+              <select id="campaignModeSelect" class="select-ctrl" aria-label="نوع المنشور">
+                <option value="topDeal">أقوى عرض حالياً</option>
+                <option value="latest3">أحدث 3 عروض مضافة</option>
+                <option value="appPromo">الترويج لتحميل التطبيق</option>
+              </select>
+              <select id="campaignProductSelect" class="select-ctrl" aria-label="اختيار منتج معين"></select>
+            </div>
+            <textarea id="campaignPostPreview" class="campaign-preview" rows="5" readonly aria-label="معاينة نص المنشور"></textarea>
+            <div class="campaign-actions">
+              <a class="btn btn-accent btn-sm" id="campaignWhatsAppBtn" href="https://api.whatsapp.com/send/?text=" target="_blank" rel="noopener noreferrer">واتساب</a>
+              <a class="btn btn-secondary btn-sm" id="campaignTelegramBtn" href="https://t.me/share/url" target="_blank" rel="noopener noreferrer">تيليجرام</a>
+              <a class="btn btn-secondary btn-sm" id="campaignXBtn" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer">𝕏 إكس</a>
+              <button type="button" class="btn btn-primary btn-sm" id="campaignCopyBtn">نسخ المنشور</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 KPI Cards -->
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span class="kpi-label" data-ai18n="kpiVisits">إجمالي الزيارات</span>
+            <strong class="kpi-value" id="kpiVisits">0</strong>
+            <span class="kpi-hint" data-ai18n="kpiVisitsHint">جلسات التصفح المسجّلة</span>
+          </article>
+          <article class="kpi-card kpi-card--accent">
+            <span class="kpi-label" data-ai18n="kpiClicks">نقرات أمازون</span>
+            <strong class="kpi-value" id="kpiClicks">0</strong>
+            <span class="kpi-hint" data-ai18n="kpiClicksHint">تحويلات نحو Amazon.sa</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label" data-ai18n="kpiCtr">نسبة التحويل (CTR)</span>
+            <strong class="kpi-value" id="kpiCtr">0%</strong>
+            <span class="kpi-hint" data-ai18n="kpiCtrHint">نقرات أمازون ÷ الزيارات</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label" data-ai18n="kpiViewsSearches">المشاهدات والبحث</span>
+            <strong class="kpi-value" id="kpiViews">0</strong>
+            <span class="kpi-hint" id="kpiSearchesHint">0 بحث</span>
+          </article>
+        </div>
+
+        <!-- 14-Day Activity Chart -->
+        <article class="admin-card chart-card">
+          <div class="chart-head">
+            <h2 class="admin-card-title" data-ai18n="chartTitle">نشاط آخر 14 يوماً</h2>
+            <div class="chart-legend">
+              <span><i class="legend-dot legend-dot--visits"></i> <span data-ai18n="legendVisits">زيارات</span></span>
+              <span><i class="legend-dot legend-dot--clicks"></i> <span data-ai18n="legendClicks">نقرات أمازون</span></span>
+            </div>
+          </div>
+          <div id="activityChart" class="activity-chart"></div>
+        </article>
+
+        <!-- Analytics Breakdown Grid -->
+        <div class="analytics-two-col">
+          <article class="admin-card">
+            <h2 class="admin-card-title" data-ai18n="topProductsTitle">أكثر المنتجات نقراً ومشاهدة</h2>
+            <div id="topProductsList" class="ranked-list"></div>
+          </article>
+
+          <article class="admin-card">
+            <h2 class="admin-card-title" data-ai18n="topSearchesTitle">كلمات البحث في التطبيق</h2>
+            <p class="admin-card-sub" data-ai18n="topSearchesSub">الكلمات ذات 0 نتائج هي فرص ذهبية لإضافة منتجات جديدة مطلوبة.</p>
+            <div id="topSearchesList" class="ranked-list"></div>
+          </article>
+        </div>
+
+        <article class="admin-card">
+          <h2 class="admin-card-title" data-ai18n="devicesTitle">الأجهزة واللغات</h2>
+          <div id="devicesLangBars" class="bars-grid"></div>
+        </article>
+      </section>
+
+      <!-- TAB 2: PRODUCTS & DEALS -->
+      <section class="admin-view" id="aview-products" data-aview="products">
+        <div class="admin-section-head">
+          <div>
+            <h1 class="view-title" data-ai18n="productsTitle">إدارة المنتجات والعروض</h1>
+            <p class="view-sub" id="productsSyncStatus" data-ai18n="productsSub">عدّل الأسعار أو أضف منتجات جديدة من رابط Amazon.sa مباشرة.</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="syncCatalogNowBtn" data-ai18n="syncCatalogBtn">نشر الكتالوج للسحابة</button>
+            <button type="button" class="btn btn-accent btn-sm" id="addProductBtn" data-ai18n="addProductBtn">+ إضافة منتج جديد</button>
+          </div>
+        </div>
+
+        <div class="toolbar-card">
+          <div class="toolbar-grid toolbar-grid--4">
+            <div class="search-field">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input type="search" id="adminProdSearch" class="search-input" data-ai18n-placeholder="prodSearchPh" placeholder="ابحث بالاسم أو رمز ASIN..." />
+            </div>
+            <select id="adminProdCat" class="select-ctrl"></select>
+            <select id="adminProdFilter" class="select-ctrl">
+              <option value="all" data-ai18n="filterAll">كل الحالات</option>
+              <option value="deals" data-ai18n="filterDeals">العروض فقط</option>
+              <option value="expiringSoon" data-ai18n="filterExpiringSoon">عروض قريبة الانتهاء</option>
+              <option value="featured" data-ai18n="filterFeatured">المميزة فقط</option>
+              <option value="hidden" data-ai18n="filterHidden">المخفية فقط</option>
+            </select>
+            <select id="adminProdSort" class="select-ctrl">
+              <option value="newest" data-ai18n="sortNewest">الأحدث إضافةً أولاً</option>
+              <option value="expiring" data-ai18n="sortExpiring">الأقرب انتهاءً أولاً</option>
+              <option value="priceAsc" data-ai18n="sortPriceAsc">السعر: الأقل أولاً</option>
+              <option value="priceDesc" data-ai18n="sortPriceDesc">السعر: الأعلى أولاً</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="adminProductsList" class="admin-products-list"></div>
+      </section>
+
+      <!-- TAB 3: SUGGESTIONS -->
+      <section class="admin-view" id="aview-suggestions" data-aview="suggestions">
+        <div class="admin-section-head">
+          <div>
+            <h1 class="view-title" data-ai18n="suggestionsTitle">اقتراحات الزوار</h1>
+            <p class="view-sub" data-ai18n="suggestionsSub">حوّل أي طلب من الزوار مباشرة إلى منتج جديد في الكتالوج.</p>
+          </div>
+        </div>
+        <div id="adminSuggestionsList" class="leads-list"></div>
+      </section>
+
+      <!-- TAB 4: SUBSCRIBERS -->
+      <section class="admin-view" id="aview-subscribers" data-aview="subscribers">
+        <div class="admin-section-head">
+          <div>
+            <h1 class="view-title" data-ai18n="subscribersTitle">المشتركون في النشرة</h1>
+            <p class="view-sub" id="subscribersCountSub"></p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="copyEmailsBtn" data-ai18n="copyEmailsBtn">نسخ الإيميلات</button>
+            <button type="button" class="btn btn-primary btn-sm" id="exportCsvBtn" data-ai18n="exportCsvBtn">تصدير CSV</button>
+          </div>
+        </div>
+        <div id="adminSubscribersList" class="leads-list"></div>
+      </section>
+
+      <!-- TAB 5: SETTINGS & CONNECTION -->
+      <section class="admin-view" id="aview-settings" data-aview="settings">
+        <div class="admin-section-head">
+          <div>
+            <h1 class="view-title" data-ai18n="settingsTitle">إعدادات التطبيق والربط السحابي</h1>
+            <p class="view-sub" data-ai18n="settingsSub">تحكم في كود الأفلييت، شريط الإعلانات المباشر، واتصال Google Firebase.</p>
+          </div>
+        </div>
+
+        <div class="setup-grid">
+          <article class="admin-card">
+            <h2 class="admin-card-title" data-ai18n="storeSettingsTitle">إعدادات المتجر والشريط الإعلاني</h2>
+            <form id="storeSettingsForm" class="stack-form">
+              <div class="form-group">
+                <label for="cfgAffiliateTag" class="form-label" data-ai18n="affiliateTagLabel">كود شركاء أمازون (Affiliate Tag)</label>
+                <input type="text" id="cfgAffiliateTag" class="text-input" dir="ltr" required />
+                <div class="asin-meta" id="settingsAffiliateAudit"></div>
+              </div>
+              <div class="form-group">
+                <label for="cfgContactEmail" class="form-label" data-ai18n="contactEmailLabel">بريد التواصل الظاهر</label>
+                <input type="email" id="cfgContactEmail" class="text-input" dir="ltr" />
+              </div>
+              <label class="switch-row">
+                <input type="checkbox" id="cfgAutoDeleteExpired" checked />
+                <span data-ai18n="autoDeleteToggleLabel">حذف العروض المنتهية تلقائياً من التطبيق وقاعدة البيانات</span>
+              </label>
+              <div class="form-group">
+                <label for="cfgDefaultDealDays" class="form-label" data-ai18n="defaultDealDaysLabel">المدة الافتراضية لصلاحية أي عرض جديد (بالأيام)</label>
+                <input type="number" id="cfgDefaultDealDays" class="text-input" min="1" max="365" step="1" value="7" dir="ltr" />
+              </div>
+              <label class="switch-row">
+                <input type="checkbox" id="cfgAnnouncementEnabled" />
+                <span data-ai18n="announcementToggleLabel">تفعيل شريط الإعلانات أعلى التطبيق</span>
+              </label>
+              <div class="form-group">
+                <label for="cfgAnnouncementAr" class="form-label" data-ai18n="announcementArLabel">نص الإعلان (عربي)</label>
+                <input type="text" id="cfgAnnouncementAr" class="text-input" placeholder="مثال: عروض نهاية الأسبوع تصل إلى 48% على Amazon.sa" />
+              </div>
+              <div class="form-group">
+                <label for="cfgAnnouncementEn" class="form-label" data-ai18n="announcementEnLabel">نص الإعلان (إنجليزي)</label>
+                <input type="text" id="cfgAnnouncementEn" class="text-input" dir="ltr" placeholder="e.g. Weekend Amazon.sa deals up to 48% off" />
+              </div>
+              <div class="form-msg" id="settingsMsg" role="status" aria-live="polite"></div>
+              <button type="submit" class="btn btn-primary btn-block" data-ai18n="saveSettingsBtn">حفظ ونشر الإعدادات</button>
+            </form>
+          </article>
+
+          <article class="admin-card">
+            <h2 class="admin-card-title" data-ai18n="firebaseManageTitle">إدارة ربط Firebase والنسخ الاحتياطي</h2>
+            <p class="admin-card-sub" id="activeConnectionInfo"></p>
+
+            <div class="stack-btns">
+              <button type="button" class="btn btn-secondary btn-block" id="settingsCopyRulesBtn" data-ai18n="copyRulesBtn">نسخ قواعد حماية Firestore</button>
+              <button type="button" class="btn btn-secondary btn-block" id="settingsDownloadBackupBtn" data-ai18n="exportCatalogJsBtn">تصدير نسخة احتياطية (JSON)</button>
+              <button type="button" class="btn btn-secondary btn-block" id="settingsOpenSetupBtn" data-ai18n="changeFirebaseBtn">ربط / تغيير مشروع Firebase</button>
+              <button type="button" class="btn btn-danger-outline btn-block" id="settingsResetPreviewBtn" data-ai18n="resetDemoBtn">مسح تعديلات المعاينة المحلية</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom 5-Tab Bar (hidden while logged out) -->
+  <nav class="bottom-nav" id="adminBottomNav" aria-label="Admin bottom navigation" hidden>
+    <button type="button" class="bottom-tab-btn is-active" data-admin-tab="analytics">
+      <span class="bottom-tab-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 3v18h18" />
+          <path d="M18 17V9" />
+          <path d="M13 17V5" />
+          <path d="M8 17v-3" />
+        </svg>
+      </span>
+      <span data-ai18n="tabAnalytics">التحليلات</span>
+    </button>
+    <button type="button" class="bottom-tab-btn" data-admin-tab="products">
+      <span class="bottom-tab-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m7.5 4.27 9 5.15" />
+          <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+          <path d="m3.3 7 8.7 5 8.7-5" />
+          <path d="M12 22V12" />
+        </svg>
+      </span>
+      <span data-ai18n="tabProducts">المنتجات</span>
+    </button>
+    <button type="button" class="bottom-tab-btn" data-admin-tab="suggestions">
+      <span class="bottom-tab-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+          <path d="M9 18h6" />
+          <path d="M10 22h4" />
+        </svg>
+        <span class="tab-badge is-zero" id="mobileSuggestionsCount">0</span>
+      </span>
+      <span data-ai18n="tabSuggestions">الاقتراحات</span>
+    </button>
+    <button type="button" class="bottom-tab-btn" data-admin-tab="subscribers">
+      <span class="bottom-tab-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="20" height="16" x="2" y="4" rx="2" />
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+        </svg>
+      </span>
+      <span data-ai18n="tabSubscribers">المشتركون</span>
+    </button>
+    <button type="button" class="bottom-tab-btn" data-admin-tab="settings">
+      <span class="bottom-tab-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+        </svg>
+      </span>
+      <span data-ai18n="tabSettings">الإعدادات</span>
+    </button>
+  </nav>
+
+  <!-- Product Add / Edit Bottom Sheet -->
+  <div class="sheet-modal" id="productEditorSheet" aria-hidden="true">
+    <div class="sheet-backdrop" data-close-editor="1"></div>
+    <div class="sheet-panel admin-editor-panel" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-top-bar">
+        <h2 id="editorTitle" style="margin:0;font-size:1.1rem;" data-ai18n="editorAddTitle">إضافة منتج جديد</h2>
+        <button type="button" class="icon-btn" data-close-editor="1" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="productEditorForm" class="stack-form">
+        <input type="hidden" id="editProdOriginalId" />
+
+        <!-- Smart ASIN Extractor -->
+        <div class="asin-box">
+          <label for="editAmazonInput" class="form-label" data-ai18n="asinExtractorLabel">رابط Amazon.sa أو رمز ASIN (يستخرج الكود تلقائياً)</label>
+          <div class="asin-row">
+            <input type="text" id="editAmazonInput" class="text-input" dir="ltr" placeholder="https://www.amazon.sa/-/ar/dp/B09V3KXJPB/..." required />
+            <button type="button" class="btn btn-secondary btn-sm" id="extractAsinBtn" data-ai18n="extractBtn">استخراج</button>
+          </div>
+          <div class="asin-meta" id="asinMetaPreview"></div>
+        </div>
+
+        <div class="form-two-col">
+          <div class="form-group">
+            <label for="editTitleAr" class="form-label" data-ai18n="titleArLabel">اسم المنتج (عربي) *</label>
+            <input type="text" id="editTitleAr" class="text-input" required />
+          </div>
+          <div class="form-group">
+            <label for="editTitleEn" class="form-label" data-ai18n="titleEnLabel">اسم المنتج (إنجليزي - اختياري)</label>
+            <input type="text" id="editTitleEn" class="text-input" dir="ltr" />
+          </div>
+        </div>
+
+        <div class="form-three-col">
+          <div class="form-group">
+            <label for="editCategory" class="form-label" data-ai18n="categoryLabel">الفئة</label>
+            <select id="editCategory" class="select-ctrl" style="width:100%;"></select>
+          </div>
+          <div class="form-group">
+            <label for="editPrice" class="form-label" data-ai18n="priceLabel">السعر الحالي (ر.س) *</label>
+            <input type="number" id="editPrice" class="text-input" min="1" step="0.01" dir="ltr" required />
+          </div>
+          <div class="form-group">
+            <label for="editOriginalPrice" class="form-label" data-ai18n="oldPriceLabel">السعر السابق (اختياري)</label>
+            <input type="number" id="editOriginalPrice" class="text-input" min="0" step="0.01" dir="ltr" />
+          </div>
+        </div>
+
+        <div class="form-three-col">
+          <div class="form-group">
+            <label for="editRating" class="form-label" data-ai18n="ratingLabel">التقييم (من 5)</label>
+            <input type="number" id="editRating" class="text-input" min="1" max="5" step="0.1" value="4.5" dir="ltr" />
+          </div>
+          <div class="form-group">
+            <label for="editReviews" class="form-label" data-ai18n="reviewsLabel">عدد المراجعات</label>
+            <input type="number" id="editReviews" class="text-input" min="0" step="1" value="100" dir="ltr" />
+          </div>
+          <div class="form-group">
+            <label for="editProdId" class="form-label" data-ai18n="slugLabel">معرّف المنتج (Slug)</label>
+            <input type="text" id="editProdId" class="text-input" dir="ltr" placeholder="auto-generated" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="editImageUrl" class="form-label" data-ai18n="imageUrlLabel">رابط الصورة</label>
+          <div class="image-preview-row">
+            <input type="url" id="editImageUrl" class="text-input" dir="ltr" placeholder="https://m.media-amazon.com/images/I/..." />
+            <div class="img-mini-preview">
+              <img id="editImagePreview" src="assets/icons/icon-192.png" alt="" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-two-col">
+          <div class="form-group">
+            <label for="editDescAr" class="form-label" data-ai18n="descArLabel">وصف مختصر (عربي)</label>
+            <textarea id="editDescAr" class="text-input" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="editDescEn" class="form-label" data-ai18n="descEnLabel">وصف مختصر (إنجليزي)</label>
+            <textarea id="editDescEn" class="text-input" rows="2" dir="ltr"></textarea>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="editHighlightsAr" class="form-label" data-ai18n="highlightsArLabel">أبرز المميزات (سطر لكل نقطة - عربي)</label>
+          <textarea id="editHighlightsAr" class="text-input" rows="3" placeholder="ميزة عملية أولى&#10;ميزة ثانية&#10;ميزة ثالثة"></textarea>
+        </div>
+
+        <div class="flags-row">
+          <label class="switch-row"><input type="checkbox" id="editDeal" /> <span data-ai18n="flagDeal">عرض مخفّض (Deal)</span></label>
+          <label class="switch-row"><input type="checkbox" id="editFeatured" checked /> <span data-ai18n="flagFeatured">مميز في الرئيسية</span></label>
+          <label class="switch-row"><input type="checkbox" id="editHidden" /> <span data-ai18n="flagHidden">إخفاء مؤقت</span></label>
+        </div>
+
+        <div class="asin-box deal-expiry-box" id="dealExpiryBox">
+          <label for="editExpiryPreset" class="form-label" data-ai18n="dealExpiryLabel">صلاحية العرض (يُحذف العرض تلقائياً بعد انتهاء المدة)</label>
+          <div class="form-two-col" style="margin-top:6px;">
+            <select id="editExpiryPreset" class="select-ctrl" style="width:100%;">
+              <option value="default" data-ai18n="expDefault">الافتراضي (حسب إعدادات التطبيق)</option>
+              <option value="keep" data-ai18n="expKeep">الإبقاء على الموعد الحالي</option>
+              <option value="1d" data-ai18n="exp1d">24 ساعة</option>
+              <option value="3d" data-ai18n="exp3d">3 أيام</option>
+              <option value="7d" data-ai18n="exp7d">7 أيام</option>
+              <option value="14d" data-ai18n="exp14d">14 يوماً</option>
+              <option value="30d" data-ai18n="exp30d">30 يوماً</option>
+              <option value="custom" data-ai18n="expCustom">تاريخ ووقت محدد</option>
+              <option value="never" data-ai18n="expNever">بدون تاريخ انتهاء (دائم)</option>
+            </select>
+            <div id="customExpiryWrap" hidden>
+              <input type="datetime-local" id="editExpiresAtInput" class="text-input" dir="ltr" />
+            </div>
+          </div>
+          <div class="asin-meta" id="dealExpiryPreview"></div>
+        </div>
+
+        <div class="form-msg" id="editorMsg" role="status" aria-live="polite"></div>
+
+        <div style="display:flex;gap:10px;">
+          <button type="submit" class="btn btn-primary" style="flex:1;" data-ai18n="saveProductBtn">حفظ ونشر المنتج</button>
+          <button type="button" class="btn btn-secondary" data-close-editor="1" data-ai18n="cancelBtn">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Live Toast -->
+  <div class="app-toast" id="adminToast" role="status" aria-live="polite"></div>
+
+  <script src="data/firebase-config.js"></script>
+  <script src="data/catalog.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>
