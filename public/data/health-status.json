@@ -1,6 +1,6 @@
 {
   "status": "healthy",
-  "lastCheckedAt": "2027-01-02T05:11:04Z",
+  "lastCheckedAt": "2027-01-02T13:11:41Z",
   "scheduleCron": "0 */3 * * *",
   "version": "1.5.4",
   "affiliateTag": "souqmix-21",
